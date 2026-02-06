@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI工具箱</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #fff;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 24px;
+            justify-items: center;
+        }
+
+        .app-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.2s ease, filter 0.2s ease;
+            cursor: pointer;
+        }
+
+        .app-icon:hover {
+            transform: scale(1.1);
+        }
+
+        .app-icon:active {
+            transform: scale(0.95);
+        }
+
+        .icon-wrapper {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .icon-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 50%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.15), transparent);
+            border-radius: 18px 18px 0 0;
+        }
+
+        .app-name {
+            margin-top: 8px;
+            color: #fff;
+            font-size: 12px;
+            text-align: center;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+            max-width: 80px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* 各工具图标颜色 */
+        .icon-html { background: linear-gradient(135deg, #e44d26 0%, #f16529 100%); color: #fff; }
+        .icon-html2 { background: linear-gradient(135deg, #e44d26 0%, #f16529 100%); color: #fff; }
+        .icon-css { background: linear-gradient(135deg, #264de4 0%, #2965f1 100%); color: #fff; }
+        .icon-css2 { background: linear-gradient(135deg, #264de4 0%, #2965f1 100%); color: #fff; }
+        .icon-js { background: linear-gradient(135deg, #f7df1e 0%, #e8c800 100%); color: #323330; }
+        .icon-js2 { background: linear-gradient(135deg, #f7df1e 0%, #e8c800 100%); color: #323330; }
+        .icon-icons { background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%); color: #fff; }
+        .icon-python { background: linear-gradient(135deg, #3776ab 0%, #ffd43b 100%); color: #fff; }
+        .icon-node { background: linear-gradient(135deg, #339933 0%, #68a063 100%); color: #fff; }
+        .icon-comfyui { background: linear-gradient(135deg, #8b5cf6 0%, #a855f7 100%); color: #fff; }
+        .icon-wordcloud { background: linear-gradient(135deg, #7870e7 0%, #308fd2 100%); color: #fff; }
+        .icon-jquery { background: linear-gradient(135deg, #afbbe8 0%, #8abde1 100%); color: #fff; }
+        .icon-http { background: linear-gradient(135deg, #060606 0%, #808182 100%); color: #fff; }
+        .icon-ajax { background: linear-gradient(135deg, #c3e475 0%, #54e4b6 100%); color: #fff; }
+        .icon-bootstrap { background: linear-gradient(135deg, #3c0de5 0%, #100469 100%); color: #fff; }
+
+        @media (max-width: 480px) {
+            .grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 16px;
+            }
+            .icon-wrapper {
+                width: 60px;
+                height: 60px;
+                font-size: 26px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛠️ AI工具箱</h1>
+        <div class="grid" id="appGrid"></div>
+    </div>
+
+    <script>
+        // 工具配置 - 可动态扩展
+        const apps = [
+            { name: 'HTML', icon: '&lt;/&gt;', href: 'HTML.html', colorClass: 'icon-html' },
+            { name: 'HTML速览', icon: '&lt;/&gt;', href: 'claude-html.html', colorClass: 'icon-html2' },
+            { name: 'CSS', icon: '{ }', href: 'CSS.html', colorClass: 'icon-css' },
+            { name: 'CSS速览', icon: '{ }', href: 'css_claude.html', colorClass: 'icon-css2' },
+            { name: 'JavaScript', icon: 'JS', href: 'JS.html', colorClass: 'icon-js' },
+            { name: 'JS速览', icon: 'JS', href: 'js_deepseek.html', colorClass: 'icon-js2' },
+            { name: 'Icons', icon: '✨', href: 'Icons.html', colorClass: 'icon-icons' },
+            { name: 'Python', icon: '🐍', href: 'Python.html', colorClass: 'icon-python' },
+            { name: 'Node.js', icon: '⬢', href: 'Node.html', colorClass: 'icon-node' },
+            { name: 'ComfyUI', icon: '🎨', href: 'ComfyUI.html', colorClass: 'icon-comfyui' },
+            { name: 'WordCloud', icon: '☁', href: 'WordCloud.html', colorClass: 'icon-wordcloud' },
+            { name: 'jquery', icon: '🌀', href: 'jquery.html', colorClass: 'icon-jquery' },
+            { name: 'http', icon: '💫', href: 'http.html', colorClass: 'icon-http' },
+            { name: 'ajax', icon: '🌎', href: 'ajax.html', colorClass: 'icon-ajax' },
+            { name: 'bootstrap', icon: '🚀', href: 'bootstrap.html', colorClass: 'icon-bootstrap' },
+        ];
+
+        // 渲染图标
+        function renderApps() {
+            const grid = document.getElementById('appGrid');
+            grid.innerHTML = apps.map(app => `
+                <a href="${app.href}" class="app-icon">
+                    <div class="icon-wrapper ${app.colorClass}">${app.icon}</div>
+                    <span class="app-name">${app.name}</span>
+                </a>
+            `).join('');
+        }
+
+        // 动态添加新工具的方法
+        function addApp(name, icon, href, colorClass) {
+            apps.push({ name, icon, href, colorClass });
+            renderApps();
+        }
+
+        renderApps();
+    </script>
+</body>
+</html>

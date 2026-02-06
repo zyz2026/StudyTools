@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML 知识点速查手册</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code&display=swap');
+
+        .code-block {
+            font-family: 'Fira Code', monospace;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+
+        .tag {
+            color: #f472b6;
+        }
+
+        .attr {
+            color: #a5b4fc;
+        }
+
+        .value {
+            color: #86efac;
+        }
+
+        .comment {
+            color: #64748b;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #6366f1, #a855f7);
+            border-radius: 2px;
+        }
+
+        .tab-active {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            color: white;
+        }
+
+        details[open] summary::after {
+            transform: rotate(180deg);
+        }
+
+        summary::after {
+            content: '▼';
+            font-size: 12px;
+            transition: transform 0.3s;
+        }
+    </style>
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 to-slate-100 min-h-screen">
+    <!-- 导航栏 -->
+    <nav class="bg-white/80 backdrop-blur-md shadow-sm fixed w-full top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+                📚 HTML 知识手册
+            </h1>
+
+            <div class="flex gap-4 text-sm">
+                <a href="#structure" class="text-slate-600 hover:text-indigo-600 transition">基础结构</a>
+                <a href="#tags" class="text-slate-600 hover:text-indigo-600 transition">常用标签</a>
+                <a href="#semantic" class="text-slate-600 hover:text-indigo-600 transition">语义化</a>
+                <a href="#forms" class="text-slate-600 hover:text-indigo-600 transition">表单</a>
+                <a href="#media" class="text-slate-600 hover:text-indigo-600 transition">多媒体</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4 pt-24 pb-12">
+        <!-- 头部介绍 -->
+        <header class="text-center mb-16">
+            <h2 class="text-5xl font-bold text-slate-800 mb-4">HTML 核心知识速览</h2>
+            <p class="text-xl text-slate-600 max-w-2xl mx-auto">
+                HTML（超文本标记语言）是构建网页的基础。本页面浓缩了HTML的核心知识点，帮助你快速掌握网页开发的基石。
+            </p>
+        </header>
+
+        <!-- HTML 基础结构 -->
+        <section id="structure" class="mb-16">
+            <h3 class="section-title text-2xl font-bold text-slate-800 pb-2 mb-8 relative">📄 HTML 基础结构</h3>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="code-block rounded-xl p-6 text-sm overflow-x-auto">
+                    <pre><span class="comment">&lt;!-- HTML5 文档声明 --&gt;</span>
+<span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="value">"zh-CN"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+    <span class="comment">&lt;!-- 元信息区域 --&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="value">"UTF-8"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="value">"viewport"</span> <span class="attr">content</span>=<span class="value">"..."</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;title&gt;</span>页面标题<span class="tag">&lt;/title&gt;</span>
+    <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="value">"stylesheet"</span> <span class="attr">href</span>=<span class="value">"style.css"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+    <span class="comment">&lt;!-- 页面内容区域 --&gt;</span>
+    <span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="value">"app.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></pre>
+                </div>
+                <div class="space-y-4">
+                    <div class="card bg-white rounded-xl p-5 shadow-md transition duration-300">
+                        <h4 class="font-bold text-indigo-600 mb-2">&lt;!DOCTYPE html&gt;</h4>
+                        <p class="text-slate-600 text-sm">声明文档类型为HTML5，告诉浏览器使用标准模式渲染页面</p>
+                    </div>
+                    <div class="card bg-white rounded-xl p-5 shadow-md transition duration-300">
+                        <h4 class="font-bold text-indigo-600 mb-2">&lt;html&gt;</h4>
+                        <p class="text-slate-600 text-sm">根元素，包含整个页面内容。lang 属性指定页面语言</p>
+                    </div>
+                    <div class="card bg-white rounded-xl p-5 shadow-md transition duration-300">
+                        <h4 class="font-bold text-indigo-600 mb-2">&lt;head&gt;</h4>
+                        <p class="text-slate-600 text-sm">包含元数据：字符编码、标题、样式表链接、SEO信息等</p>
+                    </div>
+                    <div class="card bg-white rounded-xl p-5 shadow-md transition duration-300">
+                        <h4 class="font-bold text-indigo-600 mb-2">&lt;body&gt;</h4>
+                        <p class="text-slate-600 text-sm">包含页面可见内容：文本、图片、链接、表单等所有元素</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 常用标签 -->
+        <section id="tags" class="mb-16">
+            <h3 class="section-title text-2xl font-bold text-slate-800 pb-2 mb-8 relative">🏷️ 常用标签分类</h3>
+
+            <!-- 标签分类选项卡 -->
+            <div class="flex flex-wrap gap-2 mb-6" id="tagTabs">
+                <button class="tab-active px-4 py-2 rounded-full text-sm font-medium transition"
+                    data-tab="text">文本标签</button>
+                <button
+                    class="px-4 py-2 rounded-full text-sm font-medium bg-white text-slate-600 hover:bg-slate-100 transition"
+                    data-tab="list">列表标签</button>
+                <button
+                    class="px-4 py-2 rounded-full text-sm font-medium bg-white text-slate-600 hover:bg-slate-100 transition"
+                    data-tab="table">表格标签</button>
+                <button
+                    class="px-4 py-2 rounded-full text-sm font-medium bg-white text-slate-600 hover:bg-slate-100 transition"
+                    data-tab="link">链接与图片</button>
+                <button
+                    class="px-4 py-2 rounded-full text-sm font-medium bg-white text-slate-600 hover:bg-slate-100 transition"
+                    data-tab="block">块级与行内</button>
+            </div>
+
+            <!-- 标签内容区域 -->
+            <div id="tagContents" class="bg-white rounded-xl shadow-lg p-6">
+                <!-- 文本标签 -->
+                <div id="text" class="tag-content">
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="border border-slate-200 rounded-lg p-4 hover:border-indigo-300 transition">
+                            <code class="text-pink-500">&lt;h1&gt; - &lt;h6&gt;</code>
+                            <p class="text-slate-600 text-sm mt-2">标题标签，h1 最大，h6 最小</p>
+                            <div class="mt-2 text-xs bg-slate-50 p-2 rounded">
+                                <span class="text-2xl font-bold">H1</span>
+                                <span class="text-xl font-bold">H2</span>
+                                <span class="text-lg font-bold">H3</span>
+                            </div>
+                        </div>
+                        <div class="border border-slate-200 rounded-lg p-4 hover:border-indigo-300 transition">
+                            <code class="text-pink-500">&lt;p&gt;</code>
+                            <p class="text-slate-600 text-sm mt-2">段落标签，用于包裹文本段落</p>
+                            <div class="mt-2 text-xs bg-slate-50 p-2 rounded">
+                                <p>这是一个段落示例。</p>
+                            </div>
+                        </div>
+                        <div class="border border-slate-200 rounded-lg p-4 hover:border-indigo-300 transition">
+                            <code class="text-pink-500">&lt;strong&gt; / &lt;b&gt;</code>
+                            <p class="text-slate-600 text-sm mt-2">加粗文本（strong有语义强调）</p>
+                            <div class="mt-2 text-xs bg-slate-50 p-2 rounded">
+                                <strong>重要文本</strong>
+                            </div>
+                        </div>
+                        <div class="border border-slate-200 rounded-lg p-4 hover:border-indigo-300 transition">
+                            <code class="text-pink-500">&lt;em&gt; / &lt;i&gt;</code>
+                            <p class="text-slate-600 text-sm mt-2">斜体文本（em有语义强调）</p>
+                            <div class="mt-2 text-xs bg-slate-50 p-2 rounded">
+                                <em>强调文本</em>
+                            </div>
+                        </div>
+                        <div class="border border-slate-200 rounded-lg p-4 hover:border-indigo-300 transition">
+                            <code class="text-pink-500">&lt;br&gt;</code>
+                            <p class="text-slate-600 text-sm mt-2">换行标签（自闭合）</p>
+                            <div class="mt-2 text-xs bg-slate-50 p-2 rounded">
+                                第一行<br>第二行
+                            </div>
+                        </div>
+                        <div class="border border-slate-200 rounded-lg p-4 hover:border-indigo-300 transition">
+                            <code class="text-pink-500">&lt;hr&gt;</code>
+                            <p class="text-slate-600 text-sm mt-2">水平分隔线（自闭合）</p>
+                            <div class="mt-2 text-xs bg-slate-50 p-2 rounded">
+                                上方
+                                <hr class="my-1">下方
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 列表标签 -->
+                <div id="list" class="tag-content hidden">
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="border border-slate-200 rounded-lg p-4">
+                            <code class="text-pink-500">&lt;ul&gt; + &lt;li&gt;</code>
+                            <p class="text-slate-600 text-sm mt-2">无序列表</p>
+                            <div class="mt-3 bg-slate-50 p-3 rounded">
+                                <ul class="list-disc list-inside text-sm">
+                                    <li>项目一</li>
+                                    <li>项目二</li>
+                                    <li>项目三</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="border border-slate-200 rounded-lg p-4">
+                            <code class="text-pink-500">&lt;ol&gt; + &lt;li&gt;</code>
+                            <p class="text-slate-600 text-sm mt-2">有序列表</p>
+                            <div class="mt-3 bg-slate-50 p-3 rounded">
+                                <ol class="list-decimal list-inside text-sm">
+                                    <li>第一步</li>
+                                    <li>第二步</li>
+                                    <li>第三步</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <div class="border border-slate-200 rounded-lg p-4">
+                            <code class="text-pink-500">&lt;dl&gt; + &lt;dt&gt; + &lt;dd&gt;</code>
+                            <p class="text-slate-600 text-sm mt-2">定义列表</p>
+                            <div class="mt-3 bg-slate-50 p-3 rounded text-sm">
+                                <dl>
+                                    <dt class="font-bold">HTML</dt>
+                                    <dd class="ml-4 text-slate-600">超文本标记语言</dd>
+                                </dl>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 表格标签 -->
+                <div id="table" class="tag-content hidden">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="code-block rounded-lg p-4 text-sm">
+                            <pre><span class="tag">&lt;table&gt;</span>
+  <span class="tag">&lt;thead&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;th&gt;</span>表头1<span class="tag">&lt;/th&gt;</span>
+      <span class="tag">&lt;th&gt;</span>表头2<span class="tag">&lt;/th&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/thead&gt;</span>
+  <span class="tag">&lt;tbody&gt;</span>
+    <span class="tag">&lt;tr&gt;</span>
+      <span class="tag">&lt;td&gt;</span>数据1<span class="tag">&lt;/td&gt;</span>
+      <span class="tag">&lt;td&gt;</span>数据2<span class="tag">&lt;/td&gt;</span>
+    <span class="tag">&lt;/tr&gt;</span>
+  <span class="tag">&lt;/tbody&gt;</span>
+<span class="tag">&lt;/table&gt;</span></pre>
+                        </div>
+                        <div>
+                            <p class="text-slate-600 mb-4">表格渲染效果：</p>
+                            <table class="w-full border-collapse border border-slate-300 text-sm">
+                                <thead class="bg-indigo-50">
+                                    <tr>
+                                        <th class="border border-slate-300 px-4 py-2">标签</th>
+                                        <th class="border border-slate-300 px-4 py-2">说明</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="border border-slate-300 px-4 py-2">&lt;table&gt;</td>
+                                        <td class="border border-slate-300 px-4 py-2">定义表格</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-slate-300 px-4 py-2">&lt;tr&gt;</td>
+                                        <td class="border border-slate-300 px-4 py-2">表格行</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-slate-300 px-4 py-2">&lt;th&gt;</td>
+                                        <td class="border border-slate-300 px-4 py-2">表头单元格</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-slate-300 px-4 py-2">&lt;td&gt;</td>
+                                        <td class="border border-slate-300 px-4 py-2">数据单元格</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 链接与图片 -->
+                <div id="link" class="tag-content hidden">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="border border-slate-200 rounded-lg p-5">
+                            <h4 class="font-bold text-lg mb-3">🔗 链接标签 &lt;a&gt;</h4>
+                            <div class="code-block rounded p-3 text-sm mb-3">
+                                <pre><span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="value">"https://example.com"</span>
+   <span class="attr">target</span>=<span class="value">"_blank"</span>
+   <span class="attr">rel</span>=<span class="value">"noopener"</span><span class="tag">&gt;</span>
+  链接文字
+<span class="tag">&lt;/a&gt;</span></pre>
+                            </div>
+                            <ul class="text-sm text-slate-600 space-y-1">
+                                <li>• <code class="bg-slate-100 px-1">href</code> - 链接地址</li>
+                                <li>• <code class="bg-slate-100 px-1">target="_blank"</code> - 新窗口打开</li>
+                                <li>• <code class="bg-slate-100 px-1">download</code> - 下载链接</li>
+                            </ul>
+                        </div>
+                        <div class="border border-slate-200 rounded-lg p-5">
+                            <h4 class="font-bold text-lg mb-3">🖼️ 图片标签 &lt;img&gt;</h4>
+                            <div class="code-block rounded p-3 text-sm mb-3">
+                                <pre><span class="tag">&lt;img</span> 
+  <span class="attr">src</span>=<span class="value">"image.jpg"</span>
+  <span class="attr">alt</span>=<span class="value">"图片描述"</span>
+  <span class="attr">width</span>=<span class="value">"300"</span>
+  <span class="attr">loading</span>=<span class="value">"lazy"</span><span class="tag">&gt;</span></pre>
+                            </div>
+                            <ul class="text-sm text-slate-600 space-y-1">
+                                <li>• <code class="bg-slate-100 px-1">src</code> - 图片路径（必需）</li>
+                                <li>• <code class="bg-slate-100 px-1">alt</code> - 替代文本（必需）</li>
+                                <li>• <code class="bg-slate-100 px-1">loading="lazy"</code> - 懒加载</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 块级与行内 -->
+                <div id="block" class="tag-content hidden">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-indigo-50 rounded-lg p-5">
+                            <h4 class="font-bold text-lg mb-3 text-indigo-700">📦 块级元素 (Block)</h4>
+                            <p class="text-sm text-slate-600 mb-3">独占一行，可设置宽高</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-indigo-200 text-indigo-800 px-2 py-1 rounded text-sm">&lt;div&gt;</span>
+                                <span class="bg-indigo-200 text-indigo-800 px-2 py-1 rounded text-sm">&lt;p&gt;</span>
+                                <span
+                                    class="bg-indigo-200 text-indigo-800 px-2 py-1 rounded text-sm">&lt;h1-h6&gt;</span>
+                                <span class="bg-indigo-200 text-indigo-800 px-2 py-1 rounded text-sm">&lt;ul&gt;</span>
+                                <span class="bg-indigo-200 text-indigo-800 px-2 py-1 rounded text-sm">&lt;ol&gt;</span>
+                                <span
+                                    class="bg-indigo-200 text-indigo-800 px-2 py-1 rounded text-sm">&lt;table&gt;</span>
+                                <span
+                                    class="bg-indigo-200 text-indigo-800 px-2 py-1 rounded text-sm">&lt;form&gt;</span>
+                                <span
+                                    class="bg-indigo-200 text-indigo-800 px-2 py-1 rounded text-sm">&lt;header&gt;</span>
+                                <span
+                                    class="bg-indigo-200 text-indigo-800 px-2 py-1 rounded text-sm">&lt;section&gt;</span>
+                            </div>
+                        </div>
+                        <div class="bg-purple-50 rounded-lg p-5">
+                            <h4 class="font-bold text-lg mb-3 text-purple-700">📝 行内元素 (Inline)</h4>
+                            <p class="text-sm text-slate-600 mb-3">不换行，宽高由内容决定</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="bg-purple-200 text-purple-800 px-2 py-1 rounded text-sm">&lt;span&gt;</span>
+                                <span class="bg-purple-200 text-purple-800 px-2 py-1 rounded text-sm">&lt;a&gt;</span>
+                                <span
+                                    class="bg-purple-200 text-purple-800 px-2 py-1 rounded text-sm">&lt;strong&gt;</span>
+                                <span class="bg-purple-200 text-purple-800 px-2 py-1 rounded text-sm">&lt;em&gt;</span>
+                                <span class="bg-purple-200 text-purple-800 px-2 py-1 rounded text-sm">&lt;img&gt;</span>
+                                <span
+                                    class="bg-purple-200 text-purple-800 px-2 py-1 rounded text-sm">&lt;input&gt;</span>
+                                <span
+                                    class="bg-purple-200 text-purple-800 px-2 py-1 rounded text-sm">&lt;label&gt;</span>
+                                <span
+                                    class="bg-purple-200 text-purple-800 px-2 py-1 rounded text-sm">&lt;code&gt;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 语义化标签 -->
+        <section id="semantic" class="mb-16">
+            <h3 class="section-title text-2xl font-bold text-slate-800 pb-2 mb-8 relative">🏛️ HTML5 语义化标签</h3>
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- 页面布局图 -->
+                    <div class="bg-slate-100 rounded-lg p-4">
+                        <div class="border-2 border-dashed border-indigo-300 rounded p-3 mb-2 text-center bg-indigo-50">
+                            <span class="text-indigo-600 font-mono">&lt;header&gt;</span>
+                        </div>
+                        <div class="border-2 border-dashed border-purple-300 rounded p-3 mb-2 text-center bg-purple-50">
+                            <span class="text-purple-600 font-mono">&lt;nav&gt;</span>
+                        </div>
+                        <div class="flex gap-2 mb-2">
+                            <div
+                                class="flex-1 border-2 border-dashed border-green-300 rounded p-6 text-center bg-green-50">
+                                <span class="text-green-600 font-mono">&lt;main&gt;</span>
+                                <div class="mt-2 border border-green-200 rounded p-2 bg-white text-xs">
+                                    &lt;article&gt; / &lt;section&gt;
+                                </div>
+                            </div>
+                            <div
+                                class="w-1/3 border-2 border-dashed border-yellow-300 rounded p-4 text-center bg-yellow-50">
+                                <span class="text-yellow-600 font-mono text-sm">&lt;aside&gt;</span>
+                            </div>
+                        </div>
+                        <div class="border-2 border-dashed border-rose-300 rounded p-3 text-center bg-rose-50">
+                            <span class="text-rose-600 font-mono">&lt;footer&gt;</span>
+                        </div>
+                    </div>
+                    <!-- 说明列表 -->
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+                            <span
+                                class="bg-indigo-100 text-indigo-700 px-2 py-1 rounded font-mono text-sm">&lt;header&gt;</span>
+                            <span class="text-slate-600 text-sm">页面或区块的头部</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+                            <span
+                                class="bg-purple-100 text-purple-700 px-2 py-1 rounded font-mono text-sm">&lt;nav&gt;</span>
+                            <span class="text-slate-600 text-sm">导航链接区域</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+                            <span
+                                class="bg-green-100 text-green-700 px-2 py-1 rounded font-mono text-sm">&lt;main&gt;</span>
+                            <span class="text-slate-600 text-sm">页面主体内容（唯一）</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+                            <span
+                                class="bg-blue-100 text-blue-700 px-2 py-1 rounded font-mono text-sm">&lt;article&gt;</span>
+                            <span class="text-slate-600 text-sm">独立的内容块（文章、博客）</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+                            <span
+                                class="bg-cyan-100 text-cyan-700 px-2 py-1 rounded font-mono text-sm">&lt;section&gt;</span>
+                            <span class="text-slate-600 text-sm">文档中的独立章节</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+                            <span
+                                class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded font-mono text-sm">&lt;aside&gt;</span>
+                            <span class="text-slate-600 text-sm">侧边栏、附属内容</span>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
+                            <span
+                                class="bg-rose-100 text-rose-700 px-2 py-1 rounded font-mono text-sm">&lt;footer&gt;</span>
+                            <span class="text-slate-600 text-sm">页面或区块的底部</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 表单元素 -->
+        <section id="forms" class="mb-16">
+            <h3 class="section-title text-2xl font-bold text-slate-800 pb-2 mb-8 relative">📝 表单元素</h3>
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- 表单示例 -->
+                    <div>
+                        <h4 class="font-bold mb-4 text-slate-700">常用表单控件演示</h4>
+                        <form class="space-y-4">
+                            <div>
+                                <label class="block text-sm text-slate-600 mb-1">文本输入 (text)</label>
+                                <input type="text" placeholder="请输入文本"
+                                    class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-slate-600 mb-1">邮箱 (email)</label>
+                                <input type="email" placeholder="example@mail.com"
+                                    class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-300 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-slate-600 mb-1">密码 (password)</label>
+                                <input type="password" placeholder="••••••"
+                                    class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-300 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-slate-600 mb-1">下拉选择 (select)</label>
+                                <select
+                                    class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-300 outline-none">
+                                    <option>选项一</option>
+                                    <option>选项二</option>
+                                    <option>选项三</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm text-slate-600 mb-1">多行文本 (textarea)</label>
+                                <textarea rows="2" placeholder="输入内容..."
+                                    class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-300 outline-none"></textarea>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <label class="flex items-center gap-2 text-sm">
+                                    <input type="checkbox" class="w-4 h-4 accent-indigo-600">
+                                    <span>复选框</span>
+                                </label>
+                                <label class="flex items-center gap-2 text-sm">
+                                    <input type="radio" name="radio" class="w-4 h-4 accent-indigo-600">
+                                    <span>单选A</span>
+                                </label>
+                                <label class="flex items-center gap-2 text-sm">
+                                    <input type="radio" name="radio" class="w-4 h-4 accent-indigo-600">
+                                    <span>单选B</span>
+                                </label>
+                            </div>
+                            <button type="button"
+                                class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-2 rounded-lg hover:opacity-90 transition">
+                                提交按钮
+                            </button>
+                        </form>
+                    </div>
+                    <!-- Input 类型列表 -->
+                    <div>
+                        <h4 class="font-bold mb-4 text-slate-700">HTML5 Input 类型</h4>
+                        <div class="grid grid-cols-2 gap-2 text-sm">
+                            <div class="bg-slate-50 p-2 rounded"><code>type="text"</code> 文本</div>
+                            <div class="bg-slate-50 p-2 rounded"><code>type="password"</code> 密码</div>
+                            <div class="bg-slate-50 p-2 rounded"><code>type="email"</code> 邮箱</div>
+                            <div class="bg-slate-50 p-2 rounded"><code>type="number"</code> 数字</div>
+                            <div class="bg-slate-50 p-2 rounded"><code>type="tel"</code> 电话</div>
+                            <div class="bg-slate-50 p-2 rounded"><code>type="url"</code> 网址</div>
+                            <div class="bg-slate-50 p-2 rounded"><code>type="date"</code> 日期</div>
+                            <div class="bg-slate-50 p-2 rounded"><code>type="time"</code> 时间</div>
+                            <div class="bg-slate-50 p-2 rounded"><code>type="color"</code> 颜色</div>
+                            <div class="bg-slate-50 p-2 rounded"><code>type="range"</code> 滑块</div>
+                            <div class="bg-slate-50 p-2 rounded"><code>type="file"</code> 文件</div>
+                            <div class="bg-slate-50 p-2 rounded"><code>type="search"</code> 搜索</div>
+                        </div>
+                        <h4 class="font-bold mt-6 mb-4 text-slate-700">常用属性</h4>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex gap-2"><code class="bg-pink-100 px-2 rounded">required</code><span
+                                    class="text-slate-600">必填项</span></div>
+                            <div class="flex gap-2"><code class="bg-pink-100 px-2 rounded">placeholder</code><span
+                                    class="text-slate-600">占位提示</span></div>
+                            <div class="flex gap-2"><code class="bg-pink-100 px-2 rounded">disabled</code><span
+                                    class="text-slate-600">禁用</span></div>
+                            <div class="flex gap-2"><code class="bg-pink-100 px-2 rounded">readonly</code><span
+                                    class="text-slate-600">只读</span></div>
+                            <div class="flex gap-2"><code class="bg-pink-100 px-2 rounded">maxlength</code><span
+                                    class="text-slate-600">最大长度</span></div>
+                            <div class="flex gap-2"><code class="bg-pink-100 px-2 rounded">pattern</code><span
+                                    class="text-slate-600">正则验证</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 多媒体元素 -->
+        <section id="media" class="mb-16">
+            <h3 class="section-title text-2xl font-bold text-slate-800 pb-2 mb-8 relative">🎬 多媒体元素</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="card bg-white rounded-xl shadow-md p-6 transition duration-300">
+                    <div class="text-4xl mb-4">🎵</div>
+                    <h4 class="font-bold text-lg mb-2">&lt;audio&gt;</h4>
+                    <div class="code-block rounded p-3 text-xs mb-3">
+                        <pre><span class="tag">&lt;audio</span> <span class="attr">controls</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">src</span>=<span class="value">"audio.mp3"</span>
+    <span class="attr">type</span>=<span class="value">"audio/mpeg"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/audio&gt;</span></pre>
+                    </div>
+                    <p class="text-sm text-slate-600">音频播放器，支持 MP3、WAV、OGG 格式</p>
+                </div>
+                <div class="card bg-white rounded-xl shadow-md p-6 transition duration-300">
+                    <div class="text-4xl mb-4">🎥</div>
+                    <h4 class="font-bold text-lg mb-2">&lt;video&gt;</h4>
+                    <div class="code-block rounded p-3 text-xs mb-3">
+                        <pre><span class="tag">&lt;video</span> <span class="attr">controls</span> <span class="attr">width</span>=<span class="value">"400"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">src</span>=<span class="value">"video.mp4"</span>
+    <span class="attr">type</span>=<span class="value">"video/mp4"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/video&gt;</span></pre>
+                    </div>
+                    <p class="text-sm text-slate-600">视频播放器，支持 MP4、WebM、OGG 格式</p>
+                </div>
+                <div class="card bg-white rounded-xl shadow-md p-6 transition duration-300">
+                    <div class="text-4xl mb-4">🖼️</div>
+                    <h4 class="font-bold text-lg mb-2">&lt;picture&gt;</h4>
+                    <div class="code-block rounded p-3 text-xs mb-3">
+                        <pre><span class="tag">&lt;picture&gt;</span>
+  <span class="tag">&lt;source</span> <span class="attr">media</span>=<span class="value">"(min-width:800px)"</span>
+    <span class="attr">srcset</span>=<span class="value">"large.jpg"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="value">"small.jpg"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/picture&gt;</span></pre>
+                    </div>
+                    <p class="text-sm text-slate-600">响应式图片，根据屏幕尺寸加载不同图片</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 全局属性 -->
+        <section id="attributes" class="mb-16">
+            <h3 class="section-title text-2xl font-bold text-slate-800 pb-2 mb-8 relative">⚙️ 常用全局属性</h3>
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <div class="grid md:grid-cols-2 lg:grid-cols-4">
+                    <div class="p-5 border-b md:border-r border-slate-100">
+                        <code class="text-indigo-600 font-bold">id</code>
+                        <p class="text-sm text-slate-600 mt-1">唯一标识符，页面中必须唯一</p>
+                    </div>
+                    <div class="p-5 border-b lg:border-r border-slate-100">
+                        <code class="text-indigo-600 font-bold">class</code>
+                        <p class="text-sm text-slate-600 mt-1">CSS 类名，可多个，空格分隔</p>
+                    </div>
+                    <div class="p-5 border-b md:border-r border-slate-100">
+                        <code class="text-indigo-600 font-bold">style</code>
+                        <p class="text-sm text-slate-600 mt-1">内联 CSS 样式</p>
+                    </div>
+                    <div class="p-5 border-b border-slate-100">
+                        <code class="text-indigo-600 font-bold">title</code>
+                        <p class="text-sm text-slate-600 mt-1">鼠标悬停显示的提示文本</p>
+                    </div>
+                    <div class="p-5 border-b md:border-r lg:border-b-0 border-slate-100">
+                        <code class="text-indigo-600 font-bold">data-*</code>
+                        <p class="text-sm text-slate-600 mt-1">自定义数据属性</p>
+                    </div>
+                    <div class="p-5 border-b lg:border-r lg:border-b-0 border-slate-100">
+                        <code class="text-indigo-600 font-bold">hidden</code>
+                        <p class="text-sm text-slate-600 mt-1">隐藏元素</p>
+                    </div>
+                    <div class="p-5 md:border-r border-slate-100">
+                        <code class="text-indigo-600 font-bold">tabindex</code>
+                        <p class="text-sm text-slate-600 mt-1">Tab 键导航顺序</p>
+                    </div>
+                    <div class="p-5">
+                        <code class="text-indigo-600 font-bold">contenteditable</code>
+                        <p class="text-sm text-slate-600 mt-1">使内容可编辑</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 特殊字符 -->
+        <section class="mb-16">
+            <h3 class="section-title text-2xl font-bold text-slate-800 pb-2 mb-8 relative">🔤 常用特殊字符（实体）</h3>
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 text-center">
+                    <div class="bg-slate-50 rounded-lg p-3">
+                        <div class="text-2xl mb-1">&nbsp;</div>
+                        <code class="text-xs text-slate-600">&amp;nbsp;</code>
+                        <p class="text-xs text-slate-500">空格</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-lg p-3">
+                        <div class="text-2xl mb-1">&lt;</div>
+                        <code class="text-xs text-slate-600">&amp;lt;</code>
+                        <p class="text-xs text-slate-500">小于号</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-lg p-3">
+                        <div class="text-2xl mb-1">&gt;</div>
+                        <code class="text-xs text-slate-600">&amp;gt;</code>
+                        <p class="text-xs text-slate-500">大于号</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-lg p-3">
+                        <div class="text-2xl mb-1">&amp;</div>
+                        <code class="text-xs text-slate-600">&amp;amp;</code>
+                        <p class="text-xs text-slate-500">和号</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-lg p-3">
+                        <div class="text-2xl mb-1">&quot;</div>
+                        <code class="text-xs text-slate-600">&amp;quot;</code>
+                        <p class="text-xs text-slate-500">双引号</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-lg p-3">
+                        <div class="text-2xl mb-1">&copy;</div>
+                        <code class="text-xs text-slate-600">&amp;copy;</code>
+                        <p class="text-xs text-slate-500">版权</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 学习要点 -->
+        <section class="mb-8">
+            <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-xl p-8 text-white">
+                <h3 class="text-2xl font-bold mb-6">💡 HTML 学习要点</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white/10 rounded-lg p-4">
+                        <h4 class="font-bold mb-2">✅ 语义化优先</h4>
+                        <p class="text-sm opacity-90">使用语义化标签提高可读性和SEO效果</p>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-4">
+                        <h4 class="font-bold mb-2">✅ 正确嵌套</h4>
+                        <p class="text-sm opacity-90">标签必须正确嵌套，先开后关</p>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-4">
+                        <h4 class="font-bold mb-2">✅ 属性规范</h4>
+                        <p class="text-sm opacity-90">属性值使用双引号包裹</p>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-4">
+                        <h4 class="font-bold mb-2">✅ 无障碍访问</h4>
+                        <p class="text-sm opacity-90">添加 alt、aria-* 等无障碍属性</p>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-4">
+                        <h4 class="font-bold mb-2">✅ 代码缩进</h4>
+                        <p class="text-sm opacity-90">保持良好的代码缩进和格式</p>
+                    </div>
+                    <div class="bg-white/10 rounded-lg p-4">
+                        <h4 class="font-bold mb-2">✅ 验证代码</h4>
+                        <p class="text-sm opacity-90">使用 W3C 验证器检查HTML代码</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-slate-800 text-slate-400 py-8 text-center text-sm">
+        <p>HTML 知识手册 | 涵盖 HTML5 核心知识点</p>
+        <p class="mt-2">持续学习，构建精彩网页 🚀</p>
+    </footer>
+
+    <script>
+        // 标签选项卡切换
+        const tabButtons = document.querySelectorAll('#tagTabs button');
+        const tabContents = document.querySelectorAll('.tag-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tabId = button.dataset.tab;
+
+                // 更新按钮样式
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('bg-white', 'text-slate-600');
+                });
+                button.classList.add('tab-active');
+                button.classList.remove('bg-white', 'text-slate-600');
+
+                // 显示对应内容
+                tabContents.forEach(content => {
+                    content.classList.add('hidden');
+                });
+                document.getElementById(tabId).classList.remove('hidden');
+            });
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS 知识点速查手册</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #06b6d4;
+            --secondary: #8b5cf6;
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #e2e8f0;
+            --text-light: #94a3b8;
+            --border: #334155;
+            --code-bg: #0d1117;
+            --accent: #22d3ee;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        header p { opacity: 0.9; font-size: 1.1rem; }
+        
+        nav {
+            background: var(--card-bg);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            padding: 0.4rem 0.9rem;
+            border-radius: 20px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            border: 1px solid transparent;
+        }
+        
+        nav a:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        main { max-width: 1300px; margin: 0 auto; padding: 2rem; }
+        section { margin-bottom: 3rem; }
+        
+        section h2 {
+            color: var(--accent);
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary);
+            display: inline-block;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.2rem;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.3rem;
+            border: 1px solid var(--border);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-color: var(--primary);
+        }
+        
+        .card h3 {
+            color: var(--secondary);
+            margin-bottom: 0.6rem;
+            font-size: 1.05rem;
+        }
+        
+        .card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        code {
+            background: var(--code-bg);
+            color: #7dd3fc;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            display: block;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.82rem;
+            overflow-x: auto;
+            white-space: pre;
+            border: 1px solid var(--border);
+        }
+        
+        .inline-code {
+            display: inline;
+            padding: 0.15rem 0.4rem;
+            font-size: 0.85rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        
+        th, td {
+            padding: 0.8rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        th {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:hover { background: rgba(6, 182, 212, 0.1); }
+        
+        .tip {
+            background: rgba(139, 92, 246, 0.15);
+            border-left: 4px solid var(--secondary);
+            padding: 0.8rem 1rem;
+            border-radius: 0 8px 8px 0;
+            margin: 0.8rem 0;
+            font-size: 0.9rem;
+        }
+        
+        .demo {
+            background: var(--code-bg);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 0.8rem;
+            border: 1px solid var(--border);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+            border-top: 1px solid var(--border);
+        }
+</style>
+</head>
+<body>
+    <header>
+        <h1>🎨 CSS 知识点速查手册</h1>
+        <p>快速学习 · 高效记忆 · 便捷查阅</p>
+    </header>
+    
+    <nav>
+        <a href="#intro">引入方式</a>
+        <a href="#selector">选择器</a>
+        <a href="#box">盒模型</a>
+        <a href="#text">文本样式</a>
+        <a href="#background">背景</a>
+        <a href="#layout">布局</a>
+        <a href="#flex">Flexbox</a>
+        <a href="#grid">Grid</a>
+        <a href="#position">定位</a>
+        <a href="#transform">变换</a>
+        <a href="#transition">过渡动画</a>
+        <a href="#responsive">响应式</a>
+        <a href="#pseudo">伪类伪元素</a>
+        <a href="#units">单位</a>
+    </nav>
+    
+    <main>
+        <!-- 引入方式 -->
+        <section id="intro">
+            <h2>📥 CSS 引入方式</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>内联样式</h3>
+                    <p>直接写在元素的 style 属性中</p>
+                    <code>&lt;p style="color: red; font-size: 16px;"&gt;
+  文本内容
+&lt;/p&gt;</code>
+                    <div class="tip">⚠️ 优先级最高，但不推荐大量使用</div>
+                </div>
+                <div class="card">
+                    <h3>内部样式表</h3>
+                    <p>写在 &lt;style&gt; 标签中</p>
+                    <code>&lt;head&gt;
+  &lt;style&gt;
+    p { color: blue; }
+    .title { font-size: 24px; }
+  &lt;/style&gt;
+&lt;/head&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>外部样式表</h3>
+                    <p>通过 &lt;link&gt; 引入外部 CSS 文件</p>
+                    <code>&lt;head&gt;
+  &lt;link rel="stylesheet" 
+        href="styles.css"&gt;
+&lt;/head&gt;</code>
+                    <div class="tip">✅ 推荐方式，便于维护和缓存</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 选择器 -->
+        <section id="selector">
+            <h2>🎯 选择器</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>基础选择器</h3>
+                    <p>最常用的选择器类型</p>
+                    <code>/* 元素选择器 */
+p { color: red; }
+
+/* 类选择器 */
+.classname { color: blue; }
+
+/* ID 选择器 */
+#idname { color: green; }
+
+/* 通配符选择器 */
+* { margin: 0; }</code>
+                </div>
+                <div class="card">
+                    <h3>组合选择器</h3>
+                    <p>多个选择器的组合</p>
+                    <code>/* 后代选择器 (空格) */
+div p { }
+
+/* 子元素选择器 */
+div > p { }
+
+/* 相邻兄弟选择器 */
+h1 + p { }
+
+/* 通用兄弟选择器 */
+h1 ~ p { }
+
+/* 分组选择器 */
+h1, h2, h3 { }</code>
+                </div>
+                <div class="card">
+                    <h3>属性选择器</h3>
+                    <p>根据属性匹配元素</p>
+                    <code>/* 有该属性 */
+[disabled] { }
+
+/* 属性等于值 */
+[type="text"] { }
+
+/* 属性值包含 */
+[class*="btn"] { }
+
+/* 属性值开头 */
+[href^="https"] { }
+
+/* 属性值结尾 */
+[src$=".png"] { }</code>
+                </div>
+                <div class="card">
+                    <h3>选择器优先级</h3>
+                    <p>权重计算规则</p>
+                    <code>!important        最高优先级
+内联样式           1000
+ID 选择器          100
+类/属性/伪类       10
+元素/伪元素        1
+通配符 *           0
+
+/* 示例 */
+#nav .item a { }  /* 100+10+1=111 */
+div.box p { }     /* 1+10+1=12 */</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 盒模型 -->
+        <section id="box">
+            <h2>📦 盒模型</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>盒模型组成</h3>
+                    <p>content + padding + border + margin</p>
+                    <code>┌─────────── margin ───────────┐
+│ ┌──────── border ──────────┐ │
+│ │ ┌────── padding ──────┐  │ │
+│ │ │ ┌──── content ────┐ │  │ │
+│ │ │ │                 │ │  │ │
+│ │ │ └─────────────────┘ │  │ │
+│ │ └─────────────────────┘  │ │
+│ └──────────────────────────┘ │
+└──────────────────────────────┘</code>
+                </div>
+                <div class="card">
+                    <h3>box-sizing</h3>
+                    <p>盒模型计算方式</p>
+                    <code>/* 标准盒模型 (默认) */
+box-sizing: content-box;
+/* width = content */
+
+/* 怪异盒模型 */
+box-sizing: border-box;
+/* width = content + padding + border */
+
+/* 推荐全局设置 */
+*, *::before, *::after {
+  box-sizing: border-box;
+}</code>
+                </div>
+                <div class="card">
+                    <h3>margin 外边距</h3>
+                    <p>元素外部间距</p>
+                    <code>margin: 10px;              /* 四边 */
+margin: 10px 20px;         /* 上下 左右 */
+margin: 10px 20px 30px;    /* 上 左右 下 */
+margin: 10px 20px 30px 40px; /* 上右下左 */
+
+margin-top: 10px;
+margin-right: 20px;
+margin-bottom: 30px;
+margin-left: 40px;
+
+margin: 0 auto;  /* 水平居中 */</code>
+                </div>
+                <div class="card">
+                    <h3>padding 内边距</h3>
+                    <p>元素内部间距</p>
+                    <code>padding: 10px;
+padding: 10px 20px;
+padding: 10px 20px 30px;
+padding: 10px 20px 30px 40px;
+
+padding-top: 10px;
+padding-right: 20px;
+padding-bottom: 30px;
+padding-left: 40px;</code>
+                </div>
+                <div class="card">
+                    <h3>border 边框</h3>
+                    <p>元素边框样式</p>
+                    <code>border: 1px solid #333;
+
+border-width: 1px;
+border-style: solid;  /* dashed dotted double */
+border-color: #333;
+
+border-top: 2px dashed red;
+border-radius: 10px;      /* 圆角 */
+border-radius: 50%;       /* 圆形 */
+border-radius: 10px 20px; /* 椭圆角 */</code>
+                </div>
+                <div class="card">
+                    <h3>宽高设置</h3>
+                    <p>元素尺寸控制</p>
+                    <code>width: 200px;
+height: 100px;
+
+min-width: 100px;
+max-width: 500px;
+min-height: 50px;
+max-height: 300px;
+
+/* 视口单位 */
+width: 100vw;
+height: 100vh;</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 文本样式 -->
+        <section id="text">
+            <h2>✏️ 文本样式</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>字体属性</h3>
+                    <p>字体相关设置</p>
+                    <code>font-family: Arial, sans-serif;
+font-size: 16px;
+font-weight: bold;    /* 100-900 */
+font-style: italic;   /* normal oblique */
+
+/* 简写 */
+font: italic bold 16px/1.5 Arial;</code>
+                </div>
+                <div class="card">
+                    <h3>文本属性</h3>
+                    <p>文本排版控制</p>
+                    <code>color: #333;
+text-align: center;   /* left right justify */
+text-decoration: underline; /* none line-through */
+text-transform: uppercase;  /* lowercase capitalize */
+text-indent: 2em;     /* 首行缩进 */
+letter-spacing: 2px;  /* 字间距 */
+word-spacing: 5px;    /* 词间距 */
+line-height: 1.5;     /* 行高 */
+white-space: nowrap;  /* 不换行 */</code>
+                </div>
+                <div class="card">
+                    <h3>文本溢出</h3>
+                    <p>处理超出内容</p>
+                    <code>/* 单行省略 */
+overflow: hidden;
+white-space: nowrap;
+text-overflow: ellipsis;
+
+/* 多行省略 */
+display: -webkit-box;
+-webkit-box-orient: vertical;
+-webkit-line-clamp: 3;
+overflow: hidden;</code>
+                </div>
+                <div class="card">
+                    <h3>文本阴影</h3>
+                    <p>添加文字阴影效果</p>
+                    <code>/* x偏移 y偏移 模糊 颜色 */
+text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+
+/* 多重阴影 */
+text-shadow: 
+  1px 1px 2px #000,
+  0 0 10px #fff;</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 背景 -->
+        <section id="background">
+            <h2>🖼️ 背景</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>背景颜色</h3>
+                    <p>各种颜色表示法</p>
+                    <code>background-color: red;
+background-color: #ff0000;
+background-color: #f00;
+background-color: rgb(255, 0, 0);
+background-color: rgba(255, 0, 0, 0.5);
+background-color: hsl(0, 100%, 50%);
+background-color: transparent;</code>
+                </div>
+                <div class="card">
+                    <h3>背景图片</h3>
+                    <p>图片背景设置</p>
+                    <code>background-image: url('bg.jpg');
+background-repeat: no-repeat; /* repeat-x repeat-y */
+background-position: center center;
+background-size: cover;  /* contain 100% auto */
+background-attachment: fixed; /* scroll */
+
+/* 简写 */
+background: url('bg.jpg') no-repeat center/cover;</code>
+                </div>
+                <div class="card">
+                    <h3>渐变背景</h3>
+                    <p>线性和径向渐变</p>
+                    <code>/* 线性渐变 */
+background: linear-gradient(to right, #f00, #00f);
+background: linear-gradient(45deg, #f00, #00f);
+background: linear-gradient(#f00 0%, #0f0 50%, #00f 100%);
+
+/* 径向渐变 */
+background: radial-gradient(circle, #f00, #00f);
+background: radial-gradient(ellipse at top, #f00, #00f);
+
+/* 重复渐变 */
+background: repeating-linear-gradient(
+  45deg, #f00, #f00 10px, #00f 10px, #00f 20px
+);</code>
+                </div>
+                <div class="card">
+                    <h3>多重背景</h3>
+                    <p>叠加多个背景</p>
+                    <code>background: 
+  url('top.png') no-repeat top,
+  url('bottom.png') no-repeat bottom,
+  linear-gradient(#fff, #eee);
+
+/* 背景裁剪 */
+background-clip: border-box;  /* padding-box content-box */
+background-origin: padding-box;</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 布局 -->
+        <section id="layout">
+            <h2>📐 布局基础</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>display 属性</h3>
+                    <p>元素显示类型</p>
+                    <code>display: block;        /* 块级元素 */
+display: inline;       /* 行内元素 */
+display: inline-block; /* 行内块 */
+display: none;         /* 隐藏 */
+display: flex;         /* 弹性布局 */
+display: grid;         /* 网格布局 */
+display: table;        /* 表格布局 */
+
+visibility: hidden;    /* 隐藏但占位 */</code>
+                </div>
+                <div class="card">
+                    <h3>浮动</h3>
+                    <p>传统布局方式</p>
+                    <code>float: left;   /* right none */
+
+/* 清除浮动 */
+clear: both;   /* left right */
+
+/* clearfix 技巧 */
+.clearfix::after {
+  content: "";
+  display: block;
+  clear: both;
+}</code>
+                </div>
+                <div class="card">
+                    <h3>overflow 溢出</h3>
+                    <p>内容溢出处理</p>
+                    <code>overflow: visible;  /* 默认，可见 */
+overflow: hidden;   /* 隐藏 */
+overflow: scroll;   /* 滚动条 */
+overflow: auto;     /* 自动 */
+
+overflow-x: hidden;
+overflow-y: auto;</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flexbox -->
+        <section id="flex">
+            <h2>💪 Flexbox 弹性布局</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>容器属性</h3>
+                    <p>设置在父元素上</p>
+                    <code>display: flex;
+
+/* 主轴方向 */
+flex-direction: row;          /* 默认 */
+flex-direction: row-reverse;
+flex-direction: column;
+flex-direction: column-reverse;
+
+/* 换行 */
+flex-wrap: nowrap;   /* wrap wrap-reverse */
+
+/* 简写 */
+flex-flow: row wrap;</code>
+                </div>
+                <div class="card">
+                    <h3>主轴对齐</h3>
+                    <p>justify-content</p>
+                    <code>justify-content: flex-start;   /* 起点 */
+justify-content: flex-end;     /* 终点 */
+justify-content: center;       /* 居中 */
+justify-content: space-between;/* 两端对齐 */
+justify-content: space-around; /* 等距环绕 */
+justify-content: space-evenly; /* 完全等距 */</code>
+                </div>
+                <div class="card">
+                    <h3>交叉轴对齐</h3>
+                    <p>align-items / align-content</p>
+                    <code>/* 单行对齐 */
+align-items: stretch;    /* 拉伸填充 */
+align-items: flex-start; /* 起点 */
+align-items: flex-end;   /* 终点 */
+align-items: center;     /* 居中 */
+align-items: baseline;   /* 基线 */
+
+/* 多行对齐 */
+align-content: flex-start;
+align-content: center;
+align-content: space-between;</code>
+                </div>
+                <div class="card">
+                    <h3>子项属性</h3>
+                    <p>设置在子元素上</p>
+                    <code>/* 排列顺序 */
+order: 0;  /* 默认，数值越小越靠前 */
+
+/* 放大比例 */
+flex-grow: 0;   /* 默认不放大 */
+
+/* 缩小比例 */
+flex-shrink: 1; /* 默认可缩小 */
+
+/* 基准大小 */
+flex-basis: auto;
+
+/* 简写 */
+flex: 1;        /* 1 1 0% */
+flex: auto;     /* 1 1 auto */
+flex: none;     /* 0 0 auto */
+
+/* 单独对齐 */
+align-self: center;</code>
+                </div>
+                <div class="card">
+                    <h3>Flex 居中技巧</h3>
+                    <p>最简单的居中方案</p>
+                    <code>/* 水平垂直居中 */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 或者 */
+.container {
+  display: flex;
+}
+.item {
+  margin: auto;
+}</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- Grid -->
+        <section id="grid">
+            <h2>🔲 Grid 网格布局</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>定义网格</h3>
+                    <p>创建行和列</p>
+                    <code>display: grid;
+
+/* 定义列 */
+grid-template-columns: 100px 200px 100px;
+grid-template-columns: 1fr 2fr 1fr;
+grid-template-columns: repeat(3, 1fr);
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+
+/* 定义行 */
+grid-template-rows: 100px auto 100px;
+
+/* 间距 */
+gap: 20px;
+row-gap: 10px;
+column-gap: 20px;</code>
+                </div>
+                <div class="card">
+                    <h3>网格对齐</h3>
+                    <p>整体和单元格对齐</p>
+                    <code>/* 整体对齐 */
+justify-content: center;  /* 水平 */
+align-content: center;    /* 垂直 */
+
+/* 单元格内对齐 */
+justify-items: center;
+align-items: center;
+
+/* 简写 */
+place-content: center;
+place-items: center;</code>
+                </div>
+                <div class="card">
+                    <h3>子项定位</h3>
+                    <p>指定子项位置</p>
+                    <code>/* 列位置 */
+grid-column-start: 1;
+grid-column-end: 3;
+grid-column: 1 / 3;
+grid-column: 1 / span 2;
+
+/* 行位置 */
+grid-row: 1 / 3;
+
+/* 简写 */
+grid-area: 1 / 1 / 3 / 3;
+
+/* 单项对齐 */
+justify-self: center;
+align-self: center;</code>
+                </div>
+                <div class="card">
+                    <h3>命名网格区域</h3>
+                    <p>使用名称定义布局</p>
+                    <code>.container {
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "nav    main   aside"
+    "footer footer footer";
+  grid-template-rows: 60px 1fr 40px;
+  grid-template-columns: 200px 1fr 200px;
+}
+
+.header { grid-area: header; }
+.nav    { grid-area: nav; }
+.main   { grid-area: main; }
+.aside  { grid-area: aside; }
+.footer { grid-area: footer; }</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 定位 -->
+        <section id="position">
+            <h2>📍 定位</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>position 属性</h3>
+                    <p>定位方式</p>
+                    <code>position: static;    /* 默认，正常流 */
+position: relative;  /* 相对定位 */
+position: absolute;  /* 绝对定位 */
+position: fixed;     /* 固定定位 */
+position: sticky;    /* 粘性定位 */
+
+/* 偏移属性 */
+top: 10px;
+right: 20px;
+bottom: 10px;
+left: 20px;</code>
+                </div>
+                <div class="card">
+                    <h3>相对定位</h3>
+                    <p>相对于自身原位置</p>
+                    <code>.box {
+  position: relative;
+  top: 20px;
+  left: 30px;
+}
+/* 元素仍占据原来位置 */
+/* 常用于给子元素提供定位参考 */</code>
+                </div>
+                <div class="card">
+                    <h3>绝对定位</h3>
+                    <p>相对于最近定位祖先</p>
+                    <code>.parent {
+  position: relative;  /* 定位参考 */
+}
+
+.child {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+/* 脱离文档流 */
+/* 找不到定位祖先则相对于 viewport */</code>
+                </div>
+                <div class="card">
+                    <h3>固定定位</h3>
+                    <p>相对于视口固定</p>
+                    <code>/* 固定导航栏 */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* 回到顶部按钮 */
+.back-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+}</code>
+                </div>
+                <div class="card">
+                    <h3>粘性定位</h3>
+                    <p>滚动到阈值时固定</p>
+                    <code>.sticky-header {
+  position: sticky;
+  top: 0;  /* 触发阈值 */
+}
+/* 滚动到顶部时变为固定 */
+/* 需要父元素有足够高度 */</code>
+                </div>
+                <div class="card">
+                    <h3>z-index 层叠</h3>
+                    <p>控制堆叠顺序</p>
+                    <code>z-index: 1;
+z-index: 100;
+z-index: -1;
+z-index: auto;
+
+/* 只对定位元素有效 */
+/* 数值越大越靠上 */
+/* 同级比较，子元素继承父级层叠上下文 */</code>
+                </div>
+                <div class="card">
+                    <h3>居中定位技巧</h3>
+                    <p>绝对定位居中</p>
+                    <code>/* 方法1: transform */
+.center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* 方法2: margin auto */
+.center {
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  margin: auto;
+  width: 200px;
+  height: 100px;
+}</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 变换 -->
+        <section id="transform">
+            <h2>🔄 变换 Transform</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>2D 变换</h3>
+                    <p>平移、旋转、缩放、倾斜</p>
+                    <code>/* 平移 */
+transform: translate(50px, 100px);
+transform: translateX(50px);
+transform: translateY(100px);
+
+/* 旋转 */
+transform: rotate(45deg);
+
+/* 缩放 */
+transform: scale(1.5);
+transform: scale(2, 0.5);
+transform: scaleX(2);
+
+/* 倾斜 */
+transform: skew(10deg, 20deg);
+transform: skewX(10deg);</code>
+                </div>
+                <div class="card">
+                    <h3>3D 变换</h3>
+                    <p>三维空间变换</p>
+                    <code>/* 3D 平移 */
+transform: translate3d(x, y, z);
+transform: translateZ(100px);
+
+/* 3D 旋转 */
+transform: rotateX(45deg);
+transform: rotateY(45deg);
+transform: rotateZ(45deg);
+transform: rotate3d(1, 1, 0, 45deg);
+
+/* 透视 */
+perspective: 1000px;
+transform-style: preserve-3d;
+backface-visibility: hidden;</code>
+                </div>
+                <div class="card">
+                    <h3>组合变换</h3>
+                    <p>多个变换叠加</p>
+                    <code>/* 从右到左依次应用 */
+transform: translate(50px) rotate(45deg) scale(1.2);
+
+/* 变换原点 */
+transform-origin: center;  /* 默认 */
+transform-origin: top left;
+transform-origin: 50% 50%;
+transform-origin: 0 0;</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 过渡动画 -->
+        <section id="transition">
+            <h2>✨ 过渡与动画</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>transition 过渡</h3>
+                    <p>属性变化的平滑过渡</p>
+                    <code>/* 单个属性 */
+transition-property: transform;
+transition-duration: 0.3s;
+transition-timing-function: ease;
+transition-delay: 0s;
+
+/* 简写 */
+transition: transform 0.3s ease;
+transition: all 0.3s ease-in-out;
+
+/* 多个属性 */
+transition: 
+  transform 0.3s ease,
+  opacity 0.5s linear;</code>
+                </div>
+                <div class="card">
+                    <h3>缓动函数</h3>
+                    <p>timing-function 值</p>
+                    <code>ease        /* 默认，慢-快-慢 */
+linear      /* 匀速 */
+ease-in     /* 慢速开始 */
+ease-out    /* 慢速结束 */
+ease-in-out /* 慢-快-慢 */
+
+/* 贝塞尔曲线 */
+cubic-bezier(0.68, -0.55, 0.265, 1.55)
+
+/* 步进 */
+steps(4, end)</code>
+                </div>
+                <div class="card">
+                    <h3>@keyframes 动画</h3>
+                    <p>定义关键帧动画</p>
+                    <code>@keyframes slide {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-30px); }
+}</code>
+                </div>
+                <div class="card">
+                    <h3>animation 属性</h3>
+                    <p>应用动画</p>
+                    <code>animation-name: slide;
+animation-duration: 1s;
+animation-timing-function: ease;
+animation-delay: 0s;
+animation-iteration-count: infinite; /* 次数 */
+animation-direction: alternate;      /* 方向 */
+animation-fill-mode: forwards;       /* 结束状态 */
+animation-play-state: running;       /* paused */
+
+/* 简写 */
+animation: slide 1s ease infinite alternate;</code>
+                </div>
+                <div class="card">
+                    <h3>常用动画示例</h3>
+                    <p>实用动画效果</p>
+                    <code>/* 淡入 */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 脉冲 */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* 旋转 */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 抖动 */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-10px); }
+  75% { transform: translateX(10px); }
+}</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 响应式 -->
+        <section id="responsive">
+            <h2>📱 响应式设计</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>媒体查询</h3>
+                    <p>根据条件应用样式</p>
+                    <code>/* 最大宽度 */
+@media (max-width: 768px) {
+  .container { padding: 10px; }
+}
+
+/* 最小宽度 */
+@media (min-width: 1024px) {
+  .container { max-width: 1200px; }
+}
+
+/* 范围 */
+@media (min-width: 768px) and (max-width: 1024px) {
+  /* 平板样式 */
+}</code>
+                </div>
+                <div class="card">
+                    <h3>常用断点</h3>
+                    <p>响应式断点参考</p>
+                    <code>/* 手机 */
+@media (max-width: 576px) { }
+
+/* 平板 */
+@media (min-width: 577px) and (max-width: 992px) { }
+
+/* 桌面 */
+@media (min-width: 993px) { }
+
+/* 大屏 */
+@media (min-width: 1200px) { }
+
+/* 超大屏 */
+@media (min-width: 1400px) { }</code>
+                </div>
+                <div class="card">
+                    <h3>其他媒体特性</h3>
+                    <p>更多查询条件</p>
+                    <code>/* 横屏/竖屏 */
+@media (orientation: landscape) { }
+@media (orientation: portrait) { }
+
+/* 高分屏 */
+@media (-webkit-min-device-pixel-ratio: 2) { }
+@media (min-resolution: 2dppx) { }
+
+/* 暗色模式 */
+@media (prefers-color-scheme: dark) {
+  body { background: #1a1a1a; color: #fff; }
+}
+
+/* 减少动画 */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}</code>
+                </div>
+                <div class="card">
+                    <h3>容器查询</h3>
+                    <p>基于容器尺寸的响应式</p>
+                    <code>/* 定义容器 */
+.card-container {
+  container-type: inline-size;
+  container-name: card;
+}
+
+/* 容器查询 */
+@container card (min-width: 400px) {
+  .card {
+    display: flex;
+    gap: 1rem;
+  }
+}</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 伪类伪元素 -->
+        <section id="pseudo">
+            <h2>🎭 伪类与伪元素</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>状态伪类</h3>
+                    <p>元素状态选择</p>
+                    <code>a:link { }      /* 未访问 */
+a:visited { }   /* 已访问 */
+a:hover { }     /* 悬停 */
+a:active { }    /* 激活 */
+
+input:focus { }    /* 聚焦 */
+input:disabled { } /* 禁用 */
+input:checked { }  /* 选中 */
+input:valid { }    /* 验证通过 */
+input:invalid { }  /* 验证失败 */
+input:required { } /* 必填 */</code>
+                </div>
+                <div class="card">
+                    <h3>结构伪类</h3>
+                    <p>根据位置选择</p>
+                    <code>:first-child { }    /* 第一个子元素 */
+:last-child { }     /* 最后一个 */
+:nth-child(2) { }   /* 第2个 */
+:nth-child(odd) { } /* 奇数 */
+:nth-child(even) { }/* 偶数 */
+:nth-child(3n) { }  /* 3的倍数 */
+:nth-child(3n+1) { }/* 1,4,7... */
+:nth-last-child(2) { } /* 倒数第2个 */
+
+:first-of-type { }  /* 同类型第一个 */
+:last-of-type { }
+:nth-of-type(2) { }
+:only-child { }     /* 唯一子元素 */
+:empty { }          /* 空元素 */</code>
+                </div>
+                <div class="card">
+                    <h3>其他伪类</h3>
+                    <p>更多选择方式</p>
+                    <code>:not(.class) { }    /* 排除 */
+:is(h1, h2, h3) { } /* 匹配任一 */
+:where(h1, h2) { }  /* 同 :is，优先级为0 */
+:has(.child) { }    /* 包含某子元素 */
+
+:root { }           /* 根元素 */
+:target { }         /* 锚点目标 */
+
+/* 表单相关 */
+:placeholder-shown { }
+:autofill { }
+:default { }</code>
+                </div>
+                <div class="card">
+                    <h3>伪元素</h3>
+                    <p>创建虚拟元素</p>
+                    <code>/* 前后插入内容 */
+.box::before {
+  content: "★";
+  color: gold;
+}
+.box::after {
+  content: "";
+  display: block;
+}
+
+/* 首字母/首行 */
+p::first-letter { font-size: 2em; }
+p::first-line { font-weight: bold; }
+
+/* 选中文本 */
+::selection {
+  background: #b3d4fc;
+  color: #000;
+}
+
+/* 占位符 */
+input::placeholder {
+  color: #999;
+}</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 单位 -->
+        <section id="units">
+            <h2>📏 CSS 单位</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>单位</th>
+                        <th>类型</th>
+                        <th>说明</th>
+                        <th>示例</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>px</td><td>绝对</td><td>像素</td><td>font-size: 16px;</td></tr>
+                    <tr><td>em</td><td>相对</td><td>相对父元素字体大小</td><td>padding: 1.5em;</td></tr>
+                    <tr><td>rem</td><td>相对</td><td>相对根元素字体大小</td><td>font-size: 1.2rem;</td></tr>
+                    <tr><td>%</td><td>相对</td><td>相对父元素</td><td>width: 50%;</td></tr>
+                    <tr><td>vw</td><td>视口</td><td>视口宽度的 1%</td><td>width: 100vw;</td></tr>
+                    <tr><td>vh</td><td>视口</td><td>视口高度的 1%</td><td>height: 100vh;</td></tr>
+                    <tr><td>vmin</td><td>视口</td><td>vw 和 vh 中较小值</td><td>font-size: 5vmin;</td></tr>
+                    <tr><td>vmax</td><td>视口</td><td>vw 和 vh 中较大值</td><td>width: 50vmax;</td></tr>
+                    <tr><td>dvh</td><td>动态视口</td><td>动态视口高度（移动端）</td><td>height: 100dvh;</td></tr>
+                    <tr><td>ch</td><td>相对</td><td>字符 "0" 的宽度</td><td>max-width: 60ch;</td></tr>
+                    <tr><td>fr</td><td>弹性</td><td>Grid 剩余空间份数</td><td>grid-template-columns: 1fr 2fr;</td></tr>
+                    <tr><td>calc()</td><td>计算</td><td>混合单位计算</td><td>width: calc(100% - 20px);</td></tr>
+                    <tr><td>clamp()</td><td>限制</td><td>最小值、首选值、最大值</td><td>font-size: clamp(1rem, 2vw, 2rem);</td></tr>
+                    <tr><td>min()</td><td>比较</td><td>取最小值</td><td>width: min(100%, 500px);</td></tr>
+                    <tr><td>max()</td><td>比较</td><td>取最大值</td><td>width: max(300px, 50%);</td></tr>
+                </tbody>
+            </table>
+            <div class="tip" style="margin-top: 1.5rem;">
+                💡 推荐：布局用 rem/em/%，视口相关用 vw/vh，精确控制用 px，响应式字体用 clamp()
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>📚 CSS 知识点速查手册 | 持续学习，不断进步</p>
+    </footer>
+</body>
+</html>

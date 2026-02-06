@@ -1,0 +1,2667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajax功能点归纳总结</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* 侧边栏样式 */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #2c3e50 0%, #1a252f 100%);
+            color: white;
+            padding: 25px 0;
+            overflow-y: auto;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            box-shadow: 3px 0 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            padding: 0 25px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 25px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
+
+        .nav-section {
+            margin-bottom: 30px;
+        }
+
+        .nav-section h3 {
+            padding: 0 25px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #3498db;
+            margin-bottom: 15px;
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            padding: 12px 25px;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links li:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-left: 3px solid #3498db;
+        }
+
+        .nav-links li.active {
+            background-color: rgba(52, 152, 219, 0.1);
+            border-left: 3px solid #3498db;
+            color: #3498db;
+        }
+
+        .nav-links li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* 主内容区样式 */
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .search-box {
+            flex: 1;
+            max-width: 500px;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 50px;
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            box-shadow: 0 6px 16px rgba(52, 152, 219, 0.2);
+        }
+
+        .page-title {
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .page-subtitle {
+            color: #7f8c8d;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        /* 功能卡片样式 */
+        .section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f1f1f1;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 12px;
+            color: #3498db;
+        }
+
+        .section-content {
+            margin-bottom: 25px;
+        }
+
+        .section-content p {
+            margin-bottom: 15px;
+        }
+
+        .code-block {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .code-header span {
+            font-weight: bold;
+            color: #3498db;
+        }
+
+        .copy-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+        }
+
+        .copy-btn:hover {
+            background-color: #2980b9;
+        }
+
+        .code-block pre {
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            white-space: pre;
+        }
+
+        .highlight {
+            background-color: rgba(52, 152, 219, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .nav-links {
+                display: flex;
+                overflow-x: auto;
+                padding-bottom: 10px;
+            }
+
+            .nav-links li {
+                white-space: nowrap;
+                border-left: none;
+                border-bottom: 3px solid transparent;
+            }
+
+            .nav-links li:hover,
+            .nav-links li.active {
+                border-left: none;
+                border-bottom: 3px solid #3498db;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .main-content {
+                padding: 20px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            margin-top: 30px;
+        }
+
+        .feature-list {
+            margin: 20px 0;
+            padding-left: 20px;
+        }
+
+        .feature-list li {
+            margin-bottom: 10px;
+        }
+
+        .example-output {
+            background-color: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .example-output h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        #demo-output {
+            min-height: 100px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 5px;
+            border: 1px solid #eee;
+        }
+
+        .demo-btn {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 15px;
+            transition: background-color 0.3s;
+        }
+
+        .demo-btn:hover {
+            background-color: #27ae60;
+        }
+
+        .demo-btn.secondary {
+            background-color: #3498db;
+        }
+
+        .demo-btn.secondary:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- 侧边栏导航 -->
+        <div class="sidebar">
+            <div class="logo">
+                <h1>Ajax功能总结</h1>
+                <p>全面归纳，方便学习与搜索</p>
+            </div>
+
+            <div class="nav-section">
+                <h3>基础知识</h3>
+                <ul class="nav-links">
+                    <li class="active" data-section="intro"><i>✓</i> Ajax介绍</li>
+                    <li data-section="xhr-basics"><i>⚙</i> XMLHttpRequest基础</li>
+                    <li data-section="fetch-basics"><i>🔄</i> Fetch API基础</li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <h3>请求方法</h3>
+                <ul class="nav-links">
+                    <li data-section="get-request"><i>⬇</i> GET请求</li>
+                    <li data-section="post-request"><i>⬆</i> POST请求</li>
+                    <li data-section="put-delete"><i>🔄</i> PUT/DELETE请求</li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <h3>高级功能</h3>
+                <ul class="nav-links">
+                    <li data-section="async-await"><i>⏳</i> Async/Await</li>
+                    <li data-section="error-handling"><i>⚠</i> 错误处理</li>
+                    <li data-section="timeout-abort"><i>⏱</i> 超时与取消</li>
+                    <li data-section="progress"><i>📊</i> 进度监控</li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <h3>数据处理</h3>
+                <ul class="nav-links">
+                    <li data-section="json-data"><i>📝</i> JSON数据处理</li>
+                    <li data-section="form-data"><i>📄</i> FormData处理</li>
+                    <li data-section="headers"><i>📋</i> 请求头设置</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <div class="header">
+                <div>
+                    <h1 class="page-title">Ajax功能点归纳总结</h1>
+                    <p class="page-subtitle">学习、记忆、搜索与实用代码示例</p>
+                </div>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="搜索Ajax功能点...">
+                </div>
+            </div>
+
+            <!-- Ajax介绍 -->
+            <div id="intro" class="section">
+                <h2 class="section-title"><i>ℹ</i> Ajax介绍</h2>
+                <div class="section-content">
+                    <p><span class="highlight">Ajax</span> (Asynchronous JavaScript and XML)
+                        是一种创建快速动态网页的技术，它允许网页在不重新加载整个页面的情况下与服务器交换数据并更新部分网页内容。</p>
+                    <p>Ajax的核心是 <span class="highlight">XMLHttpRequest</span> 对象（现代浏览器中也使用 <span class="highlight">Fetch
+                            API</span>），它使得浏览器可以异步地向服务器发送请求和接收响应。</p>
+                    <p>Ajax的主要优点：</p>
+                    <ul class="feature-list">
+                        <li><strong>异步通信</strong>：不阻塞用户界面，提升用户体验</li>
+                        <li><strong>局部更新</strong>：只更新需要改变的部分，减少数据传输</li>
+                        <li><strong>减少服务器负载</strong>：不需要重新加载整个页面</li>
+                        <li><strong>标准化</strong>：得到所有现代浏览器的支持</li>
+                    </ul>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Ajax基本工作原理</span>
+                    </div>
+                    <pre><code>// Ajax请求的基本流程
+1. 创建XMLHttpRequest对象
+2. 配置请求（方法、URL、异步标志）
+3. 设置响应处理函数
+4. 发送请求
+5. 处理服务器响应
+
+// 或者使用更现代的Fetch API
+1. 调用fetch()方法
+2. 处理返回的Promise
+3. 解析响应数据
+4. 处理数据或错误</code></pre>
+                </div>
+            </div>
+
+            <!-- XMLHttpRequest基础 -->
+            <div id="xhr-basics" class="section" style="display: none;">
+                <h2 class="section-title"><i>⚙</i> XMLHttpRequest基础</h2>
+                <div class="section-content">
+                    <p><span class="highlight">XMLHttpRequest</span> 是Ajax技术的核心对象，用于在浏览器和服务器之间传输数据。</p>
+                    <p>虽然名称中有"XML"，但它可以处理任何类型的数据，包括JSON、HTML、文本等。</p>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>XMLHttpRequest基本用法</span>
+                        <button class="copy-btn">复制代码</button>
+                    </div>
+                    <pre><code>// 1. 创建XMLHttpRequest对象
+const xhr = new XMLHttpRequest();
+
+// 2. 配置请求
+xhr.open('GET', 'https://api.example.com/data', true);
+
+// 3. 设置响应处理函数
+xhr.onreadystatechange = function() {
+    if (xhr.readyState === 4) { // 请求完成
+        if (xhr.status === 200) { // 成功响应
+            console.log('响应数据:', xhr.responseText);
+            // 处理响应数据
+            document.getElementById('result').innerHTML = xhr.responseText;
+        } else {
+            console.error('请求失败:', xhr.status, xhr.statusText);
+        }
+    }
+};
+
+// 4. 发送请求
+xhr.send();</code></pre>
+                </div>
+
+                <div class="example-output">
+                    <h4>示例演示</h4>
+                    <div id="demo-output-1">点击按钮测试XMLHttpRequest请求</div>
+                    <button class="demo-btn" onclick="demoXHR()">测试XMLHttpRequest</button>
+                </div>
+            </div>
+
+            <!-- Fetch API基础 -->
+            <div id="fetch-basics" class="section" style="display: none;">
+                <h2 class="section-title"><i>🔄</i> Fetch API基础</h2>
+                <div class="section-content">
+                    <p><span class="highlight">Fetch API</span> 是现代浏览器提供的更强大、更灵活的请求API，它基于Promise，语法更简洁。</p>
+                    <p>与XMLHttpRequest相比，Fetch API具有更清晰的语法和更好的错误处理机制。</p>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Fetch API基本用法</span>
+                        <button class="copy-btn">复制代码</button>
+                    </div>
+                    <pre><code>// 基本GET请求
+fetch('https://api.example.com/data')
+    .then(response => {
+        if (!response.ok) {
+            throw new Error('网络响应不正常');
+        }
+        return response.json(); // 解析JSON响应
+    })
+    .then(data => {
+        console.log('获取的数据:', data);
+        // 处理数据
+    })
+    .catch(error => {
+        console.error('请求失败:', error);
+        // 处理错误
+    });
+
+// 带配置的POST请求
+fetch('https://api.example.com/data', {
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+        name: 'John',
+        age: 30
+    })
+})
+.then(response => response.json())
+.then(data => console.log('成功:', data))
+.catch(error => console.error('错误:', error));</code></pre>
+                </div>
+
+                <div class="example-output">
+                    <h4>示例演示</h4>
+                    <div id="demo-output-2">点击按钮测试Fetch API请求</div>
+                    <button class="demo-btn" onclick="demoFetch()">测试Fetch API</button>
+                </div>
+            </div>
+
+            <!-- GET请求 -->
+            <div id="get-request" class="section" style="display: none;">
+                <h2 class="section-title"><i>⬇</i> GET请求</h2>
+                <div class="section-content">
+                    <p><span class="highlight">GET请求</span> 用于从服务器获取数据，是最常见的HTTP请求方法。</p>
+                    <p>GET请求的参数通常附加在URL后面（查询字符串），有长度限制，且数据在URL中可见。</p>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>GET请求示例</span>
+                        <button class="copy-btn">复制代码</button>
+                    </div>
+                    <pre><code>// 使用XMLHttpRequest发送GET请求
+function getDataWithXHR() {
+    const xhr = new XMLHttpRequest();
+    const url = 'https://api.example.com/users?id=123&limit=10';
+    
+    xhr.open('GET', url, true);
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4 && xhr.status === 200) {
+            const data = JSON.parse(xhr.responseText);
+            console.log('获取的用户数据:', data);
+        }
+    };
+    xhr.send();
+}
+
+// 使用Fetch API发送GET请求
+async function getDataWithFetch() {
+    try {
+        const queryParams = new URLSearchParams({
+            id: 123,
+            limit: 10,
+            sort: 'name'
+        }).toString();
+        
+        const response = await fetch(`https://api.example.com/users?${queryParams}`);
+        if (!response.ok) throw new Error(`HTTP错误: ${response.status}`);
+        
+        const data = await response.json();
+        console.log('获取的用户数据:', data);
+        return data;
+    } catch (error) {
+        console.error('获取数据失败:', error);
+    }
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- POST请求 -->
+            <div id="post-request" class="section" style="display: none;">
+                <h2 class="section-title"><i>⬆</i> POST请求</h2>
+                <div class="section-content">
+                    <p><span class="highlight">POST请求</span> 用于向服务器提交数据，通常用于创建新资源或提交表单数据。</p>
+                    <p>POST请求的数据放在请求体中，相比GET请求更安全，且没有数据长度限制。</p>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>POST请求示例</span>
+                        <button class="copy-btn">复制代码</button>
+                    </div>
+                    <pre><code>// 使用XMLHttpRequest发送POST请求
+function postDataWithXHR() {
+    const xhr = new XMLHttpRequest();
+    const url = 'https://api.example.com/users';
+    const data = {
+        name: '张三',
+        email: 'zhangsan@example.com',
+        age: 25
+    };
+    
+    xhr.open('POST', url, true);
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+            if (xhr.status === 201) {
+                console.log('创建成功:', JSON.parse(xhr.responseText));
+            } else {
+                console.error('创建失败:', xhr.status);
+            }
+        }
+    };
+    
+    xhr.send(JSON.stringify(data));
+}
+
+// 使用Fetch API发送POST请求
+async function postDataWithFetch() {
+    const data = {
+        name: '李四',
+        email: 'lisi@example.com',
+        age: 30
+    };
+    
+    try {
+        const response = await fetch('https://api.example.com/users', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer token123'
+            },
+            body: JSON.stringify(data)
+        });
+        
+        if (!response.ok) throw new Error(`HTTP错误: ${response.status}`);
+        
+        const result = await response.json();
+        console.log('创建成功:', result);
+        return result;
+    } catch (error) {
+        console.error('创建失败:', error);
+    }
+}</code></pre>
+                </div>
+
+                <div class="example-output">
+                    <h4>模拟POST请求演示</h4>
+                    <div id="demo-output-3">点击按钮模拟POST请求</div>
+                    <button class="demo-btn" onclick="demoPost()">模拟POST请求</button>
+                </div>
+            </div>
+
+            <!-- PUT/DELETE请求 -->
+            <div id="put-delete" class="section" style="display: none;">
+                <h2 class="section-title"><i>🔄</i> PUT/DELETE请求</h2>
+                <div class="section-content">
+                    <p><span class="highlight">PUT请求</span> 用于更新服务器上的完整资源，<span class="highlight">DELETE请求</span>
+                        用于删除服务器上的资源。</p>
+                    <p>PUT通常用于更新整个资源，而PATCH用于部分更新。DELETE用于移除资源。</p>
+                    <p>这些方法通常需要身份验证和授权，属于RESTful API设计的重要组成部分。</p>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>PUT和DELETE请求示例</span>
+                        <button class="copy-btn">复制代码</button>
+                    </div>
+                    <pre><code>// 使用Fetch API发送PUT请求（更新资源）
+async function updateUser(userId, userData) {
+    try {
+        const response = await fetch(`https://api.example.com/users/${userId}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + getAuthToken()
+            },
+            body: JSON.stringify(userData)
+        });
+        
+        if (!response.ok) {
+            if (response.status === 404) {
+                throw new Error('用户不存在');
+            } else if (response.status === 403) {
+                throw new Error('没有权限更新此用户');
+            }
+            throw new Error(`更新失败: ${response.status}`);
+        }
+        
+        const updatedUser = await response.json();
+        console.log('用户更新成功:', updatedUser);
+        return updatedUser;
+    } catch (error) {
+        console.error('更新用户失败:', error);
+        // 显示错误信息给用户
+        showNotification(`更新失败: ${error.message}`, 'error');
+    }
+}
+
+// 使用Fetch API发送DELETE请求
+async function deleteResource(resourceId) {
+    // 先确认用户操作
+    if (!confirm('确定要删除这个资源吗？此操作不可撤销。')) {
+        return { cancelled: true };
+    }
+    
+    try {
+        const response = await fetch(`https://api.example.com/resources/${resourceId}`, {
+            method: 'DELETE',
+            headers: {
+                'Authorization': 'Bearer ' + getAuthToken()
+            }
+        });
+        
+        if (response.status === 204) {
+            // DELETE成功通常返回204 No Content
+            console.log('资源删除成功');
+            showNotification('资源已成功删除', 'success');
+            return { success: true };
+        } else if (response.status === 404) {
+            throw new Error('资源不存在或已被删除');
+        } else if (response.status === 403) {
+            throw new Error('没有权限删除此资源');
+        } else {
+            throw new Error(`删除失败: ${response.status}`);
+        }
+    } catch (error) {
+        console.error('删除资源失败:', error);
+        showNotification(`删除失败: ${error.message}`, 'error');
+        return { success: false, error: error.message };
+    }
+}
+
+// 使用XMLHttpRequest发送PUT请求
+function updateWithXHR(url, data) {
+    return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open('PUT', url, true);
+        xhr.setRequestHeader('Content-Type', 'application/json');
+        xhr.setRequestHeader('Authorization', 'Bearer ' + getAuthToken());
+        
+        xhr.onload = function() {
+            if (xhr.status >= 200 && xhr.status < 300) {
+                try {
+                    const response = xhr.responseText ? JSON.parse(xhr.responseText) : {};
+                    resolve(response);
+                } catch (e) {
+                    resolve({}); // 空响应也是有效的
+                }
+            } else {
+                reject(new Error(`请求失败: ${xhr.status} ${xhr.statusText}`));
+            }
+        };
+        
+        xhr.onerror = function() {
+            reject(new Error('网络错误'));
+        };
+        
+        xhr.send(JSON.stringify(data));
+    });
+}
+
+// 批量删除示例
+async function deleteMultipleItems(itemIds) {
+    const results = [];
+    
+    for (const itemId of itemIds) {
+        try {
+            const result = await deleteItem(itemId);
+            results.push({ id: itemId, success: true, result });
+            
+            // 添加延迟，避免对服务器造成过大压力
+            await new Promise(resolve => setTimeout(resolve, 100));
+        } catch (error) {
+            results.push({ id: itemId, success: false, error: error.message });
+        }
+    }
+    
+    // 显示批量删除结果
+    const successCount = results.filter(r => r.success).length;
+    const errorCount = results.length - successCount;
+    
+    console.log(`批量删除完成: 成功 ${successCount} 个, 失败 ${errorCount} 个`);
+    return results;
+}
+
+// 辅助函数
+function getAuthToken() {
+    // 从本地存储或状态管理获取token
+    return localStorage.getItem('authToken') || '';
+}
+
+function showNotification(message, type = 'info') {
+    // 在实际应用中，这里会显示一个通知组件
+    console.log(`${type.toUpperCase()}: ${message}`);
+    alert(`${type === 'error' ? '错误' : '成功'}: ${message}`);
+}</code></pre>
+                </div>
+
+                <div class="example-output">
+                    <h4>PUT/DELETE请求演示</h4>
+                    <div id="demo-output-4">
+                        <p>PUT请求用于更新资源，DELETE请求用于删除资源。</p>
+                        <p>点击下面的按钮模拟这些操作：</p>
+                    </div>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <button class="demo-btn secondary" onclick="demoPutRequest()">模拟PUT请求</button>
+                        <button class="demo-btn" onclick="demoDeleteRequest()"
+                            style="background-color: #e74c3c;">模拟DELETE请求</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Async/Await -->
+            <div id="async-await" class="section" style="display: none;">
+                <h2 class="section-title"><i>⏳</i> Async/Await</h2>
+                <div class="section-content">
+                    <p><span class="highlight">Async/Await</span> 是ES2017引入的异步编程语法，使异步代码看起来像同步代码，更易读和维护。</p>
+                    <p>Async函数总是返回一个Promise，await关键字可以暂停async函数的执行，等待Promise解决。</p>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>Async/Await与Fetch结合使用</span>
+                        <button class="copy-btn">复制代码</button>
+                    </div>
+                    <pre><code>// 基本async/await用法
+async function fetchUserData(userId) {
+    try {
+        const response = await fetch(`https://api.example.com/users/${userId}`);
+        if (!response.ok) {
+            throw new Error(`用户数据获取失败: ${response.status}`);
+        }
+        const user = await response.json();
+        
+        // 获取用户的订单数据
+        const ordersResponse = await fetch(`https://api.example.com/users/${userId}/orders`);
+        const orders = await ordersResponse.json();
+        
+        // 合并数据
+        user.orders = orders;
+        
+        console.log('用户完整数据:', user);
+        return user;
+    } catch (error) {
+        console.error('获取用户数据时出错:', error);
+        // 可以在这里处理错误或显示用户友好的消息
+    }
+}
+
+// 并行请求 - 使用Promise.all
+async function fetchMultipleUsers(userIds) {
+    try {
+        // 创建多个fetch请求的Promise数组
+        const userPromises = userIds.map(id => 
+            fetch(`https://api.example.com/users/${id}`).then(res => res.json())
+        );
+        
+        // 并行执行所有请求
+        const users = await Promise.all(userPromises);
+        console.log('所有用户数据:', users);
+        return users;
+    } catch (error) {
+        console.error('获取多个用户数据失败:', error);
+    }
+}
+
+// 调用async函数
+fetchUserData(123).then(user => {
+    console.log('用户数据已加载:', user.name);
+});</code></pre>
+                </div>
+            </div>
+
+            <!-- 错误处理 -->
+            <div id="error-handling" class="section" style="display: none;">
+                <h2 class="section-title"><i>⚠</i> 错误处理</h2>
+                <div class="section-content">
+                    <p>Ajax请求中的<span class="highlight">错误处理</span>至关重要，可以处理网络错误、服务器错误和业务逻辑错误。</p>
+                    <p>良好的错误处理可以提升用户体验，确保应用在异常情况下仍能正常工作。</p>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>全面的Ajax错误处理</span>
+                        <button class="copy-btn">复制代码</button>
+                    </div>
+                    <pre><code>// 使用Fetch API的完整错误处理
+async function fetchWithErrorHandling(url, options = {}) {
+    try {
+        // 设置超时
+        const timeout = 10000; // 10秒超时
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), timeout);
+        
+        // 发送请求
+        const response = await fetch(url, {
+            ...options,
+            signal: controller.signal
+        });
+        
+        clearTimeout(timeoutId);
+        
+        // 检查HTTP状态码
+        if (!response.ok) {
+            // 根据状态码处理不同错误
+            switch (response.status) {
+                case 400:
+                    throw new Error('请求参数错误');
+                case 401:
+                    throw new Error('未授权，请重新登录');
+                case 403:
+                    throw new Error('没有访问权限');
+                case 404:
+                    throw new Error('请求的资源不存在');
+                case 500:
+                    throw new Error('服务器内部错误');
+                default:
+                    throw new Error(`HTTP错误: ${response.status}`);
+            }
+        }
+        
+        // 解析响应数据
+        const contentType = response.headers.get('content-type');
+        let data;
+        
+        if (contentType && contentType.includes('application/json')) {
+            data = await response.json();
+        } else {
+            data = await response.text();
+        }
+        
+        return { success: true, data };
+        
+    } catch (error) {
+        // 处理不同类型的错误
+        let errorMessage = '请求失败';
+        
+        if (error.name === 'AbortError') {
+            errorMessage = '请求超时，请检查网络连接';
+        } else if (error.name === 'TypeError' && error.message.includes('fetch')) {
+            errorMessage = '网络错误，请检查网络连接';
+        } else {
+            errorMessage = error.message;
+        }
+        
+        console.error('请求错误:', error);
+        
+        // 返回统一的错误格式
+        return { 
+            success: false, 
+            error: errorMessage,
+            status: error.name
+        };
+    }
+}
+
+// 使用示例
+fetchWithErrorHandling('https://api.example.com/data')
+    .then(result => {
+        if (result.success) {
+            console.log('数据获取成功:', result.data);
+        } else {
+            console.error('数据获取失败:', result.error);
+            // 显示错误消息给用户
+            alert(`错误: ${result.error}`);
+        }
+    });</code></pre>
+                </div>
+            </div>
+
+            <!-- 超时与取消 -->
+            <div id="timeout-abort" class="section" style="display: none;">
+                <h2 class="section-title"><i>⏱</i> 超时与取消</h2>
+                <div class="section-content">
+                    <p>为Ajax请求设置<span class="highlight">超时</span>和提供<span class="highlight">取消</span>功能可以防止长时间等待，提升用户体验。
+                    </p>
+                    <p>XMLHttpRequest有原生的timeout属性，而Fetch API可以使用AbortController实现超时和取消。</p>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>超时与取消请求的实现</span>
+                        <button class="copy-btn">复制代码</button>
+                    </div>
+                    <pre><code>// XMLHttpRequest的超时设置
+function fetchWithXHRTimeout(url, timeout = 5000) {
+    return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        
+        xhr.open('GET', url, true);
+        xhr.timeout = timeout; // 设置超时时间
+        
+        xhr.onload = function() {
+            if (xhr.status >= 200 && xhr.status < 300) {
+                resolve(xhr.responseText);
+            } else {
+                reject(new Error(`请求失败: ${xhr.status}`));
+            }
+        };
+        
+        xhr.onerror = function() {
+            reject(new Error('网络错误'));
+        };
+        
+        xhr.ontimeout = function() {
+            reject(new Error(`请求超时 (${timeout}ms)`));
+        };
+        
+        xhr.send();
+    });
+}
+
+// Fetch API使用AbortController实现超时和取消
+function fetchWithTimeout(url, options = {}, timeout = 10000) {
+    // 创建AbortController实例
+    const controller = new AbortController();
+    const { signal } = controller;
+    
+    // 设置超时
+    const timeoutId = setTimeout(() => controller.abort(), timeout);
+    
+    // 发送请求
+    return fetch(url, {
+        ...options,
+        signal
+    })
+    .then(response => {
+        clearTimeout(timeoutId);
+        return response;
+    })
+    .catch(error => {
+        clearTimeout(timeoutId);
+        if (error.name === 'AbortError') {
+            throw new Error(`请求超时 (${timeout}ms)`);
+        }
+        throw error;
+    });
+}
+
+// 可取消的请求
+function createCancellableFetch() {
+    const controller = new AbortController();
+    
+    const request = fetch('https://api.example.com/large-data', {
+        signal: controller.signal
+    })
+    .then(response => response.json())
+    .catch(error => {
+        if (error.name === 'AbortError') {
+            console.log('请求已被取消');
+        } else {
+            console.error('请求错误:', error);
+        }
+    });
+    
+    // 返回请求Promise和取消函数
+    return {
+        promise: request,
+        cancel: () => controller.abort()
+    };
+}
+
+// 使用示例
+const { promise, cancel } = createCancellableFetch();
+
+// 用户点击取消按钮时
+document.getElementById('cancel-btn').addEventListener('click', cancel);
+
+// 或者在5秒后自动取消
+setTimeout(cancel, 5000);</code></pre>
+                </div>
+            </div>
+
+            <!-- 进度监控 -->
+            <div id="progress" class="section" style="display: none;">
+                <h2 class="section-title"><i>📊</i> 进度监控</h2>
+                <div class="section-content">
+                    <p><span class="highlight">进度监控</span> 允许跟踪文件上传/下载的进度，为用户提供实时反馈。</p>
+                    <p>XMLHttpRequest提供了原生的进度事件（progress、load、error），Fetch API则通过Response.body实现了流式读取和进度跟踪。</p>
+                    <p>进度监控对于大文件上传/下载尤其重要，可以改善用户体验。</p>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>XMLHttpRequest进度监控</span>
+                        <button class="copy-btn">复制代码</button>
+                    </div>
+                    <pre><code>// 使用XMLHttpRequest监控上传进度
+function uploadFileWithProgress(file, url) {
+    return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('timestamp', Date.now());
+        
+        // 上传进度事件
+        xhr.upload.addEventListener('progress', function(event) {
+            if (event.lengthComputable) {
+                const percentComplete = Math.round((event.loaded / event.total) * 100);
+                updateProgressBar(percentComplete);
+                console.log(`上传进度: ${percentComplete}%`);
+            }
+        });
+        
+        // 下载进度事件（如果需要）
+        xhr.addEventListener('progress', function(event) {
+            if (event.lengthComputable) {
+                const percentComplete = Math.round((event.loaded / event.total) * 100);
+                console.log(`下载进度: ${percentComplete}%`);
+            }
+        });
+        
+        xhr.addEventListener('load', function() {
+            if (xhr.status >= 200 && xhr.status < 300) {
+                try {
+                    const response = JSON.parse(xhr.responseText);
+                    resolve(response);
+                } catch (e) {
+                    resolve(xhr.responseText);
+                }
+            } else {
+                reject(new Error(`上传失败: ${xhr.status}`));
+            }
+        });
+        
+        xhr.addEventListener('error', function() {
+            reject(new Error('网络错误，上传失败'));
+        });
+        
+        xhr.addEventListener('abort', function() {
+            reject(new Error('上传已取消'));
+        });
+        
+        xhr.open('POST', url, true);
+        xhr.send(formData);
+    });
+}
+
+// 使用Fetch API和ReadableStream监控下载进度
+async function downloadWithProgress(url, onProgress) {
+    const response = await fetch(url);
+    
+    if (!response.ok) {
+        throw new Error(`下载失败: ${response.status}`);
+    }
+    
+    const contentLength = response.headers.get('content-length');
+    const total = parseInt(contentLength, 10);
+    
+    let loaded = 0;
+    const reader = response.body.getReader();
+    const chunks = [];
+    
+    while (true) {
+        const { done, value } = await reader.read();
+        
+        if (done) {
+            break;
+        }
+        
+        chunks.push(value);
+        loaded += value.length;
+        
+        if (total && onProgress) {
+            const percent = Math.round((loaded / total) * 100);
+            onProgress(percent, loaded, total);
+        }
+    }
+    
+    // 将所有chunks合并为Uint8Array
+    const totalLength = chunks.reduce((acc, chunk) => acc + chunk.length, 0);
+    const result = new Uint8Array(totalLength);
+    
+    let position = 0;
+    for (const chunk of chunks) {
+        result.set(chunk, position);
+        position += chunk.length;
+    }
+    
+    return result;
+}
+
+// 大文件分片上传（带进度监控）
+async function uploadLargeFile(file, url, chunkSize = 1024 * 1024) { // 默认1MB
+    const totalChunks = Math.ceil(file.size / chunkSize);
+    const fileId = generateFileId();
+    let uploadedChunks = 0;
+    
+    console.log(`开始上传文件: ${file.name}, 大小: ${formatFileSize(file.size)}, 分片数: ${totalChunks}`);
+    
+    for (let chunkIndex = 0; chunkIndex < totalChunks; chunkIndex++) {
+        const start = chunkIndex * chunkSize;
+        const end = Math.min(start + chunkSize, file.size);
+        const chunk = file.slice(start, end);
+        
+        const formData = new FormData();
+        formData.append('file', chunk);
+        formData.append('fileId', fileId);
+        formData.append('chunkIndex', chunkIndex);
+        formData.append('totalChunks', totalChunks);
+        formData.append('fileName', file.name);
+        formData.append('fileSize', file.size);
+        
+        try {
+            const response = await fetch(url, {
+                method: 'POST',
+                body: formData
+            });
+            
+            if (!response.ok) {
+                throw new Error(`分片 ${chunkIndex + 1}/${totalChunks} 上传失败`);
+            }
+            
+            uploadedChunks++;
+            const overallProgress = Math.round((uploadedChunks / totalChunks) * 100);
+            
+            updateProgressBar(overallProgress);
+            console.log(`分片 ${chunkIndex + 1}/${totalChunks} 上传成功, 总进度: ${overallProgress}%`);
+            
+            // 可以在这里更新UI显示当前分片进度
+            updateChunkProgress(chunkIndex, totalChunks);
+            
+        } catch (error) {
+            console.error(`分片 ${chunkIndex + 1} 上传失败:`, error);
+            // 可以选择重试或取消整个上传
+            return { success: false, error: error.message, uploadedChunks };
+        }
+    }
+    
+    console.log('文件上传完成');
+    return { success: true, fileId, totalChunks };
+}
+
+// 辅助函数
+function updateProgressBar(percent) {
+    // 在实际应用中更新进度条UI
+    const progressBar = document.getElementById('upload-progress');
+    if (progressBar) {
+        progressBar.style.width = `${percent}%`;
+        progressBar.textContent = `${percent}%`;
+    }
+    
+    // 更新进度文本
+    const progressText = document.getElementById('progress-text');
+    if (progressText) {
+        progressText.textContent = `上传进度: ${percent}%`;
+    }
+}
+
+function updateChunkProgress(currentChunk, totalChunks) {
+    // 更新分片上传进度
+    const chunkProgress = document.getElementById('chunk-progress');
+    if (chunkProgress) {
+        chunkProgress.textContent = `分片 ${currentChunk + 1}/${totalChunks}`;
+    }
+}
+
+function formatFileSize(bytes) {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+}
+
+function generateFileId() {
+    return 'file_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+}
+
+// 实时进度显示UI组件示例
+function createProgressUI() {
+    return `
+    &lt;div class="progress-container"&gt;
+    &lt;div class="progress-info"&gt;
+        &lt;span id="progress-text"&gt;准备上传...&lt;/span&gt;
+        &lt;span id="chunk-progress" style="margin-left: 20px;"&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="progress-bar"&gt;
+        &lt;div id="upload-progress" class="progress-fill" style="width: 0%"&gt;0%&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button id="cancel-upload" class="cancel-btn"&gt;取消上传&lt;/button&gt;
+    &lt;/div&gt;
+    `;
+}</code></pre>
+                </div>
+
+                <div class="example-output">
+                    <h4>进度监控演示</h4>
+                    <div id="demo-output-5">
+                        <p>模拟文件上传进度监控。点击按钮开始模拟上传：</p>
+                        <div class="progress-container"
+                            style="margin: 20px 0; background: #f1f1f1; border-radius: 10px; padding: 15px;">
+                            <div class="progress-info"
+                                style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span id="progress-text">等待开始...</span>
+                                <span id="chunk-progress"></span>
+                            </div>
+                            <div class="progress-bar"
+                                style="height: 20px; background: #e0e0e0; border-radius: 10px; overflow: hidden;">
+                                <div id="upload-progress" class="progress-fill"
+                                    style="height: 100%; background: linear-gradient(90deg, #3498db, #2ecc71); width: 0%; transition: width 0.3s; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.8rem;">
+                                    0%</div>
+                            </div>
+                            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                                <button class="demo-btn" onclick="startUploadDemo()">开始上传模拟</button>
+                                <button class="demo-btn" onclick="cancelUploadDemo()"
+                                    style="background-color: #e74c3c;">取消上传</button>
+                            </div>
+                        </div>
+                        <div id="upload-log"
+                            style="margin-top: 15px; padding: 10px; background: #f8f9fa; border-radius: 5px; font-family: monospace; font-size: 0.9rem; max-height: 150px; overflow-y: auto;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JSON数据处理 -->
+            <div id="json-data" class="section" style="display: none;">
+                <h2 class="section-title"><i>📝</i> JSON数据处理</h2>
+                <div class="section-content">
+                    <p><span class="highlight">JSON</span> (JavaScript Object Notation) 是Ajax中最常用的数据格式，轻量且易于解析。</p>
+                    <p>JavaScript提供了原生的JSON对象，包含parse()和stringify()方法用于JSON数据的解析和序列化。</p>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>JSON数据处理示例</span>
+                        <button class="copy-btn">复制代码</button>
+                    </div>
+                    <pre><code>// 发送JSON数据到服务器
+async function sendJSONData() {
+    const userData = {
+        id: 1,
+        name: "王五",
+        email: "wangwu@example.com",
+        profile: {
+            age: 28,
+            city: "北京",
+            hobbies: ["阅读", "游泳", "编程"]
+        },
+        isActive: true,
+        registeredAt: new Date().toISOString()
+    };
+    
+    try {
+        const response = await fetch('https://api.example.com/users', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify(userData) // 将对象转换为JSON字符串
+        });
+        
+        const result = await response.json();
+        console.log('服务器响应:', result);
+        return result;
+    } catch (error) {
+        console.error('发送JSON数据失败:', error);
+    }
+}
+
+// 处理接收到的JSON数据
+async function fetchAndProcessJSON() {
+    try {
+        const response = await fetch('https://api.example.com/products');
+        const products = await response.json(); // 自动解析JSON
+        
+        // 处理JSON数据
+        const processedData = products.map(product => ({
+            id: product.id,
+            name: product.name.toUpperCase(),
+            price: `¥${product.price.toFixed(2)}`,
+            discountPrice: product.discount ? 
+                `¥${(product.price * 0.9).toFixed(2)}` : null
+        }));
+        
+        console.log('处理后的产品数据:', processedData);
+        
+        // 保存到本地存储
+        localStorage.setItem('products', JSON.stringify(processedData));
+        
+        // 从本地存储读取
+        const storedData = JSON.parse(localStorage.getItem('products') || '[]');
+        console.log('从本地存储读取的数据:', storedData);
+        
+        return processedData;
+    } catch (error) {
+        console.error('处理JSON数据失败:', error);
+    }
+}
+
+// 处理复杂的JSON结构
+function processComplexJSON(data) {
+    // 安全访问嵌套属性
+    const userName = data?.user?.profile?.name || '未知用户';
+    const userEmail = data?.user?.contact?.email || '无邮箱';
+    
+    // 使用可选链和空值合并
+    const orders = data?.orders ?? [];
+    
+    // 使用解构赋值
+    const { settings = {}, preferences = {} } = data?.user || {};
+    
+    console.log(`用户: ${userName}, 邮箱: ${userEmail}`);
+    console.log('订单数量:', orders.length);
+    console.log('设置:', settings);
+    
+    return { userName, userEmail, orders, settings, preferences };
+}</code></pre>
+                </div>
+            </div>
+
+            <!-- FormData处理 -->
+            <div id="form-data" class="section" style="display: none;">
+                <h2 class="section-title"><i>📄</i> FormData处理</h2>
+                <div class="section-content">
+                    <p><span class="highlight">FormData</span> 对象提供了一种构造表示表单数据的键/值对的方法，可以方便地处理文件上传和表单数据提交。</p>
+                    <p>FormData可以自动设置正确的Content-Type头部（multipart/form-data），特别适合处理文件上传和复杂表单数据。</p>
+                    <p>主要优点：简化文件上传、支持多文件上传、自动处理编码、兼容性好。</p>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>FormData基本用法</span>
+                        <button class="copy-btn">复制代码</button>
+                    </div>
+                    <pre><code>// 创建FormData对象的基本方法
+const formData = new FormData();
+
+// 1. 添加文本字段
+formData.append('username', '张三');
+formData.append('email', 'zhangsan@example.com');
+formData.append('age', 25); // 数字会自动转换为字符串
+
+// 2. 添加文件
+const fileInput = document.getElementById('file-input');
+if (fileInput.files.length > 0) {
+    formData.append('avatar', fileInput.files[0]); // 单个文件
+}
+
+// 3. 添加多个文件
+const multiFileInput = document.getElementById('multi-file-input');
+for (let i = 0; i < multiFileInput.files.length; i++) {
+    formData.append('documents[]', multiFileInput.files[i]); // 多个文件使用数组形式
+}
+
+// 4. 从表单元素自动创建FormData
+const formElement = document.getElementById('my-form');
+const formDataFromElement = new FormData(formElement);
+
+// 5. 使用FormData上传文件
+async function uploadFileWithFormData(file, additionalData = {}) {
+    const formData = new FormData();
+    formData.append('file', file);
+    
+    // 添加额外的表单字段
+    Object.keys(additionalData).forEach(key => {
+        formData.append(key, additionalData[key]);
+    });
+    
+    // 添加上传时间戳
+    formData.append('timestamp', Date.now());
+    
+    try {
+        const response = await fetch('https://api.example.com/upload', {
+            method: 'POST',
+            body: formData
+            // 注意：使用FormData时不要设置Content-Type头部
+            // 浏览器会自动设置正确的multipart/form-data头部
+        });
+        
+        if (!response.ok) {
+            throw new Error(`上传失败: ${response.status}`);
+        }
+        
+        const result = await response.json();
+        console.log('上传成功:', result);
+        return result;
+    } catch (error) {
+        console.error('上传过程中出错:', error);
+        throw error;
+    }
+}
+
+// 6. 处理包含文件的复杂表单
+async function submitComplexForm(formId) {
+    const form = document.getElementById(formId);
+    const formData = new FormData(form);
+    
+    // 验证表单数据
+    const username = formData.get('username');
+    if (!username || username.trim().length < 2) {
+        throw new Error('用户名至少需要2个字符');
+    }
+    
+    // 检查文件大小限制（例如10MB）
+    const files = formData.getAll('files[]');
+    const MAX_FILE_SIZE = 10 * 1024 * 1024; // 10MB
+    
+    for (const file of files) {
+        if (file.size > MAX_FILE_SIZE) {
+            throw new Error(`文件 ${file.name} 超过10MB限制`);
+        }
+    }
+    
+    // 显示上传进度
+    const progressBar = document.getElementById('upload-progress');
+    const progressText = document.getElementById('progress-text');
+    
+    const xhr = new XMLHttpRequest();
+    
+    // 进度事件
+    xhr.upload.addEventListener('progress', (event) => {
+        if (event.lengthComputable) {
+            const percentComplete = Math.round((event.loaded / event.total) * 100);
+            if (progressBar) {
+                progressBar.style.width = `${percentComplete}%`;
+                progressBar.textContent = `${percentComplete}%`;
+            }
+            if (progressText) {
+                progressText.textContent = `上传进度: ${percentComplete}%`;
+            }
+        }
+    });
+    
+    return new Promise((resolve, reject) => {
+        xhr.onload = function() {
+            if (xhr.status >= 200 && xhr.status < 300) {
+                try {
+                    const response = JSON.parse(xhr.responseText);
+                    resolve(response);
+                } catch (e) {
+                    resolve(xhr.responseText);
+                }
+            } else {
+                reject(new Error(`表单提交失败: ${xhr.status}`));
+            }
+        };
+        
+        xhr.onerror = function() {
+            reject(new Error('网络错误，表单提交失败'));
+        };
+        
+        xhr.open('POST', 'https://api.example.com/submit-form');
+        xhr.send(formData);
+    });
+}
+
+// 7. FormData实用方法
+function handleFormDataExample() {
+    const formData = new FormData();
+    
+    // 添加数据
+    formData.append('name', '李四');
+    formData.append('email', 'lisi@example.com');
+    formData.append('avatar', new Blob(['file content'], { type: 'image/png' }), 'avatar.png');
+    
+    // 获取数据
+    const name = formData.get('name'); // 获取第一个值
+    console.log('Name:', name);
+    
+    // 获取所有值（同名字段）
+    const allNames = formData.getAll('name');
+    console.log('All names:', allNames);
+    
+    // 检查是否有某个字段
+    const hasEmail = formData.has('email');
+    console.log('Has email?', hasEmail);
+    
+    // 删除字段
+    formData.delete('email');
+    
+    // 遍历所有字段
+    for (let [key, value] of formData.entries()) {
+        console.log(`${key}:`, value);
+    }
+    
+    // 转换为查询字符串（注意：不适用于文件）
+    const params = new URLSearchParams();
+    formData.forEach((value, key) => {
+        if (typeof value === 'string') {
+            params.append(key, value);
+        }
+    });
+    console.log('Query string:', params.toString());
+}
+
+// 8. 将FormData转换为普通对象（用于调试或发送到某些API）
+function formDataToObject(formData) {
+    const obj = {};
+    formData.forEach((value, key) => {
+        // 检查是否已存在该键（处理同名字段）
+        if (obj[key]) {
+            if (!Array.isArray(obj[key])) {
+                obj[key] = [obj[key]];
+            }
+            obj[key].push(value);
+        } else {
+            obj[key] = value;
+        }
+    });
+    return obj;
+}
+
+// 9. 使用示例
+document.getElementById('upload-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const formData = new FormData(e.target);
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    
+    try {
+        // 禁用提交按钮
+        submitBtn.disabled = true;
+        submitBtn.textContent = '上传中...';
+        
+        const result = await uploadFileWithFormData(
+            formData.get('file'),
+            { description: formData.get('description') }
+        );
+        
+        alert('上传成功!');
+        console.log('上传结果:', result);
+        
+    } catch (error) {
+        alert(`上传失败: ${error.message}`);
+        console.error('上传错误:', error);
+    } finally {
+        // 恢复提交按钮
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+    }
+});</code></pre>
+                </div>
+
+                <div class="example-output">
+                    <h4>FormData演示</h4>
+                    <div id="demo-output-formdata">
+                        <div style="margin-bottom: 15px;">
+                            <p>模拟FormData表单提交：</p>
+                            <div id="form-demo" style="background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                                <div style="margin-bottom: 15px;">
+                                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">用户名:</label>
+                                    <input type="text" id="demo-username" value="测试用户"
+                                        style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                                </div>
+                                <div style="margin-bottom: 15px;">
+                                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">邮箱:</label>
+                                    <input type="email" id="demo-email" value="test@example.com"
+                                        style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;">
+                                </div>
+                                <div style="margin-bottom: 15px;">
+                                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">文件描述:</label>
+                                    <textarea id="demo-description"
+                                        style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; height: 60px;">这是一个测试文件</textarea>
+                                </div>
+                                <div style="margin-bottom: 20px;">
+                                    <label style="display: block; margin-bottom: 5px; font-weight: bold;">选择文件:</label>
+                                    <div
+                                        style="border: 2px dashed #3498db; padding: 20px; text-align: center; border-radius: 8px; background: white;">
+                                        <div id="file-info">未选择文件</div>
+                                        <button type="button" onclick="selectDemoFile()" class="demo-btn"
+                                            style="margin-top: 10px;">选择文件</button>
+                                    </div>
+                                </div>
+                                <button onclick="demoFormDataSubmit()" class="demo-btn"
+                                    style="width: 100%; padding: 12px;">提交FormData表单</button>
+                            </div>
+                        </div>
+                        <div id="formdata-result"
+                            style="margin-top: 15px; padding: 15px; background: #f1f1f1; border-radius: 5px; display: none;">
+                            <h4 style="margin-top: 0;">提交结果:</h4>
+                            <pre id="formdata-result-content"
+                                style="background: white; padding: 10px; border-radius: 4px; overflow: auto;"></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 请求头设置 -->
+            <div id="headers" class="section" style="display: none;">
+                <h2 class="section-title"><i>📋</i> 请求头设置</h2>
+                <div class="section-content">
+                    <p><span class="highlight">HTTP请求头</span> 允许客户端和服务器传递附加信息，是HTTP请求和响应的重要组成部分。</p>
+                    <p>通过设置适当的请求头，可以实现身份验证、内容协商、缓存控制、跨域请求等功能。</p>
+                    <p>常见的请求头：Content-Type、Authorization、Accept、User-Agent、Cache-Control等。</p>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header">
+                        <span>请求头设置方法</span>
+                        <button class="copy-btn">复制代码</button>
+                    </div>
+                    <pre><code>// 1. 使用Fetch API设置请求头
+async function fetchWithHeaders() {
+    const headers = new Headers();
+    
+    // 添加基本请求头
+    headers.append('Content-Type', 'application/json');
+    headers.append('Accept', 'application/json');
+    
+    // 添加认证头
+    const token = localStorage.getItem('authToken');
+    if (token) {
+        headers.append('Authorization', `Bearer ${token}`);
+    }
+    
+    // 添加自定义头
+    headers.append('X-Client-Version', '1.0.0');
+    headers.append('X-Request-ID', generateRequestId());
+    
+    try {
+        const response = await fetch('https://api.example.com/data', {
+            method: 'GET',
+            headers: headers,
+            // 或者直接使用对象形式：
+            // headers: {
+            //     'Content-Type': 'application/json',
+            //     'Authorization': `Bearer ${token}`,
+            //     'X-Custom-Header': 'value'
+            // }
+        });
+        
+        // 读取响应头
+        const contentType = response.headers.get('content-type');
+        const rateLimitRemaining = response.headers.get('x-ratelimit-remaining');
+        const requestId = response.headers.get('x-request-id');
+        
+        console.log('Content-Type:', contentType);
+        console.log('Rate Limit Remaining:', rateLimitRemaining);
+        console.log('Request ID:', requestId);
+        
+        if (!response.ok) {
+            throw new Error(`HTTP错误: ${response.status}`);
+        }
+        
+        return await response.json();
+    } catch (error) {
+        console.error('请求失败:', error);
+        throw error;
+    }
+}
+
+// 2. 使用XMLHttpRequest设置请求头
+function xhrWithHeaders(url, method = 'GET', data = null, headers = {}) {
+    return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.open(method, url, true);
+        
+        // 设置请求头
+        xhr.setRequestHeader('Content-Type', 'application/json');
+        xhr.setRequestHeader('Accept', 'application/json');
+        
+        // 设置自定义请求头
+        Object.keys(headers).forEach(key => {
+            xhr.setRequestHeader(key, headers[key]);
+        });
+        
+        // 设置认证头
+        const token = getAuthToken();
+        if (token) {
+            xhr.setRequestHeader('Authorization', `Bearer ${token}`);
+        }
+        
+        xhr.onload = function() {
+            if (xhr.status >= 200 && xhr.status < 300) {
+                // 读取响应头
+                const responseHeaders = xhr.getAllResponseHeaders();
+                const contentType = xhr.getResponseHeader('content-type');
+                
+                console.log('所有响应头:', responseHeaders);
+                console.log('Content-Type:', contentType);
+                
+                try {
+                    const data = xhr.responseText ? JSON.parse(xhr.responseText) : {};
+                    resolve(data);
+                } catch (e) {
+                    resolve(xhr.responseText);
+                }
+            } else {
+                reject(new Error(`请求失败: ${xhr.status}`));
+            }
+        };
+        
+        xhr.onerror = function() {
+            reject(new Error('网络错误'));
+        };
+        
+        xhr.send(data ? JSON.stringify(data) : null);
+    });
+}
+
+// 3. 常用的请求头配置
+const commonHeaders = {
+    // 内容类型
+    jsonHeaders: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+    },
+    
+    // 表单数据
+    formHeaders: {
+        'Content-Type': 'application/x-www-form-urlencoded'
+    },
+    
+    // 文件上传（使用FormData时让浏览器自动设置）
+    multipartHeaders: {
+        // 注意：使用FormData时不要设置Content-Type
+        // 浏览器会自动设置为 multipart/form-data
+    },
+    
+    // 认证头
+    authHeaders: (token) => ({
+        'Authorization': `Bearer ${token}`,
+        'X-Auth-Token': token
+    }),
+    
+    // API版本控制
+    apiVersionHeaders: (version = '1.0') => ({
+        'Accept': `application/vnd.api.v${version}+json`,
+        'X-API-Version': version
+    }),
+    
+    // 缓存控制
+    cacheHeaders: {
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        'Pragma': 'no-cache',
+        'Expires': '0'
+    },
+    
+    // 允许缓存的头
+    cacheableHeaders: (maxAge = 3600) => ({
+        'Cache-Control': `public, max-age=${maxAge}`
+    })
+};
+
+// 4. 跨域请求头处理
+async function fetchWithCors(url, method = 'GET') {
+    const response = await fetch(url, {
+        method,
+        mode: 'cors', // 重要：设置为cors模式
+        credentials: 'include', // 包含cookies
+        headers: {
+            'Content-Type': 'application/json',
+            // 自定义头可能需要服务器在Access-Control-Allow-Headers中允许
+            'X-Custom-Header': 'value'
+        }
+    });
+    
+    // 检查CORS相关头
+    const allowOrigin = response.headers.get('access-control-allow-origin');
+    const allowCredentials = response.headers.get('access-control-allow-credentials');
+    const allowMethods = response.headers.get('access-control-allow-methods');
+    
+    console.log('CORS Headers:');
+    console.log('  Allow-Origin:', allowOrigin);
+    console.log('  Allow-Credentials:', allowCredentials);
+    console.log('  Allow-Methods:', allowMethods);
+    
+    return response;
+}
+
+// 5. 请求头工具函数
+class RequestHeaderManager {
+    constructor(baseHeaders = {}) {
+        this.baseHeaders = {
+            'User-Agent': 'MyApp/1.0',
+            'Accept-Language': 'zh-CN,zh;q=0.9,en;q=0.8',
+            ...baseHeaders
+        };
+        this.customHeaders = {};
+    }
+    
+    // 添加自定义头
+    setHeader(name, value) {
+        this.customHeaders[name] = value;
+        return this;
+    }
+    
+    // 移除头
+    removeHeader(name) {
+        delete this.customHeaders[name];
+        return this;
+    }
+    
+    // 获取所有头
+    getAllHeaders() {
+        return {
+            ...this.baseHeaders,
+            ...this.customHeaders
+        };
+    }
+    
+    // 为Fetch请求准备头
+    prepareForFetch() {
+        const headers = new Headers();
+        const allHeaders = this.getAllHeaders();
+        
+        Object.keys(allHeaders).forEach(key => {
+            headers.append(key, allHeaders[key]);
+        });
+        
+        return headers;
+    }
+    
+    // 为XHR设置头
+    applyToXHR(xhr) {
+        const allHeaders = this.getAllHeaders();
+        Object.keys(allHeaders).forEach(key => {
+            xhr.setRequestHeader(key, allHeaders[key]);
+        });
+    }
+    
+    // 克隆管理器
+    clone() {
+        const clone = new RequestHeaderManager(this.baseHeaders);
+        clone.customHeaders = { ...this.customHeaders };
+        return clone;
+    }
+}
+
+// 6. 动态设置请求头示例
+async function dynamicHeadersExample() {
+    const headerManager = new RequestHeaderManager();
+    
+    // 根据环境设置不同的头
+    const isProduction = window.location.hostname !== 'localhost';
+    if (isProduction) {
+        headerManager.setHeader('X-Environment', 'production');
+    } else {
+        headerManager.setHeader('X-Environment', 'development');
+        headerManager.setHeader('X-Debug', 'true');
+    }
+    
+    // 添加时间戳防止缓存
+    headerManager.setHeader('X-Timestamp', Date.now());
+    
+    // 添加会话ID（如果有）
+    const sessionId = getSessionId();
+    if (sessionId) {
+        headerManager.setHeader('X-Session-ID', sessionId);
+    }
+    
+    // 使用头管理器发送请求
+    try {
+        const response = await fetch('https://api.example.com/data', {
+            method: 'GET',
+            headers: headerManager.prepareForFetch()
+        });
+        
+        // 处理响应
+        return await response.json();
+    } catch (error) {
+        console.error('请求失败:', error);
+        throw error;
+    }
+}
+
+// 7. 请求头验证和清理
+function sanitizeHeaders(headers) {
+    const sanitized = {};
+    const forbiddenHeaders = [
+        'accept-charset',
+        'accept-encoding',
+        'access-control-request-headers',
+        'access-control-request-method',
+        'connection',
+        'content-length',
+        'cookie',
+        'cookie2',
+        'date',
+        'dnt',
+        'expect',
+        'host',
+        'keep-alive',
+        'origin',
+        'referer',
+        'te',
+        'trailer',
+        'transfer-encoding',
+        'upgrade',
+        'via'
+    ];
+    
+    Object.keys(headers).forEach(key => {
+        const lowerKey = key.toLowerCase();
+        
+        // 过滤被禁止的头
+        if (!forbiddenHeaders.includes(lowerKey)) {
+            // 确保值是正确的类型
+            let value = headers[key];
+            if (typeof value !== 'string') {
+                value = String(value);
+            }
+            
+            // 移除可能的换行符（防止头部注入）
+            value = value.replace(/[\r\n]+/g, ' ');
+            
+            sanitized[key] = value;
+        }
+    });
+    
+    return sanitized;
+}
+
+// 8. 辅助函数
+function generateRequestId() {
+    return 'req_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+}
+
+function getAuthToken() {
+    // 从localStorage或cookie获取token
+    return localStorage.getItem('authToken') || getCookie('authToken');
+}
+
+function getSessionId() {
+    return sessionStorage.getItem('sessionId') || generateRequestId();
+}
+
+function getCookie(name) {
+    const value = `; ${document.cookie}`;
+    const parts = value.split(`; ${name}=`);
+    if (parts.length === 2) return parts.pop().split(';').shift();
+    return null;
+}
+
+// 9. 使用示例：带重试机制的请求
+async function fetchWithRetry(url, options = {}, maxRetries = 3) {
+    let lastError;
+    
+    for (let i = 0; i < maxRetries; i++) {
+        try {
+            // 每次重试都更新请求ID
+            const headers = {
+                ...options.headers,
+                'X-Request-ID': generateRequestId(),
+                'X-Retry-Count': i
+            };
+            
+            const response = await fetch(url, { ...options, headers });
+            
+            if (!response.ok) {
+                // 检查是否需要重试
+                const shouldRetry = response.status === 429 || 
+                                  response.status >= 500;
+                
+                if (shouldRetry && i < maxRetries - 1) {
+                    // 从响应头获取重试延迟，默认使用指数退避
+                    const retryAfter = response.headers.get('retry-after');
+                    const delay = retryAfter ? 
+                        parseInt(retryAfter) * 1000 : 
+                        Math.pow(2, i) * 1000; // 指数退避
+                    
+                    console.log(`请求失败，${delay}ms后重试 (${i + 1}/${maxRetries})`);
+                    await sleep(delay);
+                    continue;
+                }
+                
+                throw new Error(`HTTP错误: ${response.status}`);
+            }
+            
+            return response;
+        } catch (error) {
+            lastError = error;
+            if (i < maxRetries - 1) {
+                const delay = Math.pow(2, i) * 1000;
+                await sleep(delay);
+            }
+        }
+    }
+    
+    throw lastError;
+}
+
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}</code></pre>
+                </div>
+
+                <div class="example-output">
+                    <h4>请求头设置演示</h4>
+                    <div id="demo-output-headers">
+                        <div style="margin-bottom: 15px;">
+                            <p>模拟HTTP请求头设置：</p>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+                                <div>
+                                    <h5 style="margin-top: 0;">请求头配置:</h5>
+                                    <div
+                                        style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 10px;">
+                                        <label style="display: block; margin-bottom: 8px;">
+                                            <input type="checkbox" id="header-content-type" checked> Content-Type:
+                                            application/json
+                                        </label>
+                                        <label style="display: block; margin-bottom: 8px;">
+                                            <input type="checkbox" id="header-authorization"> Authorization: Bearer
+                                            token
+                                        </label>
+                                        <label style="display: block; margin-bottom: 8px;">
+                                            <input type="checkbox" id="header-custom" checked> X-Custom-Header: MyValue
+                                        </label>
+                                        <label style="display: block; margin-bottom: 8px;">
+                                            <input type="checkbox" id="header-user-agent" checked> User-Agent:
+                                            DemoApp/1.0
+                                        </label>
+                                        <label style="display: block; margin-bottom: 8px;">
+                                            <input type="checkbox" id="header-cache"> Cache-Control: no-cache
+                                        </label>
+                                    </div>
+                                    <button onclick="demoHeadersRequest()" class="demo-btn"
+                                        style="width: 100%;">发送带自定义头的请求</button>
+                                </div>
+                                <div>
+                                    <h5 style="margin-top: 0;">请求头预览:</h5>
+                                    <div id="headers-preview"
+                                        style="background: #f1f1f1; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 0.9rem; height: 180px; overflow: auto;">
+                                        选择上方的请求头以预览...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="headers-result"
+                            style="margin-top: 15px; padding: 15px; background: #f1f1f1; border-radius: 5px; display: none;">
+                            <h5 style="margin-top: 0;">请求结果:</h5>
+                            <div id="headers-result-content"
+                                style="background: white; padding: 10px; border-radius: 4px; overflow: auto; font-family: monospace; font-size: 0.9rem;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>Ajax功能点归纳总结 &copy; 2025 | 设计用于学习、记忆和快速搜索</p>
+                <p>提示：点击导航菜单查看不同功能点，所有代码示例均可直接复制使用</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 页面初始化
+        document.addEventListener('DOMContentLoaded', function () {
+            // 设置默认显示第一个部分
+            document.getElementById('intro').style.display = 'block';
+
+            // 添加导航点击事件
+            document.querySelectorAll('.nav-links li').forEach(item => {
+                item.addEventListener('click', function () {
+                    const sectionId = this.getAttribute('data-section');
+
+                    // 更新活动状态
+                    document.querySelectorAll('.nav-links li').forEach(li => {
+                        li.classList.remove('active');
+                    });
+                    this.classList.add('active');
+
+                    // 隐藏所有部分
+                    document.querySelectorAll('.section').forEach(section => {
+                        section.style.display = 'none';
+                    });
+
+                    // 显示选中部分
+                    document.getElementById(sectionId).style.display = 'block';
+
+                    // 更新页面标题
+                    const sectionTitle = this.textContent.trim();
+                    document.querySelector('.page-title').textContent = sectionTitle;
+                });
+            });
+
+            // 复制按钮功能
+            document.querySelectorAll('.copy-btn').forEach(button => {
+                button.addEventListener('click', function () {
+                    const codeBlock = this.closest('.code-block');
+                    const code = codeBlock.querySelector('pre').textContent;
+
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = this.textContent;
+                        this.textContent = '已复制!';
+                        this.style.backgroundColor = '#2ecc71';
+
+                        setTimeout(() => {
+                            this.textContent = originalText;
+                            this.style.backgroundColor = '#3498db';
+                        }, 2000);
+                    }).catch(err => {
+                        console.error('复制失败:', err);
+                        this.textContent = '复制失败';
+                        this.style.backgroundColor = '#e74c3c';
+
+                        setTimeout(() => {
+                            this.textContent = '复制代码';
+                            this.style.backgroundColor = '#3498db';
+                        }, 2000);
+                    });
+                });
+            });
+
+            // 搜索功能
+            document.getElementById('search-input').addEventListener('input', function (e) {
+                const searchTerm = e.target.value.toLowerCase().trim();
+
+                if (searchTerm === '') {
+                    // 重置显示
+                    document.querySelectorAll('.nav-links li').forEach(li => {
+                        li.style.display = 'flex';
+                    });
+                    return;
+                }
+
+                // 搜索导航项
+                document.querySelectorAll('.nav-links li').forEach(li => {
+                    const text = li.textContent.toLowerCase();
+                    if (text.includes(searchTerm)) {
+                        li.style.display = 'flex';
+                    } else {
+                        li.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 演示函数
+        function demoXHR() {
+            const output = document.getElementById('demo-output-1');
+            output.innerHTML = '<p>正在发送XMLHttpRequest请求...</p>';
+
+            // 模拟请求
+            setTimeout(() => {
+                output.innerHTML = `
+                    <p><strong>请求成功!</strong></p>
+                    <p>状态: 200 OK</p>
+                    <p>响应数据: { "id": 1, "name": "示例用户", "email": "user@example.com" }</p>
+                    <p>readyState变化: 1→2→3→4</p>
+                `;
+            }, 800);
+        }
+
+        function demoFetch() {
+            const output = document.getElementById('demo-output-2');
+            output.innerHTML = '<p>正在发送Fetch API请求...</p>';
+
+            // 模拟请求
+            setTimeout(() => {
+                output.innerHTML = `
+                    <p><strong>Fetch请求成功!</strong></p>
+                    <p>Promise状态: resolved</p>
+                    <p>响应数据: { "status": "success", "data": { "items": [1, 2, 3, 4, 5] } }</p>
+                    <p>使用了.then()链式调用处理响应</p>
+                `;
+            }, 800);
+        }
+
+        function demoPost() {
+            const output = document.getElementById('demo-output-3');
+            output.innerHTML = '<p>正在模拟POST请求...</p>';
+
+            // 模拟请求
+            setTimeout(() => {
+                output.innerHTML = `
+                    <p><strong>POST请求成功!</strong></p>
+                    <p>状态: 201 Created</p>
+                    <p>请求体: { "name": "测试用户", "email": "test@example.com" }</p>
+                    <p>响应数据: { "id": 999, "name": "测试用户", "email": "test@example.com", "createdAt": "${new Date().toISOString()}" }</p>
+                    <p>注意: 这是一个模拟请求，实际需要真实的API端点</p>
+                `;
+            }, 1000);
+        }
+
+        // PUT/DELETE请求演示函数
+        function demoPutRequest() {
+            const output = document.getElementById('demo-output-4');
+            output.innerHTML = '<p>正在模拟PUT请求更新用户信息...</p>';
+
+            setTimeout(() => {
+                output.innerHTML = `
+            <p><strong>PUT请求成功!</strong></p>
+            <p>请求URL: https://api.example.com/users/123</p>
+            <p>请求方法: PUT</p>
+            <p>请求体: { "name": "更新后的用户", "email": "updated@example.com", "age": 35 }</p>
+            <p>响应状态: 200 OK</p>
+            <p>响应数据: { "id": 123, "name": "更新后的用户", "email": "updated@example.com", "age": 35, "updatedAt": "${new Date().toISOString()}" }</p>
+            <p style="color: #2ecc71;">✓ 用户信息已成功更新</p>
+        `;
+            }, 800);
+        }
+
+        function demoDeleteRequest() {
+            const output = document.getElementById('demo-output-4');
+            output.innerHTML = '<p>正在模拟DELETE请求删除资源...</p>';
+
+            setTimeout(() => {
+                output.innerHTML = `
+            <p><strong>DELETE请求成功!</strong></p>
+            <p>请求URL: https://api.example.com/resources/456</p>
+            <p>请求方法: DELETE</p>
+            <p>响应状态: 204 No Content</p>
+            <p style="color: #e74c3c;">⚠ 资源ID 456 已被永久删除</p>
+            <p><em>注意: DELETE请求通常返回204状态码(无内容)，表示删除成功</em></p>
+        `;
+            }, 1000);
+        }
+
+        // 进度监控演示变量和函数
+        let uploadInterval;
+        let uploadProgress = 0;
+        let isUploading = false;
+
+        function startUploadDemo() {
+            if (isUploading) return;
+
+            isUploading = true;
+            uploadProgress = 0;
+
+            const progressBar = document.getElementById('upload-progress');
+            const progressText = document.getElementById('progress-text');
+            const chunkProgress = document.getElementById('chunk-progress');
+            const uploadLog = document.getElementById('upload-log');
+
+            // 重置UI
+            progressBar.style.width = '0%';
+            progressBar.textContent = '0%';
+            progressText.textContent = '开始上传...';
+            chunkProgress.textContent = '分片 0/5';
+            uploadLog.innerHTML = '<div>开始模拟文件上传...</div>';
+
+            // 模拟分片上传
+            let chunkCount = 0;
+            const totalChunks = 5;
+
+            uploadInterval = setInterval(() => {
+                if (uploadProgress >= 100) {
+                    clearInterval(uploadInterval);
+                    isUploading = false;
+
+                    progressText.textContent = '上传完成!';
+                    chunkProgress.textContent = '分片 5/5';
+
+                    uploadLog.innerHTML += '<div style="color: #2ecc71;">✓ 文件上传成功!</div>';
+                    return;
+                }
+
+                // 模拟每个分片上传
+                chunkCount++;
+                const chunkProgressValue = Math.min(chunkCount * 20, 100);
+
+                // 更新进度
+                uploadProgress = Math.min(uploadProgress + 20, 100);
+                progressBar.style.width = `${uploadProgress}%`;
+                progressBar.textContent = `${uploadProgress}%`;
+
+                // 更新文本
+                progressText.textContent = `上传进度: ${uploadProgress}%`;
+                chunkProgress.textContent = `分片 ${chunkCount}/${totalChunks}`;
+
+                // 添加日志
+                const timestamp = new Date().toLocaleTimeString();
+                uploadLog.innerHTML += `<div>[${timestamp}] 分片 ${chunkCount}/${totalChunks} 上传完成 (${chunkProgressValue}%)</div>`;
+                uploadLog.scrollTop = uploadLog.scrollHeight;
+
+            }, 800);
+        }
+
+        function cancelUploadDemo() {
+            if (uploadInterval) {
+                clearInterval(uploadInterval);
+                isUploading = false;
+
+                const progressText = document.getElementById('progress-text');
+                const uploadLog = document.getElementById('upload-log');
+
+                progressText.textContent = '上传已取消';
+
+                const timestamp = new Date().toLocaleTimeString();
+                uploadLog.innerHTML += `<div style="color: #e74c3c;">[${timestamp}] 上传已取消</div>`;
+                uploadLog.scrollTop = uploadLog.scrollHeight;
+            }
+        }
+
+        // FormData演示相关函数
+        let demoFile = null;
+
+        function selectDemoFile() {
+            // 模拟文件选择
+            demoFile = {
+                name: "example.pdf",
+                size: 2048000, // 2MB
+                type: "application/pdf",
+                lastModified: Date.now()
+            };
+
+            const fileInfo = document.getElementById('file-info');
+            fileInfo.innerHTML = `
+        <strong>已选择文件:</strong> ${demoFile.name}<br>
+        <small>大小: ${formatFileSize(demoFile.size)}, 类型: ${demoFile.type}</small>
+    `;
+        }
+
+        function demoFormDataSubmit() {
+            const resultDiv = document.getElementById('formdata-result');
+            const resultContent = document.getElementById('formdata-result-content');
+
+            // 显示结果区域
+            resultDiv.style.display = 'block';
+            resultContent.innerHTML = '正在提交FormData表单...';
+
+            // 模拟FormData创建
+            setTimeout(() => {
+                const formData = new FormData();
+
+                // 获取表单数据
+                const username = document.getElementById('demo-username').value;
+                const email = document.getElementById('demo-email').value;
+                const description = document.getElementById('demo-description').value;
+
+                // 添加到FormData
+                formData.append('username', username);
+                formData.append('email', email);
+                formData.append('description', description);
+
+                if (demoFile) {
+                    // 模拟文件数据
+                    formData.append('file', demoFile);
+                }
+
+                // 创建FormData对象并显示内容
+                const formDataInfo = {
+                    username: username,
+                    email: email,
+                    description: description,
+                    hasFile: demoFile !== null,
+                    fileInfo: demoFile ? {
+                        name: demoFile.name,
+                        size: formatFileSize(demoFile.size),
+                        type: demoFile.type
+                    } : null,
+                    formDataEntries: []
+                };
+
+                // 模拟FormData.entries()遍历
+                for (let [key, value] of [
+                    ['username', username],
+                    ['email', email],
+                    ['description', description],
+                    ['file', demoFile ? '文件对象' : '无']
+                ]) {
+                    formDataInfo.formDataEntries.push({
+                        key: key,
+                        value: typeof value === 'object' ? '文件对象' : value
+                    });
+                }
+
+                // 模拟请求发送
+                const requestInfo = {
+                    method: 'POST',
+                    url: 'https://api.example.com/upload',
+                    headers: {
+                        // 注意：FormData会自动设置正确的Content-Type
+                        'Content-Type': 'multipart/form-data; boundary=----WebKitFormBoundaryABC123'
+                    },
+                    bodySize: `约${formatFileSize(JSON.stringify(formDataInfo).length + (demoFile ? demoFile.size : 0))}`,
+                    timestamp: new Date().toLocaleTimeString()
+                };
+
+                // 显示结果
+                resultContent.innerHTML = `
+FormData创建成功！
+
+提交的表单数据：
+${JSON.stringify(formDataInfo, null, 2)}
+
+发送的HTTP请求：
+${JSON.stringify(requestInfo, null, 2)}
+
+模拟服务器响应 (200 OK):
+{
+  "success": true,
+  "message": "表单提交成功",
+  "data": {
+    "id": "form_${Date.now()}",
+    "username": "${username}",
+    "uploadedFile": "${demoFile ? demoFile.name : '无'}",
+    "serverTime": "${new Date().toISOString()}"
+  }
+}
+
+注意：实际FormData会自动处理文件编码，并且Content-Type会被浏览器正确设置。
+        `;
+            }, 800);
+        }
+
+        // 请求头设置演示相关函数
+        function updateHeadersPreview() {
+            const preview = document.getElementById('headers-preview');
+            const headers = [];
+
+            if (document.getElementById('header-content-type').checked) {
+                headers.push('Content-Type: application/json');
+            }
+
+            if (document.getElementById('header-authorization').checked) {
+                headers.push('Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...');
+            }
+
+            if (document.getElementById('header-custom').checked) {
+                headers.push('X-Custom-Header: MyValue');
+            }
+
+            if (document.getElementById('header-user-agent').checked) {
+                headers.push('User-Agent: DemoApp/1.0');
+            }
+
+            if (document.getElementById('header-cache').checked) {
+                headers.push('Cache-Control: no-cache');
+            }
+
+            if (headers.length === 0) {
+                preview.innerHTML = '没有选择任何请求头';
+            } else {
+                preview.innerHTML = headers.join('<br>');
+            }
+        }
+
+        function demoHeadersRequest() {
+            const resultDiv = document.getElementById('headers-result');
+            const resultContent = document.getElementById('headers-result-content');
+
+            // 显示结果区域
+            resultDiv.style.display = 'block';
+            resultContent.innerHTML = '正在发送请求...';
+
+            // 构建请求头
+            const headers = {};
+
+            if (document.getElementById('header-content-type').checked) {
+                headers['Content-Type'] = 'application/json';
+            }
+
+            if (document.getElementById('header-authorization').checked) {
+                headers['Authorization'] = 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...';
+            }
+
+            if (document.getElementById('header-custom').checked) {
+                headers['X-Custom-Header'] = 'MyValue';
+            }
+
+            if (document.getElementById('header-user-agent').checked) {
+                headers['User-Agent'] = 'DemoApp/1.0';
+            }
+
+            if (document.getElementById('header-cache').checked) {
+                headers['Cache-Control'] = 'no-cache';
+            }
+
+            // 添加自动生成的请求头
+            headers['Accept'] = 'application/json';
+            headers['X-Request-ID'] = generateRequestId();
+
+            // 模拟请求
+            setTimeout(() => {
+                const requestInfo = {
+                    method: 'GET',
+                    url: 'https://api.example.com/data',
+                    headers: headers,
+                    timestamp: new Date().toLocaleTimeString()
+                };
+
+                // 模拟服务器响应
+                const responseInfo = {
+                    status: 200,
+                    statusText: 'OK',
+                    headers: {
+                        'content-type': 'application/json',
+                        'x-ratelimit-remaining': '95',
+                        'x-response-time': '125ms',
+                        'cache-control': 'no-store',
+                        'content-length': '245'
+                    },
+                    body: {
+                        success: true,
+                        data: {
+                            items: [
+                                { id: 1, name: '项目1', value: 100 },
+                                { id: 2, name: '项目2', value: 200 },
+                                { id: 3, name: '项目3', value: 300 }
+                            ],
+                            total: 3,
+                            page: 1
+                        },
+                        timestamp: new Date().toISOString()
+                    }
+                };
+
+                // 显示结果
+                resultContent.innerHTML = `
+发送的请求：
+${JSON.stringify(requestInfo, null, 2)}
+
+接收的响应：
+状态码: ${responseInfo.status} ${responseInfo.statusText}
+
+响应头:
+${Object.entries(responseInfo.headers).map(([key, value]) => `  ${key}: ${value}`).join('\n')}
+
+响应体:
+${JSON.stringify(responseInfo.body, null, 2)}
+
+请求耗时: 约125ms
+请求ID: ${headers['X-Request-ID']}
+        `;
+            }, 1000);
+        }
+
+        // 辅助函数
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function generateRequestId() {
+            return 'req_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 5);
+        }
+
+        // 页面加载完成后初始化事件监听
+        document.addEventListener('DOMContentLoaded', function () {
+            // 初始化FormData演示
+            const formDataDemoArea = document.getElementById('demo-output-formdata');
+            if (formDataDemoArea) {
+                selectDemoFile(); // 默认选择一个文件
+            }
+
+            // 初始化请求头预览
+            const headerCheckboxes = document.querySelectorAll('#demo-output-headers input[type="checkbox"]');
+            headerCheckboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateHeadersPreview);
+            });
+
+            // 初始更新预览
+            updateHeadersPreview();
+        });
+    </script>
+</body>
+
+</html>

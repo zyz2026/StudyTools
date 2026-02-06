@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTF-8 图形字符大全</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #eee;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        header p { color: #888; }
+        
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            position: sticky;
+            top: 0;
+            background: rgba(26, 26, 46, 0.95);
+            padding: 1rem;
+            border-radius: 8px;
+            z-index: 100;
+        }
+        
+        nav a {
+            color: #4fc3f7;
+            text-decoration: none;
+            padding: 0.3rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover { background: #4fc3f7; color: #1a1a2e; }
+        
+        section { margin-bottom: 2rem; }
+        
+        section h2 {
+            color: #4fc3f7;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            padding: 0.5rem 1rem;
+            background: rgba(79, 195, 247, 0.1);
+            border-left: 4px solid #4fc3f7;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+            gap: 8px;
+        }
+        
+        .char {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        
+        .char:hover {
+            background: rgba(79, 195, 247, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .char:active { transform: scale(0.95); }
+        
+        .char::after {
+            content: attr(data-code);
+            position: absolute;
+            bottom: 2px;
+            font-size: 0.5rem;
+            color: #666;
+        }
+
+        /* 搜索框样式 */
+        #search {
+            min-width: 220px;
+            padding: 0.45rem 0.6rem;
+            border-radius: 6px;
+            border: 1px solid rgba(79,195,247,0.12);
+            background: rgba(255,255,255,0.03);
+            color: #eee;
+            outline: none;
+            font-size: 0.9rem;
+        }
+        #search::placeholder { color: #6faecf; }
+        #match-count { margin-left:0.5rem; color:#bfe8ff; font-size:0.9rem; }
+        .char.match { box-shadow: 0 0 0 2px rgba(79,195,247,0.12), 0 6px 18px rgba(8,12,32,0.5); transform: translateY(-4px); }
+        
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #4fc3f7;
+            color: #1a1a2e;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+        
+        .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+    <header>
+        <h1>✨ UTF-8 图形字符大全</h1>
+        <p>点击字符可复制到剪贴板</p>
+    </header>
+    
+    <nav>
+        <input type="search" id="search" placeholder="搜索字符或编码（例如：→ 或 2192）" aria-label="搜索字符" />
+        <span id="match-count" aria-hidden="true" style="margin-left:0.5rem;color:#bfe8ff;font-size:0.9rem;"></span>
+        <a href="#arrows">箭头</a>
+        <a href="#math">数学</a>
+        <a href="#geometric">几何</a>
+        <a href="#box">制表符</a>
+        <a href="#block">方块</a>
+        <a href="#stars">星星</a>
+        <a href="#music">音乐</a>
+        <a href="#weather">天气</a>
+        <a href="#zodiac">星座</a>
+        <a href="#chess">棋牌</a>
+        <a href="#card">扑克</a>
+        <a href="#dice">骰子</a>
+        <a href="#currency">货币</a>
+        <a href="#punctuation">标点</a>
+        <a href="#numbers">数字</a>
+        <a href="#letters">字母</a>
+        <a href="#hands">手势</a>
+        <a href="#faces">表情</a>
+        <a href="#animals">动物</a>
+        <a href="#food">食物</a>
+        <a href="#nature">自然</a>
+        <a href="#objects">物品</a>
+        <a href="#symbols">符号</a>
+        <a href="#misc">其他</a>
+    </nav>
+    
+    <main>
+        <section id="arrows">
+            <h2>➡️ 箭头 Arrows</h2>
+            <div class="grid">
+                <span class="char" data-code="2190">←</span>
+                <span class="char" data-code="2191">↑</span>
+                <span class="char" data-code="2192">→</span>
+                <span class="char" data-code="2193">↓</span>
+                <span class="char" data-code="2194">↔</span>
+                <span class="char" data-code="2195">↕</span>
+                <span class="char" data-code="2196">↖</span>
+                <span class="char" data-code="2197">↗</span>
+                <span class="char" data-code="2198">↘</span>
+                <span class="char" data-code="2199">↙</span>
+                <span class="char" data-code="21A9">↩</span>
+                <span class="char" data-code="21AA">↪</span>
+                <span class="char" data-code="21B0">↰</span>
+                <span class="char" data-code="21B1">↱</span>
+                <span class="char" data-code="21B2">↲</span>
+                <span class="char" data-code="21B3">↳</span>
+                <span class="char" data-code="21BA">↺</span>
+                <span class="char" data-code="21BB">↻</span>
+                <span class="char" data-code="21C4">⇄</span>
+                <span class="char" data-code="21C5">⇅</span>
+                <span class="char" data-code="21C6">⇆</span>
+                <span class="char" data-code="21D0">⇐</span>
+                <span class="char" data-code="21D1">⇑</span>
+                <span class="char" data-code="21D2">⇒</span>
+                <span class="char" data-code="21D3">⇓</span>
+                <span class="char" data-code="21D4">⇔</span>
+                <span class="char" data-code="21D5">⇕</span>
+                <span class="char" data-code="21E0">⇠</span>
+                <span class="char" data-code="21E1">⇡</span>
+                <span class="char" data-code="21E2">⇢</span>
+                <span class="char" data-code="21E3">⇣</span>
+                <span class="char" data-code="21E6">⇦</span>
+                <span class="char" data-code="21E7">⇧</span>
+                <span class="char" data-code="21E8">⇨</span>
+                <span class="char" data-code="21E9">⇩</span>
+                <span class="char" data-code="27A1">➡</span>
+                <span class="char" data-code="2B05">⬅</span>
+                <span class="char" data-code="2B06">⬆</span>
+                <span class="char" data-code="2B07">⬇</span>
+                <span class="char" data-code="2B08">⬈</span>
+                <span class="char" data-code="2B09">⬉</span>
+                <span class="char" data-code="2B0A">⬊</span>
+                <span class="char" data-code="2B0B">⬋</span>
+                <span class="char" data-code="2B0C">⬌</span>
+                <span class="char" data-code="2B0D">⬍</span>
+                <span class="char" data-code="27B2">➲</span>
+                <span class="char" data-code="27B5">➵</span>
+                <span class="char" data-code="27B8">➸</span>
+                <span class="char" data-code="27BA">➺</span>
+                <span class="char" data-code="27BD">➽</span>
+                <span class="char" data-code="27BE">➾</span>
+            </div>
+        </section>
+        
+        <section id="math">
+            <h2>➕ 数学符号 Math</h2>
+            <div class="grid">
+                <span class="char" data-code="00B1">±</span>
+                <span class="char" data-code="00D7">×</span>
+                <span class="char" data-code="00F7">÷</span>
+                <span class="char" data-code="2200">∀</span>
+                <span class="char" data-code="2202">∂</span>
+                <span class="char" data-code="2203">∃</span>
+                <span class="char" data-code="2205">∅</span>
+                <span class="char" data-code="2206">∆</span>
+                <span class="char" data-code="2207">∇</span>
+                <span class="char" data-code="2208">∈</span>
+                <span class="char" data-code="2209">∉</span>
+                <span class="char" data-code="220B">∋</span>
+                <span class="char" data-code="220F">∏</span>
+                <span class="char" data-code="2211">∑</span>
+                <span class="char" data-code="2212">−</span>
+                <span class="char" data-code="2215">∕</span>
+                <span class="char" data-code="2217">∗</span>
+                <span class="char" data-code="2218">∘</span>
+                <span class="char" data-code="221A">√</span>
+                <span class="char" data-code="221D">∝</span>
+                <span class="char" data-code="221E">∞</span>
+                <span class="char" data-code="2220">∠</span>
+                <span class="char" data-code="2227">∧</span>
+                <span class="char" data-code="2228">∨</span>
+                <span class="char" data-code="2229">∩</span>
+                <span class="char" data-code="222A">∪</span>
+                <span class="char" data-code="222B">∫</span>
+                <span class="char" data-code="2234">∴</span>
+                <span class="char" data-code="2235">∵</span>
+                <span class="char" data-code="223C">∼</span>
+                <span class="char" data-code="2248">≈</span>
+                <span class="char" data-code="2260">≠</span>
+                <span class="char" data-code="2261">≡</span>
+                <span class="char" data-code="2264">≤</span>
+                <span class="char" data-code="2265">≥</span>
+                <span class="char" data-code="226A">≪</span>
+                <span class="char" data-code="226B">≫</span>
+                <span class="char" data-code="2282">⊂</span>
+                <span class="char" data-code="2283">⊃</span>
+                <span class="char" data-code="2286">⊆</span>
+                <span class="char" data-code="2287">⊇</span>
+                <span class="char" data-code="2295">⊕</span>
+                <span class="char" data-code="2296">⊖</span>
+                <span class="char" data-code="2297">⊗</span>
+                <span class="char" data-code="22C5">⋅</span>
+                <span class="char" data-code="2030">‰</span>
+                <span class="char" data-code="2031">‱</span>
+                <span class="char" data-code="00B0">°</span>
+            </div>
+        </section>
+        
+        <section id="geometric">
+            <h2>🔷 几何图形 Geometric</h2>
+            <div class="grid">
+                <span class="char" data-code="25A0">■</span>
+                <span class="char" data-code="25A1">□</span>
+                <span class="char" data-code="25A2">▢</span>
+                <span class="char" data-code="25A3">▣</span>
+                <span class="char" data-code="25AA">▪</span>
+                <span class="char" data-code="25AB">▫</span>
+                <span class="char" data-code="25AC">▬</span>
+                <span class="char" data-code="25AD">▭</span>
+                <span class="char" data-code="25B2">▲</span>
+                <span class="char" data-code="25B3">△</span>
+                <span class="char" data-code="25B4">▴</span>
+                <span class="char" data-code="25B5">▵</span>
+                <span class="char" data-code="25B6">▶</span>
+                <span class="char" data-code="25B7">▷</span>
+                <span class="char" data-code="25BA">►</span>
+                <span class="char" data-code="25BB">▻</span>
+                <span class="char" data-code="25BC">▼</span>
+                <span class="char" data-code="25BD">▽</span>
+                <span class="char" data-code="25C0">◀</span>
+                <span class="char" data-code="25C1">◁</span>
+                <span class="char" data-code="25C4">◄</span>
+                <span class="char" data-code="25C6">◆</span>
+                <span class="char" data-code="25C7">◇</span>
+                <span class="char" data-code="25C8">◈</span>
+                <span class="char" data-code="25C9">◉</span>
+                <span class="char" data-code="25CA">◊</span>
+                <span class="char" data-code="25CB">○</span>
+                <span class="char" data-code="25CC">◌</span>
+                <span class="char" data-code="25CE">◎</span>
+                <span class="char" data-code="25CF">●</span>
+                <span class="char" data-code="25D0">◐</span>
+                <span class="char" data-code="25D1">◑</span>
+                <span class="char" data-code="25D2">◒</span>
+                <span class="char" data-code="25D3">◓</span>
+                <span class="char" data-code="25D8">◘</span>
+                <span class="char" data-code="25D9">◙</span>
+                <span class="char" data-code="25E2">◢</span>
+                <span class="char" data-code="25E3">◣</span>
+                <span class="char" data-code="25E4">◤</span>
+                <span class="char" data-code="25E5">◥</span>
+                <span class="char" data-code="25EF">◯</span>
+                <span class="char" data-code="25FB">◻</span>
+                <span class="char" data-code="25FC">◼</span>
+                <span class="char" data-code="2B1B">⬛</span>
+                <span class="char" data-code="2B1C">⬜</span>
+                <span class="char" data-code="2B50">⭐</span>
+                <span class="char" data-code="2B55">⭕</span>
+            </div>
+        </section>
+        
+        <section id="box">
+            <h2>📦 制表符 Box Drawing</h2>
+            <div class="grid">
+                <span class="char" data-code="2500">─</span>
+                <span class="char" data-code="2501">━</span>
+                <span class="char" data-code="2502">│</span>
+                <span class="char" data-code="2503">┃</span>
+                <span class="char" data-code="250C">┌</span>
+                <span class="char" data-code="250F">┏</span>
+                <span class="char" data-code="2510">┐</span>
+                <span class="char" data-code="2513">┓</span>
+                <span class="char" data-code="2514">└</span>
+                <span class="char" data-code="2517">┗</span>
+                <span class="char" data-code="2518">┘</span>
+                <span class="char" data-code="251B">┛</span>
+                <span class="char" data-code="251C">├</span>
+                <span class="char" data-code="2523">┣</span>
+                <span class="char" data-code="2524">┤</span>
+                <span class="char" data-code="252B">┫</span>
+                <span class="char" data-code="252C">┬</span>
+                <span class="char" data-code="2533">┳</span>
+                <span class="char" data-code="2534">┴</span>
+                <span class="char" data-code="253B">┻</span>
+                <span class="char" data-code="253C">┼</span>
+                <span class="char" data-code="254B">╋</span>
+                <span class="char" data-code="2550">═</span>
+                <span class="char" data-code="2551">║</span>
+                <span class="char" data-code="2554">╔</span>
+                <span class="char" data-code="2557">╗</span>
+                <span class="char" data-code="255A">╚</span>
+                <span class="char" data-code="255D">╝</span>
+                <span class="char" data-code="2560">╠</span>
+                <span class="char" data-code="2563">╣</span>
+                <span class="char" data-code="2566">╦</span>
+                <span class="char" data-code="2569">╩</span>
+                <span class="char" data-code="256C">╬</span>
+            </div>
+        </section>
+        
+        <section id="block">
+            <h2>🧱 方块 Block Elements</h2>
+            <div class="grid">
+                <span class="char" data-code="2580">▀</span>
+                <span class="char" data-code="2581">▁</span>
+                <span class="char" data-code="2582">▂</span>
+                <span class="char" data-code="2583">▃</span>
+                <span class="char" data-code="2584">▄</span>
+                <span class="char" data-code="2585">▅</span>
+                <span class="char" data-code="2586">▆</span>
+                <span class="char" data-code="2587">▇</span>
+                <span class="char" data-code="2588">█</span>
+                <span class="char" data-code="2589">▉</span>
+                <span class="char" data-code="258A">▊</span>
+                <span class="char" data-code="258B">▋</span>
+                <span class="char" data-code="258C">▌</span>
+                <span class="char" data-code="258D">▍</span>
+                <span class="char" data-code="258E">▎</span>
+                <span class="char" data-code="258F">▏</span>
+                <span class="char" data-code="2590">▐</span>
+                <span class="char" data-code="2591">░</span>
+                <span class="char" data-code="2592">▒</span>
+                <span class="char" data-code="2593">▓</span>
+            </div>
+        </section>
+        
+        <section id="stars">
+            <h2>⭐ 星星花朵 Stars & Flowers</h2>
+            <div class="grid">
+                <span class="char" data-code="2605">★</span>
+                <span class="char" data-code="2606">☆</span>
+                <span class="char" data-code="2721">✡</span>
+                <span class="char" data-code="2726">✦</span>
+                <span class="char" data-code="2727">✧</span>
+                <span class="char" data-code="2729">✩</span>
+                <span class="char" data-code="272A">✪</span>
+                <span class="char" data-code="272B">✫</span>
+                <span class="char" data-code="272C">✬</span>
+                <span class="char" data-code="272D">✭</span>
+                <span class="char" data-code="272E">✮</span>
+                <span class="char" data-code="272F">✯</span>
+                <span class="char" data-code="2730">✰</span>
+                <span class="char" data-code="2733">✳</span>
+                <span class="char" data-code="2734">✴</span>
+                <span class="char" data-code="2735">✵</span>
+                <span class="char" data-code="2736">✶</span>
+                <span class="char" data-code="2737">✷</span>
+                <span class="char" data-code="2738">✸</span>
+                <span class="char" data-code="2739">✹</span>
+                <span class="char" data-code="273A">✺</span>
+                <span class="char" data-code="273B">✻</span>
+                <span class="char" data-code="273C">✼</span>
+                <span class="char" data-code="273D">✽</span>
+                <span class="char" data-code="273E">✾</span>
+                <span class="char" data-code="273F">✿</span>
+                <span class="char" data-code="2740">❀</span>
+                <span class="char" data-code="2741">❁</span>
+                <span class="char" data-code="2742">❂</span>
+                <span class="char" data-code="2744">❄</span>
+                <span class="char" data-code="2745">❅</span>
+                <span class="char" data-code="2746">❆</span>
+                <span class="char" data-code="2747">❇</span>
+            </div>
+        </section>
+        
+        <section id="music">
+            <h2>🎵 音乐 Music</h2>
+            <div class="grid">
+                <span class="char" data-code="266A">♪</span>
+                <span class="char" data-code="266B">♫</span>
+                <span class="char" data-code="266C">♬</span>
+                <span class="char" data-code="266D">♭</span>
+                <span class="char" data-code="266E">♮</span>
+                <span class="char" data-code="266F">♯</span>
+                <span class="char" data-code="1F3B5">🎵</span>
+                <span class="char" data-code="1F3B6">🎶</span>
+                <span class="char" data-code="1F3B7">🎷</span>
+                <span class="char" data-code="1F3B8">🎸</span>
+                <span class="char" data-code="1F3B9">🎹</span>
+                <span class="char" data-code="1F3BA">🎺</span>
+                <span class="char" data-code="1F3BB">🎻</span>
+                <span class="char" data-code="1F941">🥁</span>
+            </div>
+        </section>
+        
+        <section id="weather">
+            <h2>🌤️ 天气 Weather</h2>
+            <div class="grid">
+                <span class="char" data-code="2600">☀</span>
+                <span class="char" data-code="2601">☁</span>
+                <span class="char" data-code="2602">☂</span>
+                <span class="char" data-code="2603">☃</span>
+                <span class="char" data-code="2604">☄</span>
+                <span class="char" data-code="2614">☔</span>
+                <span class="char" data-code="26C4">⛄</span>
+                <span class="char" data-code="26C5">⛅</span>
+                <span class="char" data-code="26C8">⛈</span>
+                <span class="char" data-code="1F324">🌤</span>
+                <span class="char" data-code="1F325">🌥</span>
+                <span class="char" data-code="1F326">🌦</span>
+                <span class="char" data-code="1F327">🌧</span>
+                <span class="char" data-code="1F328">🌨</span>
+                <span class="char" data-code="1F329">🌩</span>
+                <span class="char" data-code="1F32A">🌪</span>
+                <span class="char" data-code="1F32B">🌫</span>
+                <span class="char" data-code="1F32C">🌬</span>
+                <span class="char" data-code="1F300">🌀</span>
+                <span class="char" data-code="1F308">🌈</span>
+            </div>
+        </section>
+        
+        <section id="zodiac">
+            <h2>♈ 星座 Zodiac</h2>
+            <div class="grid">
+                <span class="char" data-code="2648">♈</span>
+                <span class="char" data-code="2649">♉</span>
+                <span class="char" data-code="264A">♊</span>
+                <span class="char" data-code="264B">♋</span>
+                <span class="char" data-code="264C">♌</span>
+                <span class="char" data-code="264D">♍</span>
+                <span class="char" data-code="264E">♎</span>
+                <span class="char" data-code="264F">♏</span>
+                <span class="char" data-code="2650">♐</span>
+                <span class="char" data-code="2651">♑</span>
+                <span class="char" data-code="2652">♒</span>
+                <span class="char" data-code="2653">♓</span>
+                <span class="char" data-code="26CE">⛎</span>
+            </div>
+        </section>
+        
+        <section id="chess">
+            <h2>♟️ 棋牌 Chess</h2>
+            <div class="grid">
+                <span class="char" data-code="2654">♔</span>
+                <span class="char" data-code="2655">♕</span>
+                <span class="char" data-code="2656">♖</span>
+                <span class="char" data-code="2657">♗</span>
+                <span class="char" data-code="2658">♘</span>
+                <span class="char" data-code="2659">♙</span>
+                <span class="char" data-code="265A">♚</span>
+                <span class="char" data-code="265B">♛</span>
+                <span class="char" data-code="265C">♜</span>
+                <span class="char" data-code="265D">♝</span>
+                <span class="char" data-code="265E">♞</span>
+                <span class="char" data-code="265F">♟</span>
+                <span class="char" data-code="26C0">⛀</span>
+                <span class="char" data-code="26C1">⛁</span>
+                <span class="char" data-code="26C2">⛂</span>
+                <span class="char" data-code="26C3">⛃</span>
+            </div>
+        </section>
+        
+        <section id="card">
+            <h2>🃏 扑克 Cards</h2>
+            <div class="grid">
+                <span class="char" data-code="2660">♠</span>
+                <span class="char" data-code="2661">♡</span>
+                <span class="char" data-code="2662">♢</span>
+                <span class="char" data-code="2663">♣</span>
+                <span class="char" data-code="2664">♤</span>
+                <span class="char" data-code="2665">♥</span>
+                <span class="char" data-code="2666">♦</span>
+                <span class="char" data-code="2667">♧</span>
+                <span class="char" data-code="1F0CF">🃏</span>
+            </div>
+        </section>
+        
+        <section id="dice">
+            <h2>🎲 骰子 Dice</h2>
+            <div class="grid">
+                <span class="char" data-code="2680">⚀</span>
+                <span class="char" data-code="2681">⚁</span>
+                <span class="char" data-code="2682">⚂</span>
+                <span class="char" data-code="2683">⚃</span>
+                <span class="char" data-code="2684">⚄</span>
+                <span class="char" data-code="2685">⚅</span>
+                <span class="char" data-code="1F3B2">🎲</span>
+            </div>
+        </section>
+        
+        <section id="currency">
+            <h2>💰 货币 Currency</h2>
+            <div class="grid">
+                <span class="char" data-code="0024">$</span>
+                <span class="char" data-code="00A2">¢</span>
+                <span class="char" data-code="00A3">£</span>
+                <span class="char" data-code="00A4">¤</span>
+                <span class="char" data-code="00A5">¥</span>
+                <span class="char" data-code="20A0">₠</span>
+                <span class="char" data-code="20A1">₡</span>
+                <span class="char" data-code="20A2">₢</span>
+                <span class="char" data-code="20A3">₣</span>
+                <span class="char" data-code="20A4">₤</span>
+                <span class="char" data-code="20A5">₥</span>
+                <span class="char" data-code="20A6">₦</span>
+                <span class="char" data-code="20A7">₧</span>
+                <span class="char" data-code="20A8">₨</span>
+                <span class="char" data-code="20A9">₩</span>
+                <span class="char" data-code="20AA">₪</span>
+                <span class="char" data-code="20AB">₫</span>
+                <span class="char" data-code="20AC">€</span>
+                <span class="char" data-code="20AD">₭</span>
+                <span class="char" data-code="20AE">₮</span>
+                <span class="char" data-code="20AF">₯</span>
+                <span class="char" data-code="20B0">₰</span>
+                <span class="char" data-code="20B1">₱</span>
+                <span class="char" data-code="20B2">₲</span>
+                <span class="char" data-code="20B3">₳</span>
+                <span class="char" data-code="20B4">₴</span>
+                <span class="char" data-code="20B5">₵</span>
+                <span class="char" data-code="20B9">₹</span>
+                <span class="char" data-code="20BA">₺</span>
+                <span class="char" data-code="20BD">₽</span>
+                <span class="char" data-code="20BF">₿</span>
+            </div>
+        </section>
+
+        <section id="punctuation">
+            <h2>❝ 标点符号 Punctuation</h2>
+            <div class="grid">
+                <span class="char" data-code="00A1">¡</span>
+                <span class="char" data-code="00A7">§</span>
+                <span class="char" data-code="00AB">«</span>
+                <span class="char" data-code="00BB">»</span>
+                <span class="char" data-code="00BF">¿</span>
+                <span class="char" data-code="2010">‐</span>
+                <span class="char" data-code="2013">–</span>
+                <span class="char" data-code="2014">—</span>
+                <span class="char" data-code="2018">'</span>
+                <span class="char" data-code="2019">'</span>
+                <span class="char" data-code="201C">"</span>
+                <span class="char" data-code="201D">"</span>
+                <span class="char" data-code="2020">†</span>
+                <span class="char" data-code="2021">‡</span>
+                <span class="char" data-code="2022">•</span>
+                <span class="char" data-code="2026">…</span>
+                <span class="char" data-code="2032">′</span>
+                <span class="char" data-code="2033">″</span>
+                <span class="char" data-code="2039">‹</span>
+                <span class="char" data-code="203A">›</span>
+                <span class="char" data-code="203B">※</span>
+                <span class="char" data-code="203C">‼</span>
+                <span class="char" data-code="2047">⁇</span>
+                <span class="char" data-code="2048">⁈</span>
+                <span class="char" data-code="2049">⁉</span>
+                <span class="char" data-code="204B">⁋</span>
+            </div>
+        </section>
+        
+        <section id="numbers">
+            <h2>① 数字符号 Numbers</h2>
+            <div class="grid">
+                <span class="char" data-code="2460">①</span>
+                <span class="char" data-code="2461">②</span>
+                <span class="char" data-code="2462">③</span>
+                <span class="char" data-code="2463">④</span>
+                <span class="char" data-code="2464">⑤</span>
+                <span class="char" data-code="2465">⑥</span>
+                <span class="char" data-code="2466">⑦</span>
+                <span class="char" data-code="2467">⑧</span>
+                <span class="char" data-code="2468">⑨</span>
+                <span class="char" data-code="2469">⑩</span>
+                <span class="char" data-code="246A">⑪</span>
+                <span class="char" data-code="246B">⑫</span>
+                <span class="char" data-code="246C">⑬</span>
+                <span class="char" data-code="246D">⑭</span>
+                <span class="char" data-code="246E">⑮</span>
+                <span class="char" data-code="246F">⑯</span>
+                <span class="char" data-code="2470">⑰</span>
+                <span class="char" data-code="2471">⑱</span>
+                <span class="char" data-code="2472">⑲</span>
+                <span class="char" data-code="2473">⑳</span>
+                <span class="char" data-code="2776">❶</span>
+                <span class="char" data-code="2777">❷</span>
+                <span class="char" data-code="2778">❸</span>
+                <span class="char" data-code="2779">❹</span>
+                <span class="char" data-code="277A">❺</span>
+                <span class="char" data-code="277B">❻</span>
+                <span class="char" data-code="277C">❼</span>
+                <span class="char" data-code="277D">❽</span>
+                <span class="char" data-code="277E">❾</span>
+                <span class="char" data-code="277F">❿</span>
+                <span class="char" data-code="2160">Ⅰ</span>
+                <span class="char" data-code="2161">Ⅱ</span>
+                <span class="char" data-code="2162">Ⅲ</span>
+                <span class="char" data-code="2163">Ⅳ</span>
+                <span class="char" data-code="2164">Ⅴ</span>
+                <span class="char" data-code="2165">Ⅵ</span>
+                <span class="char" data-code="2166">Ⅶ</span>
+                <span class="char" data-code="2167">Ⅷ</span>
+                <span class="char" data-code="2168">Ⅸ</span>
+                <span class="char" data-code="2169">Ⅹ</span>
+                <span class="char" data-code="216A">Ⅺ</span>
+                <span class="char" data-code="216B">Ⅻ</span>
+                <span class="char" data-code="00B9">¹</span>
+                <span class="char" data-code="00B2">²</span>
+                <span class="char" data-code="00B3">³</span>
+                <span class="char" data-code="2070">⁰</span>
+                <span class="char" data-code="2074">⁴</span>
+                <span class="char" data-code="2075">⁵</span>
+                <span class="char" data-code="2076">⁶</span>
+                <span class="char" data-code="2077">⁷</span>
+                <span class="char" data-code="2078">⁸</span>
+                <span class="char" data-code="2079">⁹</span>
+                <span class="char" data-code="00BD">½</span>
+                <span class="char" data-code="00BC">¼</span>
+                <span class="char" data-code="00BE">¾</span>
+                <span class="char" data-code="2153">⅓</span>
+                <span class="char" data-code="2154">⅔</span>
+                <span class="char" data-code="2155">⅕</span>
+                <span class="char" data-code="2159">⅙</span>
+                <span class="char" data-code="215B">⅛</span>
+            </div>
+        </section>
+        
+        <section id="letters">
+            <h2>Ⓐ 字母符号 Letters</h2>
+            <div class="grid">
+                <span class="char" data-code="24B6">Ⓐ</span>
+                <span class="char" data-code="24B7">Ⓑ</span>
+                <span class="char" data-code="24B8">Ⓒ</span>
+                <span class="char" data-code="24B9">Ⓓ</span>
+                <span class="char" data-code="24BA">Ⓔ</span>
+                <span class="char" data-code="24BB">Ⓕ</span>
+                <span class="char" data-code="24BC">Ⓖ</span>
+                <span class="char" data-code="24BD">Ⓗ</span>
+                <span class="char" data-code="24BE">Ⓘ</span>
+                <span class="char" data-code="24BF">Ⓙ</span>
+                <span class="char" data-code="24C0">Ⓚ</span>
+                <span class="char" data-code="24C1">Ⓛ</span>
+                <span class="char" data-code="24C2">Ⓜ</span>
+                <span class="char" data-code="24C3">Ⓝ</span>
+                <span class="char" data-code="24C4">Ⓞ</span>
+                <span class="char" data-code="24C5">Ⓟ</span>
+                <span class="char" data-code="24C6">Ⓠ</span>
+                <span class="char" data-code="24C7">Ⓡ</span>
+                <span class="char" data-code="24C8">Ⓢ</span>
+                <span class="char" data-code="24C9">Ⓣ</span>
+                <span class="char" data-code="24CA">Ⓤ</span>
+                <span class="char" data-code="24CB">Ⓥ</span>
+                <span class="char" data-code="24CC">Ⓦ</span>
+                <span class="char" data-code="24CD">Ⓧ</span>
+                <span class="char" data-code="24CE">Ⓨ</span>
+                <span class="char" data-code="24CF">Ⓩ</span>
+            </div>
+        </section>
+        
+        <section id="hands">
+            <h2>👍 手势 Hands</h2>
+            <div class="grid">
+                <span class="char" data-code="261A">☚</span>
+                <span class="char" data-code="261B">☛</span>
+                <span class="char" data-code="261C">☜</span>
+                <span class="char" data-code="261D">☝</span>
+                <span class="char" data-code="261E">☞</span>
+                <span class="char" data-code="261F">☟</span>
+                <span class="char" data-code="270A">✊</span>
+                <span class="char" data-code="270B">✋</span>
+                <span class="char" data-code="270C">✌</span>
+                <span class="char" data-code="270D">✍</span>
+                <span class="char" data-code="1F44D">👍</span>
+                <span class="char" data-code="1F44E">👎</span>
+                <span class="char" data-code="1F44F">👏</span>
+                <span class="char" data-code="1F44A">👊</span>
+                <span class="char" data-code="1F44B">👋</span>
+                <span class="char" data-code="1F44C">👌</span>
+                <span class="char" data-code="1F446">👆</span>
+                <span class="char" data-code="1F447">👇</span>
+                <span class="char" data-code="1F448">👈</span>
+                <span class="char" data-code="1F449">👉</span>
+                <span class="char" data-code="1F91D">🤝</span>
+                <span class="char" data-code="1F91E">🤞</span>
+                <span class="char" data-code="1F91F">🤟</span>
+                <span class="char" data-code="1F918">🤘</span>
+                <span class="char" data-code="1F919">🤙</span>
+                <span class="char" data-code="1F590">🖐</span>
+                <span class="char" data-code="1F596">🖖</span>
+            </div>
+        </section>
+        
+        <section id="faces">
+            <h2>😀 表情 Faces</h2>
+            <div class="grid">
+                <span class="char" data-code="263A">☺</span>
+                <span class="char" data-code="263B">☻</span>
+                <span class="char" data-code="1F600">😀</span>
+                <span class="char" data-code="1F601">😁</span>
+                <span class="char" data-code="1F602">😂</span>
+                <span class="char" data-code="1F603">😃</span>
+                <span class="char" data-code="1F604">😄</span>
+                <span class="char" data-code="1F605">😅</span>
+                <span class="char" data-code="1F606">😆</span>
+                <span class="char" data-code="1F607">😇</span>
+                <span class="char" data-code="1F608">😈</span>
+                <span class="char" data-code="1F609">😉</span>
+                <span class="char" data-code="1F60A">😊</span>
+                <span class="char" data-code="1F60B">😋</span>
+                <span class="char" data-code="1F60C">😌</span>
+                <span class="char" data-code="1F60D">😍</span>
+                <span class="char" data-code="1F60E">😎</span>
+                <span class="char" data-code="1F60F">😏</span>
+                <span class="char" data-code="1F610">😐</span>
+                <span class="char" data-code="1F611">😑</span>
+                <span class="char" data-code="1F612">😒</span>
+                <span class="char" data-code="1F613">😓</span>
+                <span class="char" data-code="1F614">😔</span>
+                <span class="char" data-code="1F615">😕</span>
+                <span class="char" data-code="1F616">😖</span>
+                <span class="char" data-code="1F617">😗</span>
+                <span class="char" data-code="1F618">😘</span>
+                <span class="char" data-code="1F619">😙</span>
+                <span class="char" data-code="1F61A">😚</span>
+                <span class="char" data-code="1F61B">😛</span>
+                <span class="char" data-code="1F61C">😜</span>
+                <span class="char" data-code="1F61D">😝</span>
+                <span class="char" data-code="1F61E">😞</span>
+                <span class="char" data-code="1F61F">😟</span>
+                <span class="char" data-code="1F620">😠</span>
+                <span class="char" data-code="1F621">😡</span>
+                <span class="char" data-code="1F622">😢</span>
+                <span class="char" data-code="1F623">😣</span>
+                <span class="char" data-code="1F624">😤</span>
+                <span class="char" data-code="1F625">😥</span>
+                <span class="char" data-code="1F626">😦</span>
+                <span class="char" data-code="1F627">😧</span>
+                <span class="char" data-code="1F628">😨</span>
+                <span class="char" data-code="1F629">😩</span>
+                <span class="char" data-code="1F62A">😪</span>
+                <span class="char" data-code="1F62B">😫</span>
+                <span class="char" data-code="1F62C">😬</span>
+                <span class="char" data-code="1F62D">😭</span>
+                <span class="char" data-code="1F62E">😮</span>
+                <span class="char" data-code="1F62F">😯</span>
+                <span class="char" data-code="1F630">😰</span>
+                <span class="char" data-code="1F631">😱</span>
+                <span class="char" data-code="1F632">😲</span>
+                <span class="char" data-code="1F633">😳</span>
+                <span class="char" data-code="1F634">😴</span>
+                <span class="char" data-code="1F635">😵</span>
+                <span class="char" data-code="1F636">😶</span>
+                <span class="char" data-code="1F637">😷</span>
+                <span class="char" data-code="1F923">🤣</span>
+                <span class="char" data-code="1F970">🥰</span>
+                <span class="char" data-code="1F973">🥳</span>
+                <span class="char" data-code="1F974">🥴</span>
+                <span class="char" data-code="1F975">🥵</span>
+                <span class="char" data-code="1F976">🥶</span>
+            </div>
+        </section>
+
+        <section id="animals">
+            <h2>🐱 动物 Animals</h2>
+            <div class="grid">
+                <span class="char" data-code="1F400">🐀</span>
+                <span class="char" data-code="1F401">🐁</span>
+                <span class="char" data-code="1F402">🐂</span>
+                <span class="char" data-code="1F403">🐃</span>
+                <span class="char" data-code="1F404">🐄</span>
+                <span class="char" data-code="1F405">🐅</span>
+                <span class="char" data-code="1F406">🐆</span>
+                <span class="char" data-code="1F407">🐇</span>
+                <span class="char" data-code="1F408">🐈</span>
+                <span class="char" data-code="1F409">🐉</span>
+                <span class="char" data-code="1F40A">🐊</span>
+                <span class="char" data-code="1F40B">🐋</span>
+                <span class="char" data-code="1F40C">🐌</span>
+                <span class="char" data-code="1F40D">🐍</span>
+                <span class="char" data-code="1F40E">🐎</span>
+                <span class="char" data-code="1F40F">🐏</span>
+                <span class="char" data-code="1F410">🐐</span>
+                <span class="char" data-code="1F411">🐑</span>
+                <span class="char" data-code="1F412">🐒</span>
+                <span class="char" data-code="1F413">🐓</span>
+                <span class="char" data-code="1F414">🐔</span>
+                <span class="char" data-code="1F415">🐕</span>
+                <span class="char" data-code="1F416">🐖</span>
+                <span class="char" data-code="1F417">🐗</span>
+                <span class="char" data-code="1F418">🐘</span>
+                <span class="char" data-code="1F419">🐙</span>
+                <span class="char" data-code="1F41A">🐚</span>
+                <span class="char" data-code="1F41B">🐛</span>
+                <span class="char" data-code="1F41C">🐜</span>
+                <span class="char" data-code="1F41D">🐝</span>
+                <span class="char" data-code="1F41E">🐞</span>
+                <span class="char" data-code="1F41F">🐟</span>
+                <span class="char" data-code="1F420">🐠</span>
+                <span class="char" data-code="1F421">🐡</span>
+                <span class="char" data-code="1F422">🐢</span>
+                <span class="char" data-code="1F423">🐣</span>
+                <span class="char" data-code="1F424">🐤</span>
+                <span class="char" data-code="1F425">🐥</span>
+                <span class="char" data-code="1F426">🐦</span>
+                <span class="char" data-code="1F427">🐧</span>
+                <span class="char" data-code="1F428">🐨</span>
+                <span class="char" data-code="1F429">🐩</span>
+                <span class="char" data-code="1F42A">🐪</span>
+                <span class="char" data-code="1F42B">🐫</span>
+                <span class="char" data-code="1F42C">🐬</span>
+                <span class="char" data-code="1F42D">🐭</span>
+                <span class="char" data-code="1F42E">🐮</span>
+                <span class="char" data-code="1F42F">🐯</span>
+                <span class="char" data-code="1F430">🐰</span>
+                <span class="char" data-code="1F431">🐱</span>
+                <span class="char" data-code="1F432">🐲</span>
+                <span class="char" data-code="1F433">🐳</span>
+                <span class="char" data-code="1F434">🐴</span>
+                <span class="char" data-code="1F435">🐵</span>
+                <span class="char" data-code="1F436">🐶</span>
+                <span class="char" data-code="1F437">🐷</span>
+                <span class="char" data-code="1F438">🐸</span>
+                <span class="char" data-code="1F439">🐹</span>
+                <span class="char" data-code="1F43A">🐺</span>
+                <span class="char" data-code="1F43B">🐻</span>
+                <span class="char" data-code="1F43C">🐼</span>
+                <span class="char" data-code="1F43D">🐽</span>
+                <span class="char" data-code="1F43E">🐾</span>
+                <span class="char" data-code="1F981">🦁</span>
+                <span class="char" data-code="1F984">🦄</span>
+                <span class="char" data-code="1F985">🦅</span>
+                <span class="char" data-code="1F986">🦆</span>
+                <span class="char" data-code="1F987">🦇</span>
+                <span class="char" data-code="1F988">🦈</span>
+                <span class="char" data-code="1F989">🦉</span>
+                <span class="char" data-code="1F98A">🦊</span>
+                <span class="char" data-code="1F98B">🦋</span>
+                <span class="char" data-code="1F98C">🦌</span>
+                <span class="char" data-code="1F98D">🦍</span>
+                <span class="char" data-code="1F98E">🦎</span>
+                <span class="char" data-code="1F98F">🦏</span>
+                <span class="char" data-code="1F99A">🦚</span>
+                <span class="char" data-code="1F99C">🦜</span>
+                <span class="char" data-code="1F99D">🦝</span>
+                <span class="char" data-code="1F99E">🦞</span>
+                <span class="char" data-code="1F99F">🦟</span>
+                <span class="char" data-code="1F9A0">🦠</span>
+            </div>
+        </section>
+        
+        <section id="food">
+            <h2>🍎 食物 Food</h2>
+            <div class="grid">
+                <span class="char" data-code="1F34A">🍊</span>
+                <span class="char" data-code="1F34B">🍋</span>
+                <span class="char" data-code="1F34C">🍌</span>
+                <span class="char" data-code="1F34D">🍍</span>
+                <span class="char" data-code="1F34E">🍎</span>
+                <span class="char" data-code="1F34F">🍏</span>
+                <span class="char" data-code="1F350">🍐</span>
+                <span class="char" data-code="1F351">🍑</span>
+                <span class="char" data-code="1F352">🍒</span>
+                <span class="char" data-code="1F353">🍓</span>
+                <span class="char" data-code="1F347">🍇</span>
+                <span class="char" data-code="1F348">🍈</span>
+                <span class="char" data-code="1F349">🍉</span>
+                <span class="char" data-code="1F95D">🥝</span>
+                <span class="char" data-code="1F951">🥑</span>
+                <span class="char" data-code="1F955">🥕</span>
+                <span class="char" data-code="1F33D">🌽</span>
+                <span class="char" data-code="1F336">🌶</span>
+                <span class="char" data-code="1F954">🥔</span>
+                <span class="char" data-code="1F35E">🍞</span>
+                <span class="char" data-code="1F950">🥐</span>
+                <span class="char" data-code="1F956">🥖</span>
+                <span class="char" data-code="1F968">🥨</span>
+                <span class="char" data-code="1F9C0">🧀</span>
+                <span class="char" data-code="1F356">🍖</span>
+                <span class="char" data-code="1F357">🍗</span>
+                <span class="char" data-code="1F969">🥩</span>
+                <span class="char" data-code="1F953">🥓</span>
+                <span class="char" data-code="1F354">🍔</span>
+                <span class="char" data-code="1F35F">🍟</span>
+                <span class="char" data-code="1F355">🍕</span>
+                <span class="char" data-code="1F32D">🌭</span>
+                <span class="char" data-code="1F96A">🥪</span>
+                <span class="char" data-code="1F32E">🌮</span>
+                <span class="char" data-code="1F32F">🌯</span>
+                <span class="char" data-code="1F959">🥙</span>
+                <span class="char" data-code="1F95A">🥚</span>
+                <span class="char" data-code="1F373">🍳</span>
+                <span class="char" data-code="1F958">🥘</span>
+                <span class="char" data-code="1F372">🍲</span>
+                <span class="char" data-code="1F35C">🍜</span>
+                <span class="char" data-code="1F35D">🍝</span>
+                <span class="char" data-code="1F35B">🍛</span>
+                <span class="char" data-code="1F35A">🍚</span>
+                <span class="char" data-code="1F359">🍙</span>
+                <span class="char" data-code="1F358">🍘</span>
+                <span class="char" data-code="1F363">🍣</span>
+                <span class="char" data-code="1F364">🍤</span>
+                <span class="char" data-code="1F365">🍥</span>
+                <span class="char" data-code="1F960">🥠</span>
+                <span class="char" data-code="1F961">🥡</span>
+                <span class="char" data-code="1F366">🍦</span>
+                <span class="char" data-code="1F367">🍧</span>
+                <span class="char" data-code="1F368">🍨</span>
+                <span class="char" data-code="1F369">🍩</span>
+                <span class="char" data-code="1F36A">🍪</span>
+                <span class="char" data-code="1F382">🎂</span>
+                <span class="char" data-code="1F370">🍰</span>
+                <span class="char" data-code="1F9C1">🧁</span>
+                <span class="char" data-code="1F36B">🍫</span>
+                <span class="char" data-code="1F36C">🍬</span>
+                <span class="char" data-code="1F36D">🍭</span>
+                <span class="char" data-code="1F36E">🍮</span>
+                <span class="char" data-code="1F36F">🍯</span>
+                <span class="char" data-code="1F37C">🍼</span>
+                <span class="char" data-code="2615">☕</span>
+                <span class="char" data-code="1F375">🍵</span>
+                <span class="char" data-code="1F376">🍶</span>
+                <span class="char" data-code="1F37A">🍺</span>
+                <span class="char" data-code="1F37B">🍻</span>
+                <span class="char" data-code="1F377">🍷</span>
+                <span class="char" data-code="1F378">🍸</span>
+                <span class="char" data-code="1F379">🍹</span>
+                <span class="char" data-code="1F37E">🍾</span>
+                <span class="char" data-code="1F944">🥄</span>
+                <span class="char" data-code="1F374">🍴</span>
+                <span class="char" data-code="1F37D">🍽</span>
+            </div>
+        </section>
+        
+        <section id="nature">
+            <h2>🌸 自然 Nature</h2>
+            <div class="grid">
+                <span class="char" data-code="1F331">🌱</span>
+                <span class="char" data-code="1F332">🌲</span>
+                <span class="char" data-code="1F333">🌳</span>
+                <span class="char" data-code="1F334">🌴</span>
+                <span class="char" data-code="1F335">🌵</span>
+                <span class="char" data-code="1F33E">🌾</span>
+                <span class="char" data-code="1F33F">🌿</span>
+                <span class="char" data-code="1F340">🍀</span>
+                <span class="char" data-code="1F341">🍁</span>
+                <span class="char" data-code="1F342">🍂</span>
+                <span class="char" data-code="1F343">🍃</span>
+                <span class="char" data-code="1F337">🌷</span>
+                <span class="char" data-code="1F338">🌸</span>
+                <span class="char" data-code="1F339">🌹</span>
+                <span class="char" data-code="1F33A">🌺</span>
+                <span class="char" data-code="1F33B">🌻</span>
+                <span class="char" data-code="1F33C">🌼</span>
+                <span class="char" data-code="1F490">💐</span>
+                <span class="char" data-code="1F940">🥀</span>
+                <span class="char" data-code="1F30D">🌍</span>
+                <span class="char" data-code="1F30E">🌎</span>
+                <span class="char" data-code="1F30F">🌏</span>
+                <span class="char" data-code="1F310">🌐</span>
+                <span class="char" data-code="1F311">🌑</span>
+                <span class="char" data-code="1F312">🌒</span>
+                <span class="char" data-code="1F313">🌓</span>
+                <span class="char" data-code="1F314">🌔</span>
+                <span class="char" data-code="1F315">🌕</span>
+                <span class="char" data-code="1F316">🌖</span>
+                <span class="char" data-code="1F317">🌗</span>
+                <span class="char" data-code="1F318">🌘</span>
+                <span class="char" data-code="1F319">🌙</span>
+                <span class="char" data-code="1F31A">🌚</span>
+                <span class="char" data-code="1F31B">🌛</span>
+                <span class="char" data-code="1F31C">🌜</span>
+                <span class="char" data-code="1F31D">🌝</span>
+                <span class="char" data-code="1F31E">🌞</span>
+                <span class="char" data-code="1F31F">🌟</span>
+                <span class="char" data-code="1F320">🌠</span>
+                <span class="char" data-code="2B50">⭐</span>
+                <span class="char" data-code="1F525">🔥</span>
+                <span class="char" data-code="1F4A7">💧</span>
+                <span class="char" data-code="1F30A">🌊</span>
+            </div>
+        </section>
+
+        <section id="objects">
+            <h2>💡 物品 Objects</h2>
+            <div class="grid">
+                <span class="char" data-code="1F4A1">💡</span>
+                <span class="char" data-code="1F526">🔦</span>
+                <span class="char" data-code="1F4BB">💻</span>
+                <span class="char" data-code="1F4F1">📱</span>
+                <span class="char" data-code="1F4F7">📷</span>
+                <span class="char" data-code="1F4F9">📹</span>
+                <span class="char" data-code="1F4FA">📺</span>
+                <span class="char" data-code="1F4FB">📻</span>
+                <span class="char" data-code="1F4FC">📼</span>
+                <span class="char" data-code="1F4BF">💿</span>
+                <span class="char" data-code="1F4C0">📀</span>
+                <span class="char" data-code="1F50A">🔊</span>
+                <span class="char" data-code="1F507">🔇</span>
+                <span class="char" data-code="1F508">🔈</span>
+                <span class="char" data-code="1F509">🔉</span>
+                <span class="char" data-code="1F514">🔔</span>
+                <span class="char" data-code="1F515">🔕</span>
+                <span class="char" data-code="1F4E7">📧</span>
+                <span class="char" data-code="1F4E8">📨</span>
+                <span class="char" data-code="1F4E9">📩</span>
+                <span class="char" data-code="1F4EA">📪</span>
+                <span class="char" data-code="1F4EB">📫</span>
+                <span class="char" data-code="1F4EC">📬</span>
+                <span class="char" data-code="1F4ED">📭</span>
+                <span class="char" data-code="1F4EE">📮</span>
+                <span class="char" data-code="1F4EF">📯</span>
+                <span class="char" data-code="1F4DC">📜</span>
+                <span class="char" data-code="1F4C3">📃</span>
+                <span class="char" data-code="1F4C4">📄</span>
+                <span class="char" data-code="1F4D1">📑</span>
+                <span class="char" data-code="1F4D2">📒</span>
+                <span class="char" data-code="1F4D3">📓</span>
+                <span class="char" data-code="1F4D4">📔</span>
+                <span class="char" data-code="1F4D5">📕</span>
+                <span class="char" data-code="1F4D6">📖</span>
+                <span class="char" data-code="1F4D7">📗</span>
+                <span class="char" data-code="1F4D8">📘</span>
+                <span class="char" data-code="1F4D9">📙</span>
+                <span class="char" data-code="1F4DA">📚</span>
+                <span class="char" data-code="1F4DD">📝</span>
+                <span class="char" data-code="270F">✏</span>
+                <span class="char" data-code="2712">✒</span>
+                <span class="char" data-code="1F58A">🖊</span>
+                <span class="char" data-code="1F58B">🖋</span>
+                <span class="char" data-code="1F58C">🖌</span>
+                <span class="char" data-code="1F58D">🖍</span>
+                <span class="char" data-code="1F4CE">📎</span>
+                <span class="char" data-code="1F4CF">📏</span>
+                <span class="char" data-code="1F4D0">📐</span>
+                <span class="char" data-code="2702">✂</span>
+                <span class="char" data-code="1F4BC">💼</span>
+                <span class="char" data-code="1F4B0">💰</span>
+                <span class="char" data-code="1F4B3">💳</span>
+                <span class="char" data-code="1F4B4">💴</span>
+                <span class="char" data-code="1F4B5">💵</span>
+                <span class="char" data-code="1F4B6">💶</span>
+                <span class="char" data-code="1F4B7">💷</span>
+                <span class="char" data-code="1F4B8">💸</span>
+                <span class="char" data-code="1F511">🔑</span>
+                <span class="char" data-code="1F5DD">🗝</span>
+                <span class="char" data-code="1F512">🔒</span>
+                <span class="char" data-code="1F513">🔓</span>
+                <span class="char" data-code="1F50D">🔍</span>
+                <span class="char" data-code="1F50E">🔎</span>
+                <span class="char" data-code="1F52C">🔬</span>
+                <span class="char" data-code="1F52D">🔭</span>
+                <span class="char" data-code="1F4E1">📡</span>
+                <span class="char" data-code="1F489">💉</span>
+                <span class="char" data-code="1F48A">💊</span>
+                <span class="char" data-code="1F6AA">🚪</span>
+                <span class="char" data-code="1F6BD">🚽</span>
+                <span class="char" data-code="1F6BF">🚿</span>
+                <span class="char" data-code="1F6C1">🛁</span>
+                <span class="char" data-code="231A">⌚</span>
+                <span class="char" data-code="231B">⌛</span>
+                <span class="char" data-code="23F0">⏰</span>
+                <span class="char" data-code="23F3">⏳</span>
+                <span class="char" data-code="1F570">🕰</span>
+                <span class="char" data-code="2328">⌨</span>
+                <span class="char" data-code="1F5A5">🖥</span>
+                <span class="char" data-code="1F5A8">🖨</span>
+                <span class="char" data-code="1F5B1">🖱</span>
+                <span class="char" data-code="1F4BE">💾</span>
+            </div>
+        </section>
+        
+        <section id="symbols">
+            <h2>⚠️ 符号 Symbols</h2>
+            <div class="grid">
+                <span class="char" data-code="2714">✔</span>
+                <span class="char" data-code="2716">✖</span>
+                <span class="char" data-code="2718">✘</span>
+                <span class="char" data-code="271A">✚</span>
+                <span class="char" data-code="2764">❤</span>
+                <span class="char" data-code="2763">❣</span>
+                <span class="char" data-code="1F493">💓</span>
+                <span class="char" data-code="1F494">💔</span>
+                <span class="char" data-code="1F495">💕</span>
+                <span class="char" data-code="1F496">💖</span>
+                <span class="char" data-code="1F497">💗</span>
+                <span class="char" data-code="1F498">💘</span>
+                <span class="char" data-code="1F499">💙</span>
+                <span class="char" data-code="1F49A">💚</span>
+                <span class="char" data-code="1F49B">💛</span>
+                <span class="char" data-code="1F49C">💜</span>
+                <span class="char" data-code="1F49D">💝</span>
+                <span class="char" data-code="1F49E">💞</span>
+                <span class="char" data-code="1F49F">💟</span>
+                <span class="char" data-code="2620">☠</span>
+                <span class="char" data-code="2622">☢</span>
+                <span class="char" data-code="2623">☣</span>
+                <span class="char" data-code="26A0">⚠</span>
+                <span class="char" data-code="26A1">⚡</span>
+                <span class="char" data-code="26D4">⛔</span>
+                <span class="char" data-code="1F6AB">🚫</span>
+                <span class="char" data-code="1F6B3">🚳</span>
+                <span class="char" data-code="1F6AD">🚭</span>
+                <span class="char" data-code="1F6AF">🚯</span>
+                <span class="char" data-code="1F6B1">🚱</span>
+                <span class="char" data-code="1F6B7">🚷</span>
+                <span class="char" data-code="2705">✅</span>
+                <span class="char" data-code="274C">❌</span>
+                <span class="char" data-code="274E">❎</span>
+                <span class="char" data-code="2753">❓</span>
+                <span class="char" data-code="2754">❔</span>
+                <span class="char" data-code="2755">❕</span>
+                <span class="char" data-code="2757">❗</span>
+                <span class="char" data-code="1F4AF">💯</span>
+                <span class="char" data-code="1F4A2">💢</span>
+                <span class="char" data-code="1F4A3">💣</span>
+                <span class="char" data-code="1F4A4">💤</span>
+                <span class="char" data-code="1F4A5">💥</span>
+                <span class="char" data-code="1F4A6">💦</span>
+                <span class="char" data-code="1F4A8">💨</span>
+                <span class="char" data-code="1F4AB">💫</span>
+                <span class="char" data-code="1F4AC">💬</span>
+                <span class="char" data-code="1F4AD">💭</span>
+                <span class="char" data-code="1F4AE">💮</span>
+                <span class="char" data-code="267B">♻</span>
+                <span class="char" data-code="269B">⚛</span>
+                <span class="char" data-code="269C">⚜</span>
+                <span class="char" data-code="2699">⚙</span>
+                <span class="char" data-code="2696">⚖</span>
+                <span class="char" data-code="2697">⚗</span>
+                <span class="char" data-code="2694">⚔</span>
+                <span class="char" data-code="2695">⚕</span>
+                <span class="char" data-code="262E">☮</span>
+                <span class="char" data-code="262F">☯</span>
+                <span class="char" data-code="2638">☸</span>
+                <span class="char" data-code="2721">✡</span>
+                <span class="char" data-code="271D">✝</span>
+                <span class="char" data-code="2626">☦</span>
+                <span class="char" data-code="262A">☪</span>
+                <span class="char" data-code="1F549">🕉</span>
+            </div>
+        </section>
+        
+        <section id="misc">
+            <h2>🎯 其他 Miscellaneous</h2>
+            <div class="grid">
+                <span class="char" data-code="00A9">©</span>
+                <span class="char" data-code="00AE">®</span>
+                <span class="char" data-code="2122">™</span>
+                <span class="char" data-code="2117">℗</span>
+                <span class="char" data-code="2103">℃</span>
+                <span class="char" data-code="2109">℉</span>
+                <span class="char" data-code="2116">№</span>
+                <span class="char" data-code="2139">ℹ</span>
+                <span class="char" data-code="24C2">Ⓜ</span>
+                <span class="char" data-code="1F17F">🅿</span>
+                <span class="char" data-code="1F18E">🆎</span>
+                <span class="char" data-code="1F191">🆑</span>
+                <span class="char" data-code="1F192">🆒</span>
+                <span class="char" data-code="1F193">🆓</span>
+                <span class="char" data-code="1F194">🆔</span>
+                <span class="char" data-code="1F195">🆕</span>
+                <span class="char" data-code="1F196">🆖</span>
+                <span class="char" data-code="1F197">🆗</span>
+                <span class="char" data-code="1F198">🆘</span>
+                <span class="char" data-code="1F199">🆙</span>
+                <span class="char" data-code="1F19A">🆚</span>
+                <span class="char" data-code="1F170">🅰</span>
+                <span class="char" data-code="1F171">🅱</span>
+                <span class="char" data-code="1F17E">🅾</span>
+                <span class="char" data-code="1F3C6">🏆</span>
+                <span class="char" data-code="1F3C5">🏅</span>
+                <span class="char" data-code="1F947">🥇</span>
+                <span class="char" data-code="1F948">🥈</span>
+                <span class="char" data-code="1F949">🥉</span>
+                <span class="char" data-code="1F3AF">🎯</span>
+                <span class="char" data-code="1F3AE">🎮</span>
+                <span class="char" data-code="1F3B0">🎰</span>
+                <span class="char" data-code="1F3A8">🎨</span>
+                <span class="char" data-code="1F3AD">🎭</span>
+                <span class="char" data-code="1F3A4">🎤</span>
+                <span class="char" data-code="1F3A5">🎥</span>
+                <span class="char" data-code="1F3AC">🎬</span>
+                <span class="char" data-code="1F3A7">🎧</span>
+                <span class="char" data-code="1F381">🎁</span>
+                <span class="char" data-code="1F388">🎈</span>
+                <span class="char" data-code="1F389">🎉</span>
+                <span class="char" data-code="1F38A">🎊</span>
+                <span class="char" data-code="1F38B">🎋</span>
+                <span class="char" data-code="1F38C">🎌</span>
+                <span class="char" data-code="1F38D">🎍</span>
+                <span class="char" data-code="1F38E">🎎</span>
+                <span class="char" data-code="1F38F">🎏</span>
+                <span class="char" data-code="1F390">🎐</span>
+                <span class="char" data-code="1F391">🎑</span>
+                <span class="char" data-code="1F383">🎃</span>
+                <span class="char" data-code="1F384">🎄</span>
+                <span class="char" data-code="1F680">🚀</span>
+                <span class="char" data-code="1F6F8">🛸</span>
+                <span class="char" data-code="2708">✈</span>
+                <span class="char" data-code="1F6E9">🛩</span>
+                <span class="char" data-code="1F681">🚁</span>
+                <span class="char" data-code="1F682">🚂</span>
+                <span class="char" data-code="1F683">🚃</span>
+                <span class="char" data-code="1F684">🚄</span>
+                <span class="char" data-code="1F685">🚅</span>
+                <span class="char" data-code="1F697">🚗</span>
+                <span class="char" data-code="1F695">🚕</span>
+                <span class="char" data-code="1F699">🚙</span>
+                <span class="char" data-code="1F68C">🚌</span>
+                <span class="char" data-code="1F6B2">🚲</span>
+                <span class="char" data-code="1F6F4">🛴</span>
+                <span class="char" data-code="1F6F5">🛵</span>
+                <span class="char" data-code="1F6A2">🚢</span>
+                <span class="char" data-code="26F5">⛵</span>
+                <span class="char" data-code="2693">⚓</span>
+            </div>
+        </section>
+    </main>
+    
+    <div class="toast" id="toast">已复制到剪贴板</div>
+    
+    <script>
+        document.querySelectorAll('.char').forEach(el => {
+            el.addEventListener('click', function() {
+                const char = this.textContent;
+                navigator.clipboard.writeText(char).then(() => {
+                    const toast = document.getElementById('toast');
+                    toast.textContent = `已复制: ${char}`;
+                    toast.classList.add('show');
+                    setTimeout(() => toast.classList.remove('show'), 1500);
+                });
+            });
+        });
+
+        // 搜索功能：按字符、编码（十六进制或纯数字）、或分区标题匹配
+        const searchInput = document.getElementById('search');
+        const matchCount = document.getElementById('match-count');
+        const chars = Array.from(document.querySelectorAll('.char'));
+
+        function updateFilter() {
+            const qRaw = (searchInput && searchInput.value) ? searchInput.value.trim() : '';
+            const q = qRaw.toLowerCase();
+            if (!q) {
+                chars.forEach(el => { el.style.display = ''; el.classList.remove('match'); });
+                if (matchCount) matchCount.textContent = '';
+                return;
+            }
+            let count = 0;
+            const qNormalized = q.replace(/^0x/i, '').replace(/^u\+/i, '');
+            chars.forEach(el => {
+                const glyph = (el.textContent || '').toLowerCase();
+                const code = (el.getAttribute('data-code') || '').toLowerCase();
+                const section = (el.closest('section')?.querySelector('h2')?.textContent || '').toLowerCase();
+                const ok = glyph.includes(q) || code.includes(qNormalized) || section.includes(q);
+                if (ok) {
+                    el.style.display = '';
+                    el.classList.add('match');
+                    count++;
+                } else {
+                    el.style.display = 'none';
+                    el.classList.remove('match');
+                }
+            });
+            if (matchCount) matchCount.textContent = count ? `${count} 个匹配` : '无匹配';
+        }
+
+        searchInput && searchInput.addEventListener('input', updateFilter);
+        // 按 Esc 清除查询
+        searchInput && searchInput.addEventListener('keydown', e => { if (e.key === 'Escape') { searchInput.value=''; updateFilter(); searchInput.blur(); } });
+    </script>
+</body>
+</html>

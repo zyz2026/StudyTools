@@ -1,0 +1,1704 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript 知识点速查手册</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #f7df1e;
+            --secondary: #f0db4f;
+            --bg: #1a1a2e;
+            --card-bg: #16213e;
+            --text: #eaeaea;
+            --text-light: #a0a0a0;
+            --border: #0f3460;
+            --code-bg: #0d1117;
+            --accent: #f7df1e;
+            --highlight: #e94560;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #323330 0%, #1a1a2e 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+        }
+        
+        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--primary); }
+        header p { color: var(--text-light); font-size: 1.1rem; }
+        
+        nav {
+            background: var(--card-bg);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        nav a {
+            color: var(--primary);
+            text-decoration: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+            background: rgba(247, 223, 30, 0.1);
+        }
+        
+        nav a:hover { background: var(--primary); color: #000; }
+        
+        main { max-width: 1400px; margin: 0 auto; padding: 2rem; }
+        section { margin-bottom: 3rem; }
+        
+        section h2 {
+            color: var(--primary);
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            padding-left: 1rem;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.2rem;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.2rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(247, 223, 30, 0.1);
+        }
+        
+        .card h3 { color: var(--highlight); margin-bottom: 0.5rem; font-size: 1rem; }
+        .card p { color: var(--text-light); font-size: 0.88rem; margin-bottom: 0.8rem; }
+        
+        code {
+            background: var(--code-bg);
+            color: #79c0ff;
+            padding: 0.7rem 1rem;
+            border-radius: 6px;
+            display: block;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.8rem;
+            overflow-x: auto;
+            white-space: pre;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .tip {
+            background: rgba(233, 69, 96, 0.15);
+            border-left: 3px solid var(--highlight);
+            padding: 0.6rem 1rem;
+            border-radius: 0 6px 6px 0;
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td { padding: 0.7rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: #323330; color: var(--primary); }
+        tr:hover { background: rgba(247, 223, 30, 0.05); }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+            border-top: 1px solid var(--border);
+        }
+</style>
+</head>
+<body>
+    <header>
+        <h1>⚡ JavaScript 知识点速查手册</h1>
+        <p>快速学习 · 高效记忆 · 便捷查阅</p>
+    </header>
+    
+    <nav>
+        <a href="#basic">基础语法</a>
+        <a href="#types">数据类型</a>
+        <a href="#operators">运算符</a>
+        <a href="#control">流程控制</a>
+        <a href="#function">函数</a>
+        <a href="#array">数组</a>
+        <a href="#object">对象</a>
+        <a href="#string">字符串</a>
+        <a href="#es6">ES6+</a>
+        <a href="#async">异步编程</a>
+        <a href="#dom">DOM操作</a>
+        <a href="#event">事件</a>
+        <a href="#storage">存储</a>
+        <a href="#regex">正则表达式</a>
+    </nav>
+    
+    <main>
+        <!-- 基础语法 -->
+        <section id="basic">
+            <h2>📌 基础语法</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>变量声明</h3>
+                    <p>三种声明方式及区别</p>
+                    <code>var name = "张三";    // 函数作用域，可重复声明
+let age = 25;         // 块级作用域，不可重复声明
+const PI = 3.14;      // 块级作用域，常量不可重新赋值
+
+// 变量提升
+console.log(a);  // undefined (var 提升)
+var a = 1;
+
+console.log(b);  // ReferenceError (暂时性死区)
+let b = 2;</code>
+                </div>
+                <div class="card">
+                    <h3>注释</h3>
+                    <p>单行和多行注释</p>
+                    <code>// 单行注释
+
+/* 
+   多行注释
+   可以跨越多行
+*/
+
+/**
+ * JSDoc 文档注释
+ * @param {string} name - 名称
+ * @returns {string} 问候语
+ */</code>
+                </div>
+                <div class="card">
+                    <h3>输出方式</h3>
+                    <p>常用调试和输出方法</p>
+                    <code>console.log("普通输出");
+console.warn("警告信息");
+console.error("错误信息");
+console.table([{a:1}, {a:2}]);  // 表格形式
+console.time("计时");
+console.timeEnd("计时");
+
+alert("弹窗提示");
+document.write("写入页面");  // 不推荐</code>
+                </div>
+                <div class="card">
+                    <h3>严格模式</h3>
+                    <p>更严格的错误检查</p>
+                    <code>"use strict";
+
+// 严格模式下：
+// 1. 变量必须声明
+// 2. 禁止删除变量
+// 3. 禁止 this 指向全局
+// 4. 禁止重复参数名
+// 5. 禁止八进制字面量</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 数据类型 -->
+        <section id="types">
+            <h2>📊 数据类型</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>基本类型 (7种)</h3>
+                    <p>存储在栈内存中</p>
+                    <code>// 字符串
+let str = "hello";
+let str2 = 'world';
+let str3 = `模板字符串 ${str}`;
+
+// 数字
+let num = 42;
+let float = 3.14;
+let hex = 0xff;       // 十六进制
+let binary = 0b1010;  // 二进制
+
+// 布尔
+let bool = true;
+
+// undefined 和 null
+let undef = undefined;
+let empty = null;
+
+// Symbol (ES6)
+let sym = Symbol("描述");
+
+// BigInt (ES2020)
+let big = 9007199254740991n;</code>
+                </div>
+                <div class="card">
+                    <h3>引用类型</h3>
+                    <p>存储在堆内存中</p>
+                    <code>// 对象
+let obj = { name: "张三", age: 25 };
+
+// 数组
+let arr = [1, 2, 3];
+
+// 函数
+let fn = function() {};
+
+// 日期
+let date = new Date();
+
+// 正则
+let reg = /pattern/gi;
+
+// Map 和 Set
+let map = new Map();
+let set = new Set();</code>
+                </div>
+                <div class="card">
+                    <h3>类型检测</h3>
+                    <p>判断数据类型的方法</p>
+                    <code>// typeof (基本类型)
+typeof "str"      // "string"
+typeof 123        // "number"
+typeof true       // "boolean"
+typeof undefined  // "undefined"
+typeof null       // "object" (历史bug)
+typeof {}         // "object"
+typeof []         // "object"
+typeof fn         // "function"
+
+// instanceof (引用类型)
+[] instanceof Array   // true
+{} instanceof Object  // true
+
+// 精确判断
+Object.prototype.toString.call([])
+// "[object Array]"
+
+Array.isArray([])     // true</code>
+                </div>
+                <div class="card">
+                    <h3>类型转换</h3>
+                    <p>显式和隐式转换</p>
+                    <code>// 转字符串
+String(123)       // "123"
+(123).toString()  // "123"
+123 + ""          // "123"
+
+// 转数字
+Number("123")     // 123
+parseInt("123px") // 123
+parseFloat("3.14")// 3.14
++"123"            // 123
+
+// 转布尔
+Boolean(1)        // true
+!!0               // false
+
+// 假值: false, 0, "", null, undefined, NaN</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 运算符 -->
+        <section id="operators">
+            <h2>� c运算符</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>算术运算符</h3>
+                    <p>数学计算</p>
+                    <code>+   // 加法
+-   // 减法
+*   // 乘法
+/   // 除法
+%   // 取余
+**  // 幂运算 (ES7)
+
+++a  // 前置递增
+a++  // 后置递增
+--a  // 前置递减
+a--  // 后置递减</code>
+                </div>
+                <div class="card">
+                    <h3>比较运算符</h3>
+                    <p>值比较</p>
+                    <code>==   // 相等 (会类型转换)
+===  // 严格相等 (推荐)
+!=   // 不相等
+!==  // 严格不相等
+>    // 大于
+<    // 小于
+>=   // 大于等于
+<=   // 小于等于
+
+// 示例
+"5" == 5    // true
+"5" === 5   // false
+null == undefined  // true</code>
+                </div>
+                <div class="card">
+                    <h3>逻辑运算符</h3>
+                    <p>布尔逻辑</p>
+                    <code>&&  // 与 (短路求值)
+||  // 或 (短路求值)
+!   // 非
+??  // 空值合并 (ES2020)
+
+// 短路求值
+let a = false && fn();  // fn 不执行
+let b = true || fn();   // fn 不执行
+
+// 空值合并 vs 或
+null ?? "默认"   // "默认"
+0 ?? "默认"      // 0
+0 || "默认"      // "默认"</code>
+                </div>
+                <div class="card">
+                    <h3>赋值运算符</h3>
+                    <p>赋值操作</p>
+                    <code>=    // 赋值
++=   // 加法赋值
+-=   // 减法赋值
+*=   // 乘法赋值
+/=   // 除法赋值
+%=   // 取余赋值
+**=  // 幂赋值
+
+// 逻辑赋值 (ES2021)
+a ||= b  // a = a || b
+a &&= b  // a = a && b
+a ??= b  // a = a ?? b</code>
+                </div>
+                <div class="card">
+                    <h3>其他运算符</h3>
+                    <p>特殊运算符</p>
+                    <code>// 三元运算符
+let result = age >= 18 ? "成年" : "未成年";
+
+// 展开运算符
+let arr2 = [...arr1, 4, 5];
+let obj2 = { ...obj1, c: 3 };
+
+// 可选链 (ES2020)
+let name = user?.profile?.name;
+let fn = obj?.method?.();
+
+// 逗号运算符
+let x = (1, 2, 3);  // x = 3</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 流程控制 -->
+        <section id="control">
+            <h2>🔀 流程控制</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>条件语句</h3>
+                    <p>if-else 分支</p>
+                    <code>if (条件1) {
+    // 条件1为真
+} else if (条件2) {
+    // 条件2为真
+} else {
+    // 都不满足
+}
+
+// 简写
+if (flag) doSomething();
+
+// 三元
+let msg = score >= 60 ? "及格" : "不及格";</code>
+                </div>
+                <div class="card">
+                    <h3>switch 语句</h3>
+                    <p>多分支选择</p>
+                    <code>switch (fruit) {
+    case "apple":
+        console.log("苹果");
+        break;
+    case "banana":
+    case "orange":  // 多值匹配
+        console.log("香蕉或橙子");
+        break;
+    default:
+        console.log("未知水果");
+}
+
+// 注意: 使用严格相等 ===</code>
+                </div>
+                <div class="card">
+                    <h3>for 循环</h3>
+                    <p>计数循环</p>
+                    <code>// 基本 for
+for (let i = 0; i < 5; i++) {
+    console.log(i);
+}
+
+// for...in (遍历键名/索引)
+for (let key in obj) {
+    console.log(key, obj[key]);
+}
+
+// for...of (遍历值, ES6)
+for (let item of arr) {
+    console.log(item);
+}</code>
+                </div>
+                <div class="card">
+                    <h3>while 循环</h3>
+                    <p>条件循环</p>
+                    <code>// while
+let i = 0;
+while (i < 5) {
+    console.log(i);
+    i++;
+}
+
+// do...while (至少执行一次)
+let j = 0;
+do {
+    console.log(j);
+    j++;
+} while (j < 5);</code>
+                </div>
+                <div class="card">
+                    <h3>循环控制</h3>
+                    <p>break 和 continue</p>
+                    <code>// break 跳出循环
+for (let i = 0; i < 10; i++) {
+    if (i === 5) break;
+    console.log(i);  // 0,1,2,3,4
+}
+
+// continue 跳过本次
+for (let i = 0; i < 5; i++) {
+    if (i === 2) continue;
+    console.log(i);  // 0,1,3,4
+}
+
+// 标签语句
+outer: for (...) {
+    inner: for (...) {
+        break outer;  // 跳出外层
+    }
+}</code>
+                </div>
+                <div class="card">
+                    <h3>异常处理</h3>
+                    <p>try-catch-finally</p>
+                    <code>try {
+    // 可能出错的代码
+    throw new Error("自定义错误");
+} catch (error) {
+    console.error(error.message);
+} finally {
+    // 无论如何都执行
+}
+
+// 错误类型
+// Error, TypeError, ReferenceError
+// SyntaxError, RangeError</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 函数 -->
+        <section id="function">
+            <h2>⚙️ 函数</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>函数定义</h3>
+                    <p>多种定义方式</p>
+                    <code>// 函数声明 (会提升)
+function add(a, b) {
+    return a + b;
+}
+
+// 函数表达式
+const add = function(a, b) {
+    return a + b;
+};
+
+// 箭头函数 (ES6)
+const add = (a, b) => a + b;
+const square = x => x * x;
+const greet = () => console.log("Hi");
+
+// 立即执行函数 (IIFE)
+(function() {
+    console.log("立即执行");
+})();</code>
+                </div>
+                <div class="card">
+                    <h3>参数处理</h3>
+                    <p>默认值、剩余参数</p>
+                    <code>// 默认参数
+function greet(name = "访客") {
+    return `你好, ${name}`;
+}
+
+// 剩余参数
+function sum(...nums) {
+    return nums.reduce((a, b) => a + b, 0);
+}
+sum(1, 2, 3);  // 6
+
+// arguments 对象 (非箭头函数)
+function test() {
+    console.log(arguments);  // 类数组
+}
+
+// 解构参数
+function fn({ name, age }) {
+    console.log(name, age);
+}</code>
+                </div>
+                <div class="card">
+                    <h3>箭头函数特点</h3>
+                    <p>与普通函数的区别</p>
+                    <code>// 1. 没有自己的 this
+const obj = {
+    name: "张三",
+    sayHi: () => {
+        console.log(this.name);  // undefined
+    },
+    sayHello() {
+        setTimeout(() => {
+            console.log(this.name);  // "张三"
+        }, 100);
+    }
+};
+
+// 2. 没有 arguments
+// 3. 不能用作构造函数
+// 4. 没有 prototype
+// 5. 不能用 yield</code>
+                </div>
+                <div class="card">
+                    <h3>this 指向</h3>
+                    <p>不同场景下的 this</p>
+                    <code>// 全局: window (严格模式 undefined)
+// 对象方法: 调用对象
+// 构造函数: 新实例
+// 事件处理: 触发元素
+// 箭头函数: 外层 this
+
+// 改变 this
+fn.call(obj, arg1, arg2);    // 立即调用
+fn.apply(obj, [arg1, arg2]); // 立即调用
+const bound = fn.bind(obj);  // 返回新函数</code>
+                </div>
+                <div class="card">
+                    <h3>闭包</h3>
+                    <p>函数访问外部变量</p>
+                    <code>function counter() {
+    let count = 0;
+    return {
+        add: () => ++count,
+        get: () => count
+    };
+}
+
+const c = counter();
+c.add();  // 1
+c.add();  // 2
+c.get();  // 2
+
+// 闭包用途:
+// 1. 数据私有化
+// 2. 函数工厂
+// 3. 模块模式</code>
+                </div>
+                <div class="card">
+                    <h3>高阶函数</h3>
+                    <p>函数作为参数或返回值</p>
+                    <code>// 函数作为参数
+function repeat(n, fn) {
+    for (let i = 0; i < n; i++) fn(i);
+}
+repeat(3, console.log);  // 0, 1, 2
+
+// 函数作为返回值
+function multiplier(factor) {
+    return num => num * factor;
+}
+const double = multiplier(2);
+double(5);  // 10
+
+// 柯里化
+const add = a => b => c => a + b + c;
+add(1)(2)(3);  // 6</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 数组 -->
+        <section id="array">
+            <h2>📚 数组</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>创建数组</h3>
+                    <p>数组的创建方式</p>
+                    <code>// 字面量
+const arr = [1, 2, 3];
+
+// 构造函数
+const arr2 = new Array(3);      // [empty × 3]
+const arr3 = new Array(1,2,3);  // [1, 2, 3]
+
+// Array.of (ES6)
+Array.of(3);        // [3]
+Array.of(1, 2, 3);  // [1, 2, 3]
+
+// Array.from (ES6)
+Array.from("abc");           // ["a","b","c"]
+Array.from({length: 3});     // [undefined × 3]
+Array.from({length: 3}, (_, i) => i);  // [0,1,2]</code>
+                </div>
+                <div class="card">
+                    <h3>增删改查</h3>
+                    <p>基本操作方法</p>
+                    <code>// 末尾操作
+arr.push(4);      // 添加到末尾，返回长度
+arr.pop();        // 删除末尾，返回删除项
+
+// 开头操作
+arr.unshift(0);   // 添加到开头
+arr.shift();      // 删除开头
+
+// 任意位置
+arr.splice(1, 2);           // 从索引1删除2个
+arr.splice(1, 0, "a", "b"); // 插入
+arr.splice(1, 1, "x");      // 替换
+
+// 查找
+arr.indexOf(2);       // 索引，没有返回-1
+arr.lastIndexOf(2);   // 从后查找
+arr.includes(2);      // 是否包含 (ES7)
+arr.find(x => x > 2); // 找到的元素
+arr.findIndex(x => x > 2);  // 找到的索引</code>
+                </div>
+                <div class="card">
+                    <h3>遍历方法</h3>
+                    <p>迭代数组元素</p>
+                    <code>// forEach (无返回值)
+arr.forEach((item, index) => {
+    console.log(item, index);
+});
+
+// map (返回新数组)
+const doubled = arr.map(x => x * 2);
+
+// filter (过滤)
+const evens = arr.filter(x => x % 2 === 0);
+
+// reduce (累积)
+const sum = arr.reduce((acc, cur) => acc + cur, 0);
+
+// every / some
+arr.every(x => x > 0);  // 全部满足
+arr.some(x => x > 0);   // 至少一个满足</code>
+                </div>
+                <div class="card">
+                    <h3>排序与转换</h3>
+                    <p>排序和数组转换</p>
+                    <code>// 排序 (原地修改)
+arr.sort();                    // 字符串排序
+arr.sort((a, b) => a - b);     // 数字升序
+arr.sort((a, b) => b - a);     // 数字降序
+
+// 反转
+arr.reverse();
+
+// 连接
+arr.concat([4, 5]);
+[...arr1, ...arr2];
+
+// 转字符串
+arr.join("-");     // "1-2-3"
+
+// 扁平化 (ES2019)
+[[1,2], [3,4]].flat();      // [1,2,3,4]
+arr.flatMap(x => [x, x*2]); // map + flat</code>
+                </div>
+                <div class="card">
+                    <h3>截取与填充</h3>
+                    <p>slice、fill 等方法</p>
+                    <code>// slice (不修改原数组)
+arr.slice(1, 3);    // 索引1到3(不含)
+arr.slice(-2);      // 最后2个
+arr.slice();        // 浅拷贝
+
+// fill (填充)
+arr.fill(0);        // 全部填充0
+arr.fill(0, 1, 3);  // 索引1到3填充0
+
+// copyWithin
+[1,2,3,4,5].copyWithin(0, 3);  // [4,5,3,4,5]
+
+// at (ES2022)
+arr.at(-1);         // 最后一个元素</code>
+                </div>
+                <div class="card">
+                    <h3>解构与展开</h3>
+                    <p>ES6 数组操作</p>
+                    <code>// 解构赋值
+const [a, b, ...rest] = [1, 2, 3, 4];
+// a=1, b=2, rest=[3,4]
+
+const [x, , y] = [1, 2, 3];  // 跳过元素
+const [m = 0] = [];          // 默认值
+
+// 展开运算符
+const arr2 = [...arr1];      // 浅拷贝
+Math.max(...arr);            // 展开为参数
+
+// 交换变量
+[a, b] = [b, a];</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 对象 -->
+        <section id="object">
+            <h2>🎯 对象</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>创建对象</h3>
+                    <p>对象的创建方式</p>
+                    <code>// 字面量
+const obj = { name: "张三", age: 25 };
+
+// 构造函数
+const obj2 = new Object();
+
+// Object.create
+const obj3 = Object.create(proto);
+
+// ES6 简写
+const name = "张三";
+const obj4 = {
+    name,              // 属性简写
+    sayHi() {},        // 方法简写
+    ["key" + 1]: "v",  // 计算属性名
+};</code>
+                </div>
+                <div class="card">
+                    <h3>属性操作</h3>
+                    <p>增删改查属性</p>
+                    <code>// 访问
+obj.name;
+obj["name"];
+obj?.name;  // 可选链
+
+// 添加/修改
+obj.email = "a@b.com";
+obj["phone"] = "123";
+
+// 删除
+delete obj.age;
+
+// 检测属性
+"name" in obj;              // true (含原型链)
+obj.hasOwnProperty("name"); // true (仅自身)
+Object.hasOwn(obj, "name"); // ES2022</code>
+                </div>
+                <div class="card">
+                    <h3>Object 静态方法</h3>
+                    <p>常用工具方法</p>
+                    <code>Object.keys(obj);     // 键数组
+Object.values(obj);   // 值数组
+Object.entries(obj);  // [键,值] 数组
+Object.fromEntries([["a",1]]); // 转对象
+
+Object.assign({}, obj1, obj2); // 合并
+{ ...obj1, ...obj2 };          // 展开合并
+
+Object.freeze(obj);   // 冻结 (不可改)
+Object.seal(obj);     // 密封 (可改不可增删)
+Object.isFrozen(obj);
+Object.isSealed(obj);</code>
+                </div>
+                <div class="card">
+                    <h3>解构赋值</h3>
+                    <p>对象解构</p>
+                    <code>const { name, age } = obj;
+
+// 重命名
+const { name: n, age: a } = obj;
+
+// 默认值
+const { name = "匿名" } = obj;
+
+// 嵌套解构
+const { info: { city } } = user;
+
+// 剩余属性
+const { id, ...rest } = obj;
+
+// 函数参数解构
+function fn({ name, age = 18 }) {}</code>
+                </div>
+                <div class="card">
+                    <h3>原型与继承</h3>
+                    <p>原型链机制</p>
+                    <code>// 获取/设置原型
+Object.getPrototypeOf(obj);
+Object.setPrototypeOf(obj, proto);
+obj.__proto__;  // 不推荐
+
+// 构造函数
+function Person(name) {
+    this.name = name;
+}
+Person.prototype.sayHi = function() {};
+
+// 原型链
+// obj -> Object.prototype -> null
+// arr -> Array.prototype -> Object.prototype
+
+// instanceof
+obj instanceof Object;  // true</code>
+                </div>
+                <div class="card">
+                    <h3>Class 类 (ES6)</h3>
+                    <p>面向对象语法糖</p>
+                    <code>class Person {
+    #privateField = 0;  // 私有字段
+    static count = 0;   // 静态属性
+    
+    constructor(name) {
+        this.name = name;
+        Person.count++;
+    }
+    
+    sayHi() {
+        console.log(`Hi, ${this.name}`);
+    }
+    
+    static create(name) {
+        return new Person(name);
+    }
+}
+
+// 继承
+class Student extends Person {
+    constructor(name, grade) {
+        super(name);
+        this.grade = grade;
+    }
+}</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 字符串 -->
+        <section id="string">
+            <h2>📝 字符串</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>基本操作</h3>
+                    <p>常用字符串方法</p>
+                    <code>str.length;           // 长度
+str.charAt(0);        // 获取字符
+str[0];               // 同上
+str.charCodeAt(0);    // 字符编码
+
+str.concat(" world"); // 连接
+str.repeat(3);        // 重复
+
+str.toUpperCase();    // 大写
+str.toLowerCase();    // 小写</code>
+                </div>
+                <div class="card">
+                    <h3>查找与判断</h3>
+                    <p>搜索字符串</p>
+                    <code>str.indexOf("o");       // 首次出现位置
+str.lastIndexOf("o");   // 最后出现位置
+str.includes("llo");    // 是否包含
+str.startsWith("He");   // 是否开头
+str.endsWith("lo");     // 是否结尾
+
+str.search(/pattern/);  // 正则搜索
+str.match(/pattern/g);  // 正则匹配
+str.matchAll(/p/g);     // 所有匹配 (ES2020)</code>
+                </div>
+                <div class="card">
+                    <h3>截取与替换</h3>
+                    <p>提取和修改</p>
+                    <code>str.slice(1, 4);      // 索引1到4(不含)
+str.slice(-3);        // 最后3个字符
+str.substring(1, 4);  // 同slice，不支持负数
+str.substr(1, 3);     // 从索引1取3个 (已废弃)
+
+str.replace("a", "b");     // 替换首个
+str.replace(/a/g, "b");    // 替换全部
+str.replaceAll("a", "b");  // ES2021</code>
+                </div>
+                <div class="card">
+                    <h3>分割与填充</h3>
+                    <p>拆分和格式化</p>
+                    <code>str.split(",");       // 按分隔符拆分
+str.split("");        // 拆成字符数组
+str.split(",", 2);    // 限制数量
+
+str.trim();           // 去除两端空白
+str.trimStart();      // 去除开头空白
+str.trimEnd();        // 去除结尾空白
+
+str.padStart(10, "0"); // 开头填充到10位
+str.padEnd(10, "-");   // 结尾填充</code>
+                </div>
+                <div class="card">
+                    <h3>模板字符串</h3>
+                    <p>ES6 模板语法</p>
+                    <code>const name = "张三";
+const age = 25;
+
+// 插值
+const msg = `姓名: ${name}, 年龄: ${age}`;
+
+// 多行
+const html = `
+  <div>
+    <p>${name}</p>
+  </div>
+`;
+
+// 表达式
+`${age >= 18 ? "成年" : "未成年"}`;
+`${arr.join(", ")}`;
+
+// 标签模板
+function tag(strings, ...values) {}
+tag`Hello ${name}`;</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- ES6+ -->
+        <section id="es6">
+            <h2>🚀 ES6+ 新特性</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Map 和 Set</h3>
+                    <p>新的数据结构</p>
+                    <code>// Map (键值对，键可以是任意类型)
+const map = new Map();
+map.set("key", "value");
+map.set(obj, "对象作为键");
+map.get("key");
+map.has("key");
+map.delete("key");
+map.size;
+map.forEach((v, k) => {});
+
+// Set (唯一值集合)
+const set = new Set([1, 2, 2, 3]);  // {1,2,3}
+set.add(4);
+set.has(2);
+set.delete(2);
+[...new Set(arr)];  // 数组去重</code>
+                </div>
+                <div class="card">
+                    <h3>Symbol</h3>
+                    <p>唯一标识符</p>
+                    <code>const sym1 = Symbol("描述");
+const sym2 = Symbol("描述");
+sym1 === sym2;  // false
+
+// 作为对象键
+const obj = {
+    [sym1]: "value"
+};
+
+// 内置 Symbol
+Symbol.iterator   // 迭代器
+Symbol.toStringTag
+Symbol.for("key") // 全局注册
+Symbol.keyFor(sym)</code>
+                </div>
+                <div class="card">
+                    <h3>迭代器与生成器</h3>
+                    <p>Iterator 和 Generator</p>
+                    <code>// 迭代器协议
+const iter = arr[Symbol.iterator]();
+iter.next();  // { value: 1, done: false }
+
+// 生成器函数
+function* gen() {
+    yield 1;
+    yield 2;
+    return 3;
+}
+const g = gen();
+g.next();  // { value: 1, done: false }
+
+// yield* 委托
+function* gen2() {
+    yield* [1, 2, 3];
+}</code>
+                </div>
+                <div class="card">
+                    <h3>Proxy 代理</h3>
+                    <p>拦截对象操作</p>
+                    <code>const proxy = new Proxy(target, {
+    get(obj, prop) {
+        console.log(`读取 ${prop}`);
+        return obj[prop];
+    },
+    set(obj, prop, value) {
+        console.log(`设置 ${prop} = ${value}`);
+        obj[prop] = value;
+        return true;
+    },
+    has(obj, prop) {},
+    deleteProperty(obj, prop) {}
+});
+
+// Reflect (配合 Proxy)
+Reflect.get(obj, "name");
+Reflect.set(obj, "name", "value");</code>
+                </div>
+                <div class="card">
+                    <h3>模块化</h3>
+                    <p>ES Module</p>
+                    <code>// 导出
+export const name = "张三";
+export function fn() {}
+export default class {}
+
+// 命名导出
+export { a, b, c as d };
+
+// 导入
+import defaultExport from "./module.js";
+import { name, fn } from "./module.js";
+import { name as n } from "./module.js";
+import * as module from "./module.js";
+
+// 动态导入
+const module = await import("./module.js");</code>
+                </div>
+                <div class="card">
+                    <h3>其他新特性</h3>
+                    <p>实用新语法</p>
+                    <code>// 可选链 ?.
+user?.profile?.name;
+arr?.[0];
+fn?.();
+
+// 空值合并 ??
+value ?? "默认值";
+
+// 逻辑赋值
+a ||= b;  // a = a || b
+a &&= b;  // a = a && b
+a ??= b;  // a = a ?? b
+
+// 数字分隔符
+const num = 1_000_000;
+
+// BigInt
+const big = 9007199254740991n;</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 异步编程 -->
+        <section id="async">
+            <h2>⏳ 异步编程</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>回调函数</h3>
+                    <p>传统异步方式</p>
+                    <code>// 回调地狱
+getData(function(a) {
+    getMoreData(a, function(b) {
+        getEvenMoreData(b, function(c) {
+            console.log(c);
+        });
+    });
+});
+
+// 定时器
+setTimeout(() => {}, 1000);   // 延迟执行
+setInterval(() => {}, 1000);  // 重复执行
+clearTimeout(id);
+clearInterval(id);</code>
+                </div>
+                <div class="card">
+                    <h3>Promise</h3>
+                    <p>Promise 基础</p>
+                    <code>const promise = new Promise((resolve, reject) => {
+    if (success) {
+        resolve(data);
+    } else {
+        reject(error);
+    }
+});
+
+promise
+    .then(data => {})
+    .catch(err => {})
+    .finally(() => {});
+
+// 链式调用
+fetch(url)
+    .then(res => res.json())
+    .then(data => console.log(data))
+    .catch(err => console.error(err));</code>
+                </div>
+                <div class="card">
+                    <h3>Promise 静态方法</h3>
+                    <p>并行处理多个 Promise</p>
+                    <code>// 全部成功才成功
+Promise.all([p1, p2, p3])
+    .then(([r1, r2, r3]) => {});
+
+// 全部完成 (不管成功失败)
+Promise.allSettled([p1, p2])
+    .then(results => {});
+
+// 第一个完成的
+Promise.race([p1, p2]);
+
+// 第一个成功的
+Promise.any([p1, p2]);
+
+// 快速创建
+Promise.resolve(value);
+Promise.reject(error);</code>
+                </div>
+                <div class="card">
+                    <h3>async/await</h3>
+                    <p>同步写法的异步代码</p>
+                    <code>async function fetchData() {
+    try {
+        const res = await fetch(url);
+        const data = await res.json();
+        return data;
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+// 并行执行
+const [a, b] = await Promise.all([
+    fetchA(),
+    fetchB()
+]);
+
+// 顶层 await (ES2022, 模块中)
+const data = await fetch(url);</code>
+                </div>
+                <div class="card">
+                    <h3>Fetch API</h3>
+                    <p>现代网络请求</p>
+                    <code>// GET 请求
+const res = await fetch(url);
+const data = await res.json();
+
+// POST 请求
+const res = await fetch(url, {
+    method: "POST",
+    headers: {
+        "Content-Type": "application/json"
+    },
+    body: JSON.stringify({ name: "张三" })
+});
+
+// 响应处理
+res.ok;        // 状态码 200-299
+res.status;    // 状态码
+res.text();    // 文本
+res.json();    // JSON
+res.blob();    // 二进制</code>
+                </div>
+                <div class="card">
+                    <h3>事件循环</h3>
+                    <p>Event Loop 机制</p>
+                    <code>// 执行顺序
+console.log(1);           // 同步
+setTimeout(() => {        // 宏任务
+    console.log(2);
+}, 0);
+Promise.resolve().then(() => {  // 微任务
+    console.log(3);
+});
+console.log(4);
+// 输出: 1, 4, 3, 2
+
+// 宏任务: setTimeout, setInterval, I/O
+// 微任务: Promise.then, MutationObserver
+// 微任务优先于宏任务执行</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- DOM操作 -->
+        <section id="dom">
+            <h2>🌐 DOM 操作</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>获取元素</h3>
+                    <p>选择 DOM 元素</p>
+                    <code>// 单个元素
+document.getElementById("id");
+document.querySelector(".class");
+document.querySelector("#id > p");
+
+// 多个元素 (NodeList)
+document.getElementsByClassName("class");
+document.getElementsByTagName("div");
+document.querySelectorAll(".class");
+
+// 特殊元素
+document.documentElement;  // html
+document.body;
+document.head;</code>
+                </div>
+                <div class="card">
+                    <h3>创建与插入</h3>
+                    <p>动态创建元素</p>
+                    <code>// 创建元素
+const div = document.createElement("div");
+const text = document.createTextNode("文本");
+
+// 插入元素
+parent.appendChild(child);
+parent.insertBefore(new, ref);
+parent.append(el1, el2, "text");  // 末尾
+parent.prepend(el);               // 开头
+
+// 相邻插入
+el.before(newEl);
+el.after(newEl);
+el.insertAdjacentHTML("beforeend", html);
+// beforebegin, afterbegin, beforeend, afterend</code>
+                </div>
+                <div class="card">
+                    <h3>修改与删除</h3>
+                    <p>操作元素内容</p>
+                    <code>// 内容
+el.innerHTML = "<p>HTML内容</p>";
+el.textContent = "纯文本";
+el.innerText = "可见文本";
+
+// 替换
+parent.replaceChild(new, old);
+el.replaceWith(newEl);
+
+// 删除
+parent.removeChild(child);
+el.remove();
+
+// 克隆
+el.cloneNode(true);  // 深克隆</code>
+                </div>
+                <div class="card">
+                    <h3>属性操作</h3>
+                    <p>元素属性处理</p>
+                    <code>// 标准属性
+el.id = "myId";
+el.className = "class1 class2";
+el.href;
+el.src;
+
+// 通用方法
+el.getAttribute("data-id");
+el.setAttribute("data-id", "123");
+el.removeAttribute("disabled");
+el.hasAttribute("disabled");
+
+// dataset (data-* 属性)
+el.dataset.id;      // data-id
+el.dataset.userId;  // data-user-id</code>
+                </div>
+                <div class="card">
+                    <h3>样式操作</h3>
+                    <p>CSS 样式处理</p>
+                    <code>// 内联样式
+el.style.color = "red";
+el.style.backgroundColor = "blue";
+el.style.cssText = "color: red; font-size: 16px;";
+
+// 类名操作
+el.classList.add("active");
+el.classList.remove("active");
+el.classList.toggle("active");
+el.classList.contains("active");
+el.classList.replace("old", "new");
+
+// 获取计算样式
+getComputedStyle(el).color;</code>
+                </div>
+                <div class="card">
+                    <h3>DOM 遍历</h3>
+                    <p>节点关系</p>
+                    <code>// 父节点
+el.parentNode;
+el.parentElement;
+el.closest(".ancestor");  // 最近祖先
+
+// 子节点
+el.children;           // 元素子节点
+el.childNodes;         // 所有子节点
+el.firstElementChild;
+el.lastElementChild;
+
+// 兄弟节点
+el.previousElementSibling;
+el.nextElementSibling;</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 事件 -->
+        <section id="event">
+            <h2>🎪 事件处理</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>事件绑定</h3>
+                    <p>添加事件监听</p>
+                    <code>// addEventListener (推荐)
+el.addEventListener("click", handler);
+el.addEventListener("click", handler, {
+    once: true,      // 只执行一次
+    capture: true,   // 捕获阶段
+    passive: true    // 不调用 preventDefault
+});
+
+// 移除事件
+el.removeEventListener("click", handler);
+
+// 旧方式
+el.onclick = function() {};
+el.onclick = null;  // 移除</code>
+                </div>
+                <div class="card">
+                    <h3>事件对象</h3>
+                    <p>event 属性和方法</p>
+                    <code>el.addEventListener("click", function(e) {
+    e.type;           // 事件类型
+    e.target;         // 触发元素
+    e.currentTarget;  // 绑定元素
+    e.timeStamp;      // 时间戳
+    
+    e.preventDefault();   // 阻止默认行为
+    e.stopPropagation();  // 阻止冒泡
+    e.stopImmediatePropagation(); // 阻止后续
+    
+    // 鼠标事件
+    e.clientX, e.clientY;  // 视口坐标
+    e.pageX, e.pageY;      // 页面坐标
+    e.button;              // 鼠标按键
+});</code>
+                </div>
+                <div class="card">
+                    <h3>事件委托</h3>
+                    <p>利用冒泡机制</p>
+                    <code>// 在父元素上监听
+ul.addEventListener("click", function(e) {
+    if (e.target.tagName === "LI") {
+        console.log(e.target.textContent);
+    }
+});
+
+// matches 方法
+if (e.target.matches(".item")) {
+    // 处理
+}
+
+// closest 方法
+const item = e.target.closest(".item");
+if (item) {
+    // 处理
+}</code>
+                </div>
+                <div class="card">
+                    <h3>常用事件类型</h3>
+                    <p>各类事件</p>
+                    <code>// 鼠标事件
+click, dblclick, mousedown, mouseup
+mousemove, mouseenter, mouseleave
+mouseover, mouseout, contextmenu
+
+// 键盘事件
+keydown, keyup, keypress
+
+// 表单事件
+submit, reset, focus, blur
+input, change, select
+
+// 窗口事件
+load, DOMContentLoaded, resize
+scroll, beforeunload, unload
+
+// 触摸事件
+touchstart, touchmove, touchend</code>
+                </div>
+                <div class="card">
+                    <h3>键盘事件详情</h3>
+                    <p>键盘事件属性</p>
+                    <code>document.addEventListener("keydown", (e) => {
+    e.key;       // 按键值 "a", "Enter"
+    e.code;      // 物理键 "KeyA", "Enter"
+    e.keyCode;   // 键码 (已废弃)
+    
+    e.ctrlKey;   // Ctrl 是否按下
+    e.shiftKey;  // Shift 是否按下
+    e.altKey;    // Alt 是否按下
+    e.metaKey;   // Meta (Cmd/Win)
+    
+    // 组合键
+    if (e.ctrlKey && e.key === "s") {
+        e.preventDefault();
+        save();
+    }
+});</code>
+                </div>
+                <div class="card">
+                    <h3>自定义事件</h3>
+                    <p>创建和触发事件</p>
+                    <code>// 创建事件
+const event = new Event("build");
+const customEvent = new CustomEvent("build", {
+    detail: { name: "张三" },
+    bubbles: true,
+    cancelable: true
+});
+
+// 触发事件
+el.dispatchEvent(event);
+
+// 监听自定义事件
+el.addEventListener("build", (e) => {
+    console.log(e.detail.name);
+});</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 存储 -->
+        <section id="storage">
+            <h2>💾 浏览器存储</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>localStorage</h3>
+                    <p>持久化本地存储</p>
+                    <code>// 存储 (只能存字符串)
+localStorage.setItem("key", "value");
+localStorage.setItem("user", JSON.stringify(obj));
+
+// 读取
+localStorage.getItem("key");
+JSON.parse(localStorage.getItem("user"));
+
+// 删除
+localStorage.removeItem("key");
+localStorage.clear();  // 清空全部
+
+// 长度
+localStorage.length;
+localStorage.key(0);  // 获取第n个键名</code>
+                    <div class="tip">💡 容量约 5MB，同源共享，永久保存</div>
+                </div>
+                <div class="card">
+                    <h3>sessionStorage</h3>
+                    <p>会话级存储</p>
+                    <code>// API 与 localStorage 相同
+sessionStorage.setItem("key", "value");
+sessionStorage.getItem("key");
+sessionStorage.removeItem("key");
+sessionStorage.clear();</code>
+                    <div class="tip">💡 关闭标签页后清除，不同标签页不共享</div>
+                </div>
+                <div class="card">
+                    <h3>Cookie</h3>
+                    <p>传统存储方式</p>
+                    <code>// 设置 Cookie
+document.cookie = "name=张三";
+document.cookie = "age=25; max-age=3600";
+document.cookie = "token=xxx; path=/; secure";
+
+// 读取 (返回所有cookie字符串)
+document.cookie;
+
+// 删除 (设置过期时间)
+document.cookie = "name=; max-age=0";
+
+// 属性
+// expires: 过期时间
+// max-age: 有效期(秒)
+// path: 路径
+// domain: 域名
+// secure: 仅HTTPS
+// HttpOnly: 禁止JS访问</code>
+                </div>
+                <div class="card">
+                    <h3>IndexedDB</h3>
+                    <p>大容量结构化存储</p>
+                    <code>// 打开数据库
+const request = indexedDB.open("myDB", 1);
+
+request.onupgradeneeded = (e) => {
+    const db = e.target.result;
+    const store = db.createObjectStore("users", {
+        keyPath: "id"
+    });
+    store.createIndex("name", "name");
+};
+
+request.onsuccess = (e) => {
+    const db = e.target.result;
+    const tx = db.transaction("users", "readwrite");
+    const store = tx.objectStore("users");
+    
+    store.add({ id: 1, name: "张三" });
+    store.get(1);
+    store.delete(1);
+};</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 正则表达式 -->
+        <section id="regex">
+            <h2>🔍 正则表达式</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>创建正则</h3>
+                    <p>两种创建方式</p>
+                    <code>// 字面量
+const reg = /pattern/flags;
+
+// 构造函数
+const reg = new RegExp("pattern", "flags");
+
+// 常用标志
+g  // 全局匹配
+i  // 忽略大小写
+m  // 多行模式
+s  // dotAll (.匹配换行)
+u  // Unicode
+y  // 粘性匹配</code>
+                </div>
+                <div class="card">
+                    <h3>元字符</h3>
+                    <p>特殊字符含义</p>
+                    <code>.   任意字符 (除换行)
+\d  数字 [0-9]
+\D  非数字
+\w  单词字符 [a-zA-Z0-9_]
+\W  非单词字符
+\s  空白字符
+\S  非空白字符
+\b  单词边界
+\B  非单词边界
+^   开头
+$   结尾</code>
+                </div>
+                <div class="card">
+                    <h3>量词</h3>
+                    <p>匹配次数</p>
+                    <code>*      0次或多次
++      1次或多次
+?      0次或1次
+{n}    恰好n次
+{n,}   至少n次
+{n,m}  n到m次
+
+// 贪婪 vs 非贪婪
+.*     贪婪 (尽可能多)
+.*?    非贪婪 (尽可能少)</code>
+                </div>
+                <div class="card">
+                    <h3>分组与引用</h3>
+                    <p>捕获组和断言</p>
+                    <code>// 捕获组
+(abc)      捕获组
+(?:abc)    非捕获组
+(?<name>)  命名捕获组
+
+// 反向引用
+\1         引用第1个捕获组
+\k<name>   引用命名组
+
+// 断言
+(?=abc)    正向先行断言
+(?!abc)    负向先行断言
+(?<=abc)   正向后行断言
+(?<!abc)   负向后行断言</code>
+                </div>
+                <div class="card">
+                    <h3>正则方法</h3>
+                    <p>RegExp 和 String 方法</p>
+                    <code>// RegExp 方法
+reg.test(str);     // 是否匹配
+reg.exec(str);     // 匹配详情
+
+// String 方法
+str.match(reg);    // 匹配结果数组
+str.matchAll(reg); // 所有匹配迭代器
+str.search(reg);   // 首次匹配位置
+str.replace(reg, "new");
+str.replaceAll(reg, "new");
+str.split(reg);</code>
+                </div>
+                <div class="card">
+                    <h3>常用正则示例</h3>
+                    <p>实用正则表达式</p>
+                    <code>// 手机号
+/^1[3-9]\d{9}$/
+
+// 邮箱
+/^\w+@\w+\.\w+$/
+
+// URL
+/^https?:\/\/[\w\-.]+(:\d+)?(\/\S*)?$/
+
+// 中文
+/[\u4e00-\u9fa5]/
+
+// 身份证
+/^\d{17}[\dXx]$/
+
+// 去除空格
+str.replace(/\s+/g, "")
+
+// 千分位
+num.toString().replace(/\B(?=(\d{3})+$)/g, ",")</code>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>📚 JavaScript 知识点速查手册 | 持续学习，不断进步</p>
+    </footer>
+</body>
+</html>

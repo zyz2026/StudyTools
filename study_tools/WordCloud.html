@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能词云生成器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/wordcloud@1.2.2/src/wordcloud2.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        
+        #wordcloud-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        
+        #wordcloud-canvas {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .word-item {
+            transition: all 0.3s ease;
+        }
+        
+        .word-item:hover {
+            transform: translateX(5px);
+            background: linear-gradient(90deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+        }
+        
+        .excluded-word {
+            opacity: 0.5;
+            text-decoration: line-through;
+        }
+        
+        .excluded-word .exclude-btn {
+            background-color: #ef4444 !important;
+        }
+        
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 0.5rem;
+            padding: 0.25rem 0.5rem;
+            margin: 0.125rem;
+            font-size: 0.75rem;
+        }
+        
+        .tag button {
+            margin-left: 0.25rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #6b7280;
+        }
+        
+        .tag button:hover {
+            color: #ef4444;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-purple-50 via-pink-50 to-blue-50">
+    <div class="container mx-auto px-4 py-8 max-w-7xl">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-5xl font-bold gradient-text mb-3 animate-float">
+                智能词云生成器
+            </h1>
+            <p class="text-gray-600 text-lg">输入文本，智能提取高频词汇，生成精美词云图</p>
+        </header>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+            <!-- 左侧：输入区域 -->
+            <div class="space-y-6">
+                <!-- 文本输入卡片 -->
+                <div class="glass-effect rounded-2xl p-6 shadow-xl">
+                    <h2 class="text-2xl font-semibold mb-4 text-gray-800 flex items-center">
+                        <svg class="w-6 h-6 mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+                        </svg>
+                        文本输入
+                    </h2>
+                    <textarea 
+                        id="input-text" 
+                        class="w-full h-64 p-4 border-2 border-purple-200 rounded-xl focus:border-purple-500 focus:outline-none resize-none transition-all duration-300"
+                        placeholder="请输入您要分析的文本内容...&#10;&#10;例如：人工智能是计算机科学的一个分支，它企图了解智能的实质，并生产出一种新的能以人类智能相似的方式做出反应的智能机器。人工智能的研究包括机器人、语言识别、图像识别、自然语言处理和专家系统等。"
+                    ></textarea>
+                    <div class="mt-3 text-sm text-gray-500">
+                        <span id="char-count">0</span> 个字符
+                    </div>
+                </div>
+
+                <!-- 参数设置卡片 -->
+                <div class="glass-effect rounded-2xl p-6 shadow-xl">
+                    <h2 class="text-2xl font-semibold mb-4 text-gray-800 flex items-center">
+                        <svg class="w-6 h-6 mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                        </svg>
+                        参数设置
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                词语数量
+                            </label>
+                            <div class="flex items-center space-x-3">
+                                <input 
+                                    type="range" 
+                                    id="word-count" 
+                                    min="10" 
+                                    max="100" 
+                                    value="30"
+                                    class="flex-1 h-2 bg-purple-200 rounded-lg appearance-none cursor-pointer"
+                                >
+                                <span id="word-count-display" class="w-12 text-center font-semibold text-purple-600">30</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                最小词长
+                            </label>
+                            <div class="flex items-center space-x-3">
+                                <input 
+                                    type="range" 
+                                    id="min-length" 
+                                    min="1" 
+                                    max="5" 
+                                    value="2"
+                                    class="flex-1 h-2 bg-purple-200 rounded-lg appearance-none cursor-pointer"
+                                >
+                                <span id="min-length-display" class="w-12 text-center font-semibold text-purple-600">2</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-2">
+                            <input type="checkbox" id="exclude-numbers" checked class="w-4 h-4 text-purple-600 rounded">
+                            <label for="exclude-numbers" class="text-sm text-gray-700">排除纯数字</label>
+                        </div>
+                        
+                        <!-- 新增：屏蔽词设置 -->
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                屏蔽词汇
+                            </label>
+                            <div class="mb-2">
+                                <input 
+                                    type="text" 
+                                    id="exclude-word-input" 
+                                    class="w-full p-2 border border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none"
+                                    placeholder="输入要屏蔽的词汇，按回车添加"
+                                >
+                            </div>
+                            <div id="excluded-words-container" class="flex flex-wrap min-h-8">
+                                <!-- 屏蔽词标签将在这里动态生成 -->
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                词云背景色
+                            </label>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <!-- 第一行：深色系渐变 -->
+                                <button class="bg-btn w-10 h-10 rounded-xl border-2 border-gray-200 hover:scale-110 hover:shadow-lg transition-all duration-200 shadow-sm" data-bg="linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)" style="background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%)" title="星空紫"></button>
+                                <button class="bg-btn w-10 h-10 rounded-xl border-2 border-gray-200 hover:scale-110 hover:shadow-lg transition-all duration-200 shadow-sm" data-bg="linear-gradient(135deg, #1a2a6c 0%, #b21f1f 50%, #fdbb2d 100%)" style="background: linear-gradient(135deg, #1a2a6c 0%, #b21f1f 50%, #fdbb2d 100%)" title="日落海岸"></button>
+                                <button class="bg-btn w-10 h-10 rounded-xl border-2 border-gray-200 hover:scale-110 hover:shadow-lg transition-all duration-200 shadow-sm" data-bg="linear-gradient(135deg, #0F2027 0%, #203A43 50%, #2C5364 100%)" style="background: linear-gradient(135deg, #0F2027 0%, #203A43 50%, #2C5364 100%)" title="深海蓝"></button>
+                                <button class="bg-btn w-10 h-10 rounded-xl border-2 border-gray-200 hover:scale-110 hover:shadow-lg transition-all duration-200 shadow-sm" data-bg="linear-gradient(135deg, #232526 0%, #414345 100%)" style="background: linear-gradient(135deg, #232526 0%, #414345 100%)" title="优雅灰"></button>
+                                <button class="bg-btn w-10 h-10 rounded-xl border-2 border-gray-200 hover:scale-110 hover:shadow-lg transition-all duration-200 shadow-sm" data-bg="linear-gradient(135deg, #200122 0%, #6f0000 100%)" style="background: linear-gradient(135deg, #200122 0%, #6f0000 100%)" title="暗夜红"></button>
+                                
+                                <!-- 第二行：明亮系渐变 -->
+                                <button class="bg-btn w-10 h-10 rounded-xl border-2 border-gray-200 hover:scale-110 hover:shadow-lg transition-all duration-200 shadow-sm" data-bg="linear-gradient(135deg, #667eea 0%, #764ba2 100%)" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)" title="梦幻紫"></button>
+                                <button class="bg-btn w-10 h-10 rounded-xl border-2 border-gray-200 hover:scale-110 hover:shadow-lg transition-all duration-200 shadow-sm" data-bg="linear-gradient(135deg, #ff6b6b 0%, #feca57 100%)" style="background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%)" title="热情橙"></button>
+                                <button class="bg-btn w-10 h-10 rounded-xl border-2 border-gray-200 hover:scale-110 hover:shadow-lg transition-all duration-200 shadow-sm" data-bg="linear-gradient(135deg, #11998e 0%, #38ef7d 100%)" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%)" title="翠绿"></button>
+                                <button class="bg-btn w-10 h-10 rounded-xl border-2 border-gray-200 hover:scale-110 hover:shadow-lg transition-all duration-200 shadow-sm" data-bg="linear-gradient(135deg, #ee0979 0%, #ff6a00 100%)" style="background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%)" title="炫彩粉橙"></button>
+                                <button class="bg-btn w-10 h-10 rounded-xl border-2 border-gray-200 hover:scale-110 hover:shadow-lg transition-all duration-200 shadow-sm" data-bg="linear-gradient(135deg, #6a11cb 0%, #2575fc 100%)" style="background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%)" title="科技蓝紫"></button>
+                                
+                                <!-- 第三行：柔和系渐变 -->
+                                <button class="bg-btn w-10 h-10 rounded-xl border-2 border-gray-200 hover:scale-110 hover:shadow-lg transition-all duration-200 shadow-sm" data-bg="linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%)" title="奶油桃"></button>
+                                <button class="bg-btn w-10 h-10 rounded-xl border-2 border-gray-200 hover:scale-110 hover:shadow-lg transition-all duration-200 shadow-sm" data-bg="linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%)" title="樱花粉"></button>
+                                <button class="bg-btn w-10 h-10 rounded-xl border-2 border-gray-200 hover:scale-110 hover:shadow-lg transition-all duration-200 shadow-sm" data-bg="linear-gradient(135deg, #d299c2 0%, #fef9d7 100%)" style="background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%)" title="薰衣草"></button>
+                                <button class="bg-btn w-10 h-10 rounded-xl border-2 border-gray-200 hover:scale-110 hover:shadow-lg transition-all duration-200 shadow-sm" data-bg="linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%)" style="background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%)" title="晴空蓝"></button>
+                                <button class="bg-btn w-10 h-10 rounded-xl border-2 border-gray-200 hover:scale-110 hover:shadow-lg transition-all duration-200 shadow-sm" data-bg="linear-gradient(135deg, #f8ff00 0%, #3ad59f 100%)" style="background: linear-gradient(135deg, #f8ff00 0%, #3ad59f 100%)" title="青柠"></button>
+                                
+                                <!-- 纯色 -->
+                                <button class="bg-btn w-10 h-10 rounded-xl border-2 border-gray-200 hover:scale-110 hover:shadow-lg transition-all duration-200 shadow-sm" data-bg="#1e1e2f" style="background: #1e1e2f" title="极夜黑"></button>
+                                <button class="bg-btn w-10 h-10 rounded-xl border-2 border-gray-200 hover:scale-110 hover:shadow-lg transition-all duration-200 shadow-sm" data-bg="#f8fafc" style="background: #f8fafc; border-color: #e2e8f0" title="纯净白"></button>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <input type="color" id="custom-bg" class="w-10 h-10 rounded-lg border-2 border-gray-200 cursor-pointer hover:scale-105 transition-transform" value="#667eea" title="自定义颜色">
+                                <label for="custom-bg" class="text-sm text-gray-600">自定义颜色</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button 
+                        id="generate-btn"
+                        class="w-full mt-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white font-semibold py-3 px-6 rounded-xl hover:from-purple-700 hover:to-pink-700 transform hover:scale-105 transition-all duration-300 shadow-lg"
+                    >
+                        生成词云
+                    </button>
+                </div>
+            </div>
+
+            <!-- 右侧：结果展示 -->
+            <div class="space-y-6">
+                <!-- 词云展示卡片 -->
+                <div class="glass-effect rounded-2xl p-6 shadow-xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-2xl font-semibold text-gray-800 flex items-center">
+                            <svg class="w-6 h-6 mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                            </svg>
+                            词云图
+                        </h2>
+                        <button 
+                            id="download-btn"
+                            class="bg-gradient-to-r from-green-500 to-emerald-600 text-white font-semibold py-2 px-4 rounded-lg hover:from-green-600 hover:to-emerald-700 transition-all duration-300 shadow-lg text-sm flex items-center space-x-1 disabled:opacity-50 disabled:cursor-not-allowed"
+                            disabled
+                        >
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            <span>下载</span>
+                        </button>
+                    </div>
+                    <div id="wordcloud-container" class="relative">
+                        <canvas id="wordcloud-canvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- 高频词列表 -->
+                <div class="glass-effect rounded-2xl p-6 shadow-xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-2xl font-semibold text-gray-800 flex items-center">
+                            <svg class="w-6 h-6 mr-2 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                            高频词汇排行
+                        </h2>
+                        <div class="text-sm text-gray-500">
+                            <span id="excluded-count">0</span> 个词被屏蔽
+                        </div>
+                    </div>
+                    <div id="word-list" class="space-y-2 max-h-64 overflow-y-auto">
+                        <p class="text-gray-500 text-center py-8">请输入文本并生成词云</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 停用词列表（虚词、代词、介词等）
+        const stopWords = new Set([
+            // 中文停用词
+            '的', '了', '在', '是', '我', '有', '和', '就', '不', '人', '都', '一', '一个', '上', '也', '很', '到', '说', '要', '去', '你', '会', '着', '没有', '看', '好', '自己', '这', '那', '他', '她', '它', '我们', '你们', '他们', '她们', '它们', '这个', '那个', '这些', '那些', '什么', '怎么', '为什么', '哪里', '哪个', '多少', '几个', '第一', '第二', '可以', '应该', '必须', '可能', '或者', '但是', '然后', '因为', '所以', '如果', '虽然', '尽管', '无论', '不管', '除了', '关于', '对于', '根据', '按照', '通过', '由于', '为了', '以便', '以免', '以及', '还有', '另外', '此外', '总之', '最后', '首先', '其次', '接着', '然后', '最后', '另外', '同时', '然而', '不过', '只是', '仅仅', '已经', '正在', '曾经', '将要', '马上', '立刻', '马上', '突然', '忽然', '渐渐', '慢慢', '快速', '迅速', '立即', '马上', '立刻', '赶快', '赶紧', '快点', '马上', '立即', '赶快', '赶紧', '快点', '马上', '立即', '赶快', '赶紧', '快点', '马上', '立即', '赶快', '赶紧', '快点',
+            // 英文停用词
+            'the', 'be', 'to', 'of', 'and', 'a', 'in', 'that', 'have', 'i', 'it', 'for', 'not', 'on', 'with', 'he', 'as', 'you', 'do', 'at', 'this', 'but', 'his', 'by', 'from', 'they', 'we', 'say', 'her', 'she', 'or', 'an', 'will', 'my', 'one', 'all', 'would', 'there', 'their', 'what', 'so', 'up', 'out', 'if', 'about', 'who', 'get', 'which', 'go', 'me', 'when', 'make', 'can', 'like', 'time', 'no', 'just', 'him', 'know', 'take', 'people', 'into', 'year', 'your', 'good', 'some', 'could', 'them', 'see', 'other', 'than', 'then', 'now', 'look', 'only', 'come', 'its', 'over', 'think', 'also', 'back', 'after', 'use', 'two', 'how', 'our', 'work', 'first', 'well', 'way', 'even', 'new', 'want', 'because', 'any', 'these', 'give', 'day', 'most', 'us', 'is', 'was', 'are', 'been', 'has', 'had', 'were', 'said', 'did', 'having', 'may', 'am'
+        ]);
+
+        // 获取DOM元素
+        const inputText = document.getElementById('input-text');
+        const charCount = document.getElementById('char-count');
+        const wordCount = document.getElementById('word-count');
+        const wordCountDisplay = document.getElementById('word-count-display');
+        const minLength = document.getElementById('min-length');
+        const minLengthDisplay = document.getElementById('min-length-display');
+        const excludeNumbers = document.getElementById('exclude-numbers');
+        const generateBtn = document.getElementById('generate-btn');
+        const wordList = document.getElementById('word-list');
+        const excludedCount = document.getElementById('excluded-count');
+        const excludeWordInput = document.getElementById('exclude-word-input');
+        const excludedWordsContainer = document.getElementById('excluded-words-container');
+
+        // 存储用户屏蔽的词
+        let excludedWords = new Set();
+
+        // 监听输入变化
+        inputText.addEventListener('input', () => {
+            charCount.textContent = inputText.value.length;
+        });
+
+        // 监听滑块变化
+        wordCount.addEventListener('input', () => {
+            wordCountDisplay.textContent = wordCount.value;
+        });
+
+        minLength.addEventListener('input', () => {
+            minLengthDisplay.textContent = minLength.value;
+        });
+
+        // 监听屏蔽词输入
+        excludeWordInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const word = excludeWordInput.value.trim();
+                if (word && !excludedWords.has(word)) {
+                    excludedWords.add(word);
+                    updateExcludedWordsDisplay();
+                    excludeWordInput.value = '';
+                    
+                    // 如果已经生成了词云，重新生成
+                    if (document.getElementById('download-btn').disabled === false) {
+                        generateWordCloud();
+                    }
+                }
+            }
+        });
+
+        // 更新屏蔽词显示
+        function updateExcludedWordsDisplay() {
+            excludedWordsContainer.innerHTML = '';
+            excludedCount.textContent = excludedWords.size;
+            
+            if (excludedWords.size === 0) {
+                excludedWordsContainer.innerHTML = '<span class="text-gray-400 text-sm">暂无屏蔽词汇</span>';
+                return;
+            }
+            
+            excludedWords.forEach(word => {
+                const tag = document.createElement('div');
+                tag.className = 'tag';
+                tag.innerHTML = `
+                    ${word}
+                    <button type="button" class="remove-excluded" data-word="${word}">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                `;
+                excludedWordsContainer.appendChild(tag);
+            });
+            
+            // 添加移除事件监听
+            document.querySelectorAll('.remove-excluded').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const word = this.dataset.word;
+                    excludedWords.delete(word);
+                    updateExcludedWordsDisplay();
+                    
+                    // 如果已经生成了词云，重新生成
+                    if (document.getElementById('download-btn').disabled === false) {
+                        generateWordCloud();
+                    }
+                });
+            });
+        }
+
+        // 文本处理函数
+        function processText(text) {
+            // 清理文本，保留中英文和数字
+            const cleanText = text.toLowerCase()
+                .replace(/[^\u4e00-\u9fa5a-zA-Z0-9\s]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+
+            // 分词（简单实现，实际应用中可能需要更复杂的分词算法）
+            const words = [];
+            
+            // 提取中文词汇（2-4字词优先）
+            const chineseWords = cleanText.match(/[\u4e00-\u9fa5]+/g) || [];
+            chineseWords.forEach(word => {
+                // 尝试提取2-4字词
+                for (let len = 4; len >= 2; len--) {
+                    for (let i = 0; i <= word.length - len; i++) {
+                        const subWord = word.substr(i, len);
+                        if (subWord.length >= parseInt(minLength.value) && !stopWords.has(subWord) && !excludedWords.has(subWord)) {
+                            words.push(subWord);
+                        }
+                    }
+                }
+                // 单字词
+                for (let char of word) {
+                    if (char.length >= parseInt(minLength.value) && !stopWords.has(char) && !excludedWords.has(char)) {
+                        words.push(char);
+                    }
+                }
+            });
+
+            // 提取英文单词
+            const englishWords = cleanText.match(/[a-zA-Z]+/g) || [];
+            englishWords.forEach(word => {
+                if (word.length >= parseInt(minLength.value) && !stopWords.has(word) && !excludedWords.has(word)) {
+                    words.push(word);
+                }
+            });
+
+            // 提取数字（如果需要）
+            if (!excludeNumbers.checked) {
+                const numbers = cleanText.match(/\d+/g) || [];
+                numbers.forEach(num => {
+                    if (!excludedWords.has(num)) {
+                        words.push(num);
+                    }
+                });
+            }
+
+            return words;
+        }
+
+        // 统计词频
+        function countWords(words) {
+            const wordFreq = {};
+            words.forEach(word => {
+                wordFreq[word] = (wordFreq[word] || 0) + 1;
+            });
+            return wordFreq;
+        }
+
+        // 生成词云数据
+        function generateWordCloudData(wordFreq, maxWords) {
+            // 过滤掉被屏蔽的词
+            const filteredWordFreq = {};
+            Object.entries(wordFreq).forEach(([word, freq]) => {
+                if (!excludedWords.has(word)) {
+                    filteredWordFreq[word] = freq;
+                }
+            });
+            
+            const sortedWords = Object.entries(filteredWordFreq)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, maxWords);
+
+            const maxFreq = sortedWords[0]?.[1] || 1;
+            
+            return sortedWords.map(([word, freq]) => {
+                const size = Math.max(12, Math.min(60, (freq / maxFreq) * 60));
+                return [word, size];
+            });
+        }
+
+        // 显示词频列表
+        function displayWordList(wordFreq, maxWords) {
+            const sortedWords = Object.entries(wordFreq)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, maxWords);
+
+            wordList.innerHTML = sortedWords.map(([word, freq], index) => {
+                const isExcluded = excludedWords.has(word);
+                const wordClass = isExcluded ? 'excluded-word' : '';
+                
+                return `
+                <div class="word-item flex items-center justify-between p-3 rounded-lg cursor-pointer ${wordClass}">
+                    <div class="flex items-center space-x-3">
+                        <span class="text-lg font-bold text-purple-600">#${index + 1}</span>
+                        <span class="font-medium text-gray-800">${word}</span>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sm text-gray-500">出现 ${freq} 次</span>
+                        <div class="w-20 bg-gray-200 rounded-full h-2">
+                            <div class="bg-gradient-to-r from-purple-600 to-pink-600 h-2 rounded-full" style="width: ${(freq / sortedWords[0][1]) * 100}%"></div>
+                        </div>
+                        <button class="exclude-btn bg-gradient-to-r from-purple-600 to-pink-600 text-white text-xs px-2 py-1 rounded-lg hover:from-purple-700 hover:to-pink-700 transition-all duration-300 ${isExcluded ? 'bg-red-500' : ''}" data-word="${word}">
+                            ${isExcluded ? '取消屏蔽' : '屏蔽'}
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+            
+            // 添加屏蔽按钮事件监听
+            document.querySelectorAll('.exclude-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const word = this.dataset.word;
+                    
+                    if (excludedWords.has(word)) {
+                        excludedWords.delete(word);
+                    } else {
+                        excludedWords.add(word);
+                    }
+                    
+                    updateExcludedWordsDisplay();
+                    displayWordList(wordFreq, maxWords);
+                    
+                    // 重新生成词云
+                    generateWordCloud();
+                });
+            });
+            
+            // 添加词项点击事件
+            document.querySelectorAll('.word-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    const word = this.querySelector('.exclude-btn').dataset.word;
+                    alert(`"${word}" 出现了 ${wordFreq[word]} 次`);
+                });
+            });
+        }
+
+        // 生成词云
+        function generateWordCloud() {
+            const text = inputText.value.trim();
+            
+            if (!text) {
+                alert('请输入文本内容');
+                return;
+            }
+
+            // 处理文本
+            const words = processText(text);
+            const wordFreq = countWords(words);
+            const maxWords = parseInt(wordCount.value);
+            
+            // 生成词云数据
+            const wordCloudData = generateWordCloudData(wordFreq, maxWords);
+            
+            // 显示词频列表
+            displayWordList(wordFreq, maxWords);
+
+            // 生成词云图
+            const canvas = document.getElementById('wordcloud-canvas');
+            const container = document.getElementById('wordcloud-container');
+            
+            // 清除之前的词云
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // 设置canvas尺寸
+            canvas.width = container.offsetWidth;
+            canvas.height = container.offsetHeight;
+
+            // 获取背景色并设置
+            const bgColor = getSelectedBackgroundColor();
+            container.style.background = bgColor;
+
+            // 根据背景色选择合适的文字颜色方案
+            const isDarkBg = isDarkBackground(bgColor);
+            
+            // 词云配置
+            const options = {
+                list: wordCloudData,
+                gridSize: 8,
+                weightFactor: 1,
+                fontFamily: 'Noto Sans SC, sans-serif',
+                color: function() {
+                    // 根据背景明暗选择不同的颜色方案
+                    const lightColors = ['#ffffff', '#f0f9ff', '#fef3c7', '#d1fae5', '#fce7f3', '#e0e7ff', '#fef9c3'];
+                    const darkColors = ['#7c3aed', '#db2777', '#2563eb', '#059669', '#d97706', '#dc2626', '#4f46e5', '#0891b2'];
+                    const colors = isDarkBg ? lightColors : darkColors;
+                    return colors[Math.floor(Math.random() * colors.length)];
+                },
+                rotateRatio: 0.3,
+                backgroundColor: 'transparent',
+                click: function(item) {
+                    alert(`"${item[0]}" 出现了 ${wordFreq[item[0]]} 次`);
+                }
+            };
+
+            // 生成词云
+            WordCloud(canvas, options);
+
+            // 启用下载按钮
+            document.getElementById('download-btn').disabled = false;
+        }
+
+        // 获取选中的背景色
+        function getSelectedBackgroundColor() {
+            const selectedBg = document.querySelector('.bg-btn.border-purple-600');
+            if (selectedBg) {
+                return selectedBg.dataset.bg;
+            }
+            const customColor = document.getElementById('custom-bg').value;
+            if (customColor) {
+                return customColor;
+            }
+            return 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+        }
+
+        // 判断背景色是否为深色
+        function isDarkBackground(bgColor) {
+            // 提取颜色值
+            let colors = bgColor.match(/#[0-9a-f]{6}/gi) || [];
+            if (colors.length === 0) {
+                return false;
+            }
+            
+            // 计算平均亮度
+            let totalLuminance = 0;
+            colors.forEach(color => {
+                const r = parseInt(color.substr(1, 2), 16);
+                const g = parseInt(color.substr(3, 2), 16);
+                const b = parseInt(color.substr(5, 2), 16);
+                // 使用相对亮度公式
+                const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+                totalLuminance += luminance;
+            });
+            
+            const avgLuminance = totalLuminance / colors.length;
+            return avgLuminance < 0.5;
+        }
+
+        // 下载词云图片
+        function downloadWordCloud() {
+            const canvas = document.getElementById('wordcloud-canvas');
+            const container = document.getElementById('wordcloud-container');
+            
+            // 创建临时canvas，包含背景色
+            const tempCanvas = document.createElement('canvas');
+            const tempCtx = tempCanvas.getContext('2d');
+            
+            // 设置尺寸
+            tempCanvas.width = canvas.width;
+            tempCanvas.height = canvas.height;
+            
+            // 绘制背景
+            const bgColor = getSelectedBackgroundColor();
+            if (bgColor.startsWith('linear-gradient')) {
+                // 解析渐变背景
+                const gradient = parseGradient(bgColor, tempCtx, tempCanvas.width, tempCanvas.height);
+                tempCtx.fillStyle = gradient;
+            } else {
+                tempCtx.fillStyle = bgColor;
+            }
+            tempCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+            
+            // 绘制词云
+            tempCtx.drawImage(canvas, 0, 0);
+            
+            // 下载图片
+            const link = document.createElement('a');
+            link.download = `wordcloud_${Date.now()}.png`;
+            link.href = tempCanvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // 解析渐变背景（支持多色渐变）
+        function parseGradient(gradientStr, ctx, width, height) {
+            const angle = 135 * (Math.PI / 180);
+            const x1 = width / 2 - Math.cos(angle) * width / 2;
+            const y1 = height / 2 - Math.sin(angle) * height / 2;
+            const x2 = width / 2 + Math.cos(angle) * width / 2;
+            const y2 = height / 2 + Math.sin(angle) * height / 2;
+            
+            const gradient = ctx.createLinearGradient(x1, y1, x2, y2);
+            const colors = gradientStr.match(/#[0-9a-f]{6}/gi) || [];
+            
+            if (colors.length >= 2) {
+                // 根据颜色数量均匀分布
+                colors.forEach((color, index) => {
+                    gradient.addColorStop(index / (colors.length - 1), color);
+                });
+            } else if (colors.length === 1) {
+                gradient.addColorStop(0, colors[0]);
+                gradient.addColorStop(1, colors[0]);
+            }
+            return gradient;
+        }
+
+        // 绑定生成按钮
+        generateBtn.addEventListener('click', generateWordCloud);
+
+        // 绑定下载按钮
+        document.getElementById('download-btn').addEventListener('click', downloadWordCloud);
+
+        // 绑定背景色选择按钮
+        document.querySelectorAll('.bg-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // 移除其他按钮的选中状态
+                document.querySelectorAll('.bg-btn').forEach(b => b.classList.remove('border-purple-600', 'border-2'));
+                // 添加当前按钮的选中状态
+                this.classList.add('border-purple-600', 'border-2');
+                // 清除自定义颜色选择
+                document.getElementById('custom-bg').value = '';
+            });
+        });
+
+        // 绑定自定义颜色输入
+        document.getElementById('custom-bg').addEventListener('input', function() {
+            // 移除所有预设按钮的选中状态
+            document.querySelectorAll('.bg-btn').forEach(b => b.classList.remove('border-purple-600', 'border-2'));
+        });
+
+        // 初始化屏蔽词显示
+        updateExcludedWordsDisplay();
+
+        // 添加示例文本
+        inputText.value = `人工智能是计算机科学的一个分支，它企图了解智能的实质，并生产出一种新的能以人类智能相似的方式做出反应的智能机器。人工智能的研究包括机器人、语言识别、图像识别、自然语言处理和专家系统等。
+
+机器学习是人工智能的一个重要分支，它通过算法让计算机系统自动从数据中学习和改进。深度学习是机器学习的一个子集，它使用多层神经网络来模拟人脑的工作方式。
+
+大数据技术的发展为人工智能提供了强大的数据支持。云计算则为人工智能提供了强大的计算能力。物联网技术则让人工智能能够与物理世界进行交互。
+
+未来，人工智能将在医疗、教育、交通、金融等各个领域发挥重要作用。但同时，我们也需要关注人工智能的伦理问题，确保技术的发展能够造福人类。`;
+
+        charCount.textContent = inputText.value.length;
+    </script>
+</body>
+</html>

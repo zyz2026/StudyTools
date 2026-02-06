@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap 5 学习与参考指南</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #6f42c1;
+            --secondary-color: #6c757d;
+            --success-color: #198754;
+            --info-color: #0dcaf0;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            padding-top: 76px;
+        }
+
+        .jumbotron {
+            background: linear-gradient(135deg, #6f42c1 0%, #6610f2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 0;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 76px;
+            height: calc(100vh - 76px);
+            overflow-y: auto;
+            border-right: 1px solid #dee2e6;
+            padding-top: 1.5rem;
+        }
+
+        .sidebar .nav-link {
+            color: #495057;
+            border-radius: 0.375rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            background-color: #e9ecef;
+            color: var(--primary-color);
+        }
+
+        .component-card {
+            border: 1px solid #dee2e6;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            background-color: white;
+        }
+
+        .component-header {
+            background-color: #f8f9fa;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #dee2e6;
+            font-weight: 600;
+        }
+
+        .component-body {
+            padding: 1.5rem;
+        }
+
+        .component-footer {
+            background-color: #f8f9fa;
+            padding: 1rem 1.5rem;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .code-block {
+            background-color: #2d2d2d;
+            color: #ccc;
+            border-radius: 0.375rem;
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            margin: 0;
+        }
+
+        .code-block .tag {
+            color: #ec5f67;
+        }
+
+        .code-block .attr {
+            color: #89ddff;
+        }
+
+        .code-block .value {
+            color: #c3e88d;
+        }
+
+        .example-container {
+            border: 1px solid #dee2e6;
+            border-radius: 0.375rem;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            background-color: white;
+        }
+
+        .color-box {
+            width: 100%;
+            height: 60px;
+            border-radius: 0.375rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: none;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .code-container {
+            position: relative;
+        }
+
+        .code-container:hover .copy-btn {
+            opacity: 1;
+        }
+
+        .nav-tabs .nav-link.active {
+            border-bottom-color: white;
+            background-color: white;
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                height: auto;
+                position: static;
+                margin-bottom: 2rem;
+            }
+
+            body {
+                padding-top: 66px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-bootstrap-fill me-2"></i>Bootstrap 5 指南
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#getting-started">开始使用</a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">布局</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#grid-system">栅格系统</a></li>
+                            <li><a class="dropdown-item" href="#typography">排版</a></li>
+                            <li><a class="dropdown-item" href="#colors">颜色</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">组件</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#buttons">按钮</a></li>
+                            <li><a class="dropdown-item" href="#cards">卡片</a></li>
+                            <li><a class="dropdown-item" href="#forms">表单</a></li>
+                            <li><a class="dropdown-item" href="#navs">导航</a></li>
+                            <li><a class="dropdown-item" href="#alerts">警告框</a></li>
+                            <li><a class="dropdown-item" href="#modals">模态框</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#utilities">工具类</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要区域 -->
+    <div class="container-fluid">
+        <div class="row">
+            <!-- 侧边栏导航 -->
+            <div class="col-lg-3 col-xl-2 d-none d-lg-block sidebar">
+                <nav class="nav flex-column">
+                    <h6 class="text-uppercase text-muted mb-2">目录</h6>
+                    <a class="nav-link" href="#getting-started">开始使用</a>
+                    <a class="nav-link" href="#grid-system">栅格系统</a>
+                    <a class="nav-link" href="#typography">排版</a>
+                    <a class="nav-link" href="#colors">颜色</a>
+                    <a class="nav-link" href="#buttons">按钮</a>
+                    <a class="nav-link" href="#cards">卡片</a>
+                    <a class="nav-link" href="#forms">表单</a>
+                    <a class="nav-link" href="#navs">导航</a>
+                    <a class="nav-link" href="#alerts">警告框</a>
+                    <a class="nav-link" href="#modals">模态框</a>
+                    <a class="nav-link" href="#utilities">工具类</a>
+                </nav>
+            </div>
+
+            <!-- 主要内容 -->
+            <div class="col-lg-9 col-xl-10 p-4">
+                <!-- 标题区域 -->
+                <div class="jumbotron mb-5">
+                    <h1 class="display-4">Bootstrap 5 学习与参考指南</h1>
+                    <p class="lead">一个全面的 Bootstrap 5 参考文档，包含知识点、示例和可复制的代码片段。</p>
+                    <hr class="my-4 bg-light">
+                    <p>Bootstrap 是最受欢迎的 HTML、CSS 和 JS 框架，用于开发响应式、移动优先的项目。</p>
+                    <a class="btn btn-light btn-lg" href="https://getbootstrap.com" target="_blank">访问官方文档</a>
+                </div>
+
+                <!-- 开始使用 -->
+                <section id="getting-started" class="mb-5">
+                    <h2 class="mb-4">开始使用</h2>
+                    <div class="component-card">
+                        <div class="component-header">引入 Bootstrap 5</div>
+                        <div class="component-body">
+                            <p>通过 CDN 快速引入 Bootstrap 5 的 CSS 和 JS 文件：</p>
+                            <div class="code-container mb-4">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;!<span class="tag">DOCTYPE</span> <span class="attr">html</span>&gt;
+&lt;<span class="tag">html</span> <span class="attr">lang</span>=<span class="value">"zh-CN"</span>&gt;
+&lt;<span class="tag">head</span>&gt;
+    &lt;<span class="tag">meta</span> <span class="attr">charset</span>=<span class="value">"UTF-8"</span>&gt;
+    &lt;<span class="tag">meta</span> <span class="attr">name</span>=<span class="value">"viewport"</span> <span class="attr">content</span>=<span class="value">"width=device-width, initial-scale=1"</span>&gt;
+    &lt;<span class="tag">title</span>&gt;Bootstrap 5 页面&lt;/<span class="tag">title</span>&gt;
+    &lt;<span class="tag">link</span> <span class="attr">href</span>=<span class="value">"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css"</span> <span class="attr">rel</span>=<span class="value">"stylesheet"</span>&gt;
+&lt;/<span class="tag">head</span>&gt;
+&lt;<span class="tag">body</span>&gt;
+    &lt;<span class="tag">h1</span> <span class="attr">class</span>=<span class="value">"text-primary"</span>&gt;Hello, Bootstrap 5!&lt;/<span class="tag">h1</span>&gt;
+    
+    &lt;<span class="tag">script</span> <span class="attr">src</span>=<span class="value">"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"</span>&gt;&lt;/<span class="tag">script</span>&gt;
+&lt;/<span class="tag">body</span>&gt;
+&lt;/<span class="tag">html</span>&gt;</code></pre>
+                            </div>
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle me-2"></i>Bootstrap 5 不再依赖 jQuery，使用纯 JavaScript 实现。
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 栅格系统 -->
+                <section id="grid-system" class="mb-5">
+                    <h2 class="mb-4">栅格系统</h2>
+                    <div class="component-card">
+                        <div class="component-header">响应式栅格布局</div>
+                        <div class="component-body">
+                            <p>Bootstrap 的栅格系统使用一系列容器、行和列来布局和对齐内容。它是响应式的，意味着可以自动适应不同屏幕尺寸。</p>
+
+                            <h5 class="mt-4">示例：基本栅格</h5>
+                            <div class="example-container">
+                                <div class="container">
+                                    <div class="row mb-3">
+                                        <div class="col-md-4 bg-primary text-white p-3">.col-md-4</div>
+                                        <div class="col-md-4 bg-success text-white p-3">.col-md-4</div>
+                                        <div class="col-md-4 bg-warning text-white p-3">.col-md-4</div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6 bg-info text-white p-3">.col-md-6</div>
+                                        <div class="col-md-6 bg-danger text-white p-3">.col-md-6</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="code-container mb-4">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"container"</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"row"</span>&gt;
+        &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"col-md-4"</span>&gt;.col-md-4&lt;/<span class="tag">div</span>&gt;
+        &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"col-md-4"</span>&gt;.col-md-4&lt;/<span class="tag">div</span>&gt;
+        &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"col-md-4"</span>&gt;.col-md-4&lt;/<span class="tag">div</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"row"</span>&gt;
+        &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"col-md-6"</span>&gt;.col-md-6&lt;/<span class="tag">div</span>&gt;
+        &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"col-md-6"</span>&gt;.col-md-6&lt;/<span class="tag">div</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">div</span>&gt;</code></pre>
+                            </div>
+
+                            <h5>响应式断点</h5>
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>断点</th>
+                                            <th>类别</th>
+                                            <th>尺寸</th>
+                                            <th>示例</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>xs</td>
+                                            <td>超小屏幕</td>
+                                            <td>&lt;576px</td>
+                                            <td><code>.col-*</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td>sm</td>
+                                            <td>小屏幕</td>
+                                            <td>≥576px</td>
+                                            <td><code>.col-sm-*</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td>md</td>
+                                            <td>中等屏幕</td>
+                                            <td>≥768px</td>
+                                            <td><code>.col-md-*</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td>lg</td>
+                                            <td>大屏幕</td>
+                                            <td>≥992px</td>
+                                            <td><code>.col-lg-*</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td>xl</td>
+                                            <td>超大屏幕</td>
+                                            <td>≥1200px</td>
+                                            <td><code>.col-xl-*</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td>xxl</td>
+                                            <td>超超大屏幕</td>
+                                            <td>≥1400px</td>
+                                            <td><code>.col-xxl-*</code></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 排版 -->
+                <section id="typography" class="mb-5">
+                    <h2 class="mb-4">排版</h2>
+                    <div class="component-card">
+                        <div class="component-header">文本排版与标题</div>
+                        <div class="component-body">
+                            <p>Bootstrap 5 提供了一套完整的排版样式，包括标题、段落、列表、引用等。</p>
+
+                            <h5 class="mt-4">标题示例</h5>
+                            <div class="example-container">
+                                <h1>h1. Bootstrap 标题</h1>
+                                <h2>h2. Bootstrap 标题</h2>
+                                <h3>h3. Bootstrap 标题</h3>
+                                <h4>h4. Bootstrap 标题</h4>
+                                <h5>h5. Bootstrap 标题</h5>
+                                <h6>h6. Bootstrap 标题</h6>
+
+                                <hr class="my-4">
+
+                                <p class="h1">使用 <code>.h1</code> 类的段落</p>
+                                <p class="h2">使用 <code>.h2</code> 类的段落</p>
+                                <p class="h3">使用 <code>.h3</code> 类的段落</p>
+                            </div>
+
+                            <div class="code-container mb-4">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre
+                                    class="code-block"><code>&lt;<span class="tag">h1</span>&gt;h1. Bootstrap 标题&lt;/<span class="tag">h1</span>&gt;
+&lt;<span class="tag">h2</span>&gt;h2. Bootstrap 标题&lt;/<span class="tag">h2</span>&gt;
+&lt;<span class="tag">h3</span>&gt;h3. Bootstrap 标题&lt;/<span class="tag">h3</span>&gt;
+&lt;<span class="tag">h4</span>&gt;h4. Bootstrap 标题&lt;/<span class="tag">h4</span>&gt;
+&lt;<span class="tag">h5</span>&gt;h5. Bootstrap 标题&lt;/<span class="tag">h5</span>&gt;
+&lt;<span class="tag">h6</span>&gt;h6. Bootstrap 标题&lt;/<span class="tag">h6</span>&gt;
+
+&lt;<span class="tag">p</span> <span class="attr">class</span>=<span class="value">"h1"</span>&gt;使用 .h1 类的段落&lt;/<span class="tag">p</span>&gt;
+&lt;<span class="tag">p</span> <span class="attr">class</span>=<span class="value">"h2"</span>&gt;使用 .h2 类的段落&lt;/<span class="tag">p</span>&gt;
+&lt;<span class="tag">p</span> <span class="attr">class</span>=<span class="value">"h3"</span>&gt;使用 .h3 类的段落&lt;/<span class="tag">p</span>&gt;</code></pre>
+                            </div>
+
+                            <h5 class="mt-4">显示标题</h5>
+                            <div class="example-container">
+                                <h1 class="display-1">Display 1</h1>
+                                <h1 class="display-2">Display 2</h1>
+                                <h1 class="display-3">Display 3</h1>
+                                <h1 class="display-4">Display 4</h1>
+                                <h1 class="display-5">Display 5</h1>
+                                <h1 class="display-6">Display 6</h1>
+                            </div>
+
+                            <div class="code-container mb-4">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre
+                                    class="code-block"><code>&lt;<span class="tag">h1</span> <span class="attr">class</span>=<span class="value">"display-1"</span>&gt;Display 1&lt;/<span class="tag">h1</span>&gt;
+&lt;<span class="tag">h1</span> <span class="attr">class</span>=<span class="value">"display-2"</span>&gt;Display 2&lt;/<span class="tag">h1</span>&gt;
+&lt;<span class="tag">h1</span> <span class="attr">class</span>=<span class="value">"display-3"</span>&gt;Display 3&lt;/<span class="tag">h1</span>&gt;
+&lt;<span class="tag">h1</span> <span class="attr">class</span>=<span class="value">"display-4"</span>&gt;Display 4&lt;/<span class="tag">h1</span>&gt;
+&lt;<span class="tag">h1</span> <span class="attr">class</span>=<span class="value">"display-5"</span>&gt;Display 5&lt;/<span class="tag">h1</span>&gt;
+&lt;<span class="tag">h1</span> <span class="attr">class</span>=<span class="value">"display-6"</span>&gt;Display 6&lt;/<span class="tag">h1</span>&gt;</code></pre>
+                            </div>
+
+                            <h5 class="mt-4">段落和文本样式</h5>
+                            <div class="example-container">
+                                <p class="lead">
+                                    这是一个引导段落，通过使用 <code>.lead</code> 类，使段落更加突出。
+                                </p>
+
+                                <p>这是一个常规段落。Bootstrap 5 的默认字体大小为 1rem（16px），行高为 1.5。</p>
+
+                                <p>你可以使用 <mark>高亮标记</mark> 来突出显示文本。</p>
+                                <p><del>这段文本被视为已删除。</del></p>
+                                <p><s>这段文本被视为不再准确。</s></p>
+                                <p><ins>这段文本被视为已添加到文档中。</ins></p>
+                                <p><u>这段文本将被加下划线</u></p>
+                                <p><small>这段文本是细小的。</small></p>
+                                <p><strong>这段文本是粗体的。</strong></p>
+                                <p><em>这段文本是斜体的。</em></p>
+
+                                <hr class="my-4">
+
+                                <p><abbr title="HyperText Markup Language" class="initialism">HTML</abbr> 是网页的标记语言。</p>
+
+                                <blockquote class="blockquote">
+                                    <p>一个设计良好的引用可以增加内容的可信度。</p>
+                                    <footer class="blockquote-footer">来自 <cite title="来源标题">Bootstrap 文档</cite></footer>
+                                </blockquote>
+                            </div>
+
+                            <div class="code-container mb-4">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;<span class="tag">p</span> <span class="attr">class</span>=<span class="value">"lead"</span>&gt;
+    这是一个引导段落，通过使用 .lead 类，使段落更加突出。
+&lt;/<span class="tag">p</span>&gt;
+
+&lt;<span class="tag">p</span>&gt;这是一个常规段落。&lt;/<span class="tag">p</span>&gt;
+
+&lt;<span class="tag">p</span>&gt;你可以使用 &lt;<span class="tag">mark</span>&gt;高亮标记&lt;/<span class="tag">mark</span>&gt; 来突出显示文本。&lt;/<span class="tag">p</span>&gt;
+&lt;<span class="tag">p</span>&gt;&lt;<span class="tag">del</span>&gt;这段文本被视为已删除。&lt;/<span class="tag">del</span>&gt;&lt;/<span class="tag">p</span>&gt;
+&lt;<span class="tag">p</span>&gt;&lt;<span class="tag">strong</span>&gt;这段文本是粗体的。&lt;/<span class="tag">strong</span>&gt;&lt;/<span class="tag">p</span>&gt;
+&lt;<span class="tag">p</span>&gt;&lt;<span class="tag">em</span>&gt;这段文本是斜体的。&lt;/<span class="tag">em</span>&gt;&lt;/<span class="tag">p</span>&gt;
+
+&lt;<span class="tag">p</span>&gt;&lt;<span class="tag">abbr</span> <span class="attr">title</span>=<span class="value">"HyperText Markup Language"</span> <span class="attr">class</span>=<span class="value">"initialism"</span>&gt;HTML&lt;/<span class="tag">abbr</span>&gt; 是网页的标记语言。&lt;/<span class="tag">p</span>&gt;
+
+&lt;<span class="tag">blockquote</span> <span class="attr">class</span>=<span class="value">"blockquote"</span>&gt;
+    &lt;<span class="tag">p</span>&gt;一个设计良好的引用可以增加内容的可信度。&lt;/<span class="tag">p</span>&gt;
+    &lt;<span class="tag">footer</span> <span class="attr">class</span>=<span class="value">"blockquote-footer"</span>&gt;来自 &lt;<span class="tag">cite</span> <span class="attr">title</span>=<span class="value">"来源标题"</span>&gt;Bootstrap 文档&lt;/<span class="tag">cite</span>&gt;&lt;/<span class="tag">footer</span>&gt;
+&lt;/<span class="tag">blockquote</span>&gt;</code></pre>
+                            </div>
+
+                            <h5 class="mt-4">列表</h5>
+                            <div class="example-container">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6>无序列表</h6>
+                                        <ul>
+                                            <li>这是列表项 1</li>
+                                            <li>这是列表项 2
+                                                <ul>
+                                                    <li>嵌套列表项 1</li>
+                                                    <li>嵌套列表项 2</li>
+                                                </ul>
+                                            </li>
+                                            <li>这是列表项 3</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>有序列表</h6>
+                                        <ol>
+                                            <li>第一项</li>
+                                            <li>第二项</li>
+                                            <li>第三项</li>
+                                        </ol>
+
+                                        <h6 class="mt-3">无样式列表</h6>
+                                        <ul class="list-unstyled">
+                                            <li>无样式列表项 1</li>
+                                            <li>无样式列表项 2</li>
+                                            <li>无样式列表项 3</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <h6 class="mt-4">内联列表</h6>
+                                <ul class="list-inline">
+                                    <li class="list-inline-item">内联项 1</li>
+                                    <li class="list-inline-item">内联项 2</li>
+                                    <li class="list-inline-item">内联项 3</li>
+                                </ul>
+                            </div>
+
+                            <div class="code-container">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;<span class="tag">ul</span>&gt;
+    &lt;<span class="tag">li</span>&gt;这是列表项 1&lt;/<span class="tag">li</span>&gt;
+    &lt;<span class="tag">li</span>&gt;这是列表项 2
+        &lt;<span class="tag">ul</span>&gt;
+            &lt;<span class="tag">li</span>&gt;嵌套列表项 1&lt;/<span class="tag">li</span>&gt;
+            &lt;<span class="tag">li</span>&gt;嵌套列表项 2&lt;/<span class="tag">li</span>&gt;
+        &lt;/<span class="tag">ul</span>&gt;
+    &lt;/<span class="tag">li</span>&gt;
+    &lt;<span class="tag">li</span>&gt;这是列表项 3&lt;/<span class="tag">li</span>&gt;
+&lt;/<span class="tag">ul</span>&gt;
+
+&lt;<span class="tag">ol</span>&gt;
+    &lt;<span class="tag">li</span>&gt;第一项&lt;/<span class="tag">li</span>&gt;
+    &lt;<span class="tag">li</span>&gt;第二项&lt;/<span class="tag">li</span>&gt;
+    &lt;<span class="tag">li</span>&gt;第三项&lt;/<span class="tag">li</span>&gt;
+&lt;/<span class="tag">ol</span>&gt;
+
+&lt;<span class="tag">ul</span> <span class="attr">class</span>=<span class="value">"list-unstyled"</span>&gt;
+    &lt;<span class="tag">li</span>&gt;无样式列表项 1&lt;/<span class="tag">li</span>&gt;
+    &lt;<span class="tag">li</span>&gt;无样式列表项 2&lt;/<span class="tag">li</span>&gt;
+    &lt;<span class="tag">li</span>&gt;无样式列表项 3&lt;/<span class="tag">li</span>&gt;
+&lt;/<span class="tag">ul</span>&gt;
+
+&lt;<span class="tag">ul</span> <span class="attr">class</span>=<span class="value">"list-inline"</span>&gt;
+    &lt;<span class="tag">li</span> <span class="attr">class</span>=<span class="value">"list-inline-item"</span>&gt;内联项 1&lt;/<span class="tag">li</span>&gt;
+    &lt;<span class="tag">li</span> <span class="attr">class</span>=<span class="value">"list-inline-item"</span>&gt;内联项 2&lt;/<span class="tag">li</span>&gt;
+    &lt;<span class="tag">li</span> <span class="attr">class</span>=<span class="value">"list-inline-item"</span>&gt;内联项 3&lt;/<span class="tag">li</span>&gt;
+&lt;/<span class="tag">ul</span>&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 颜色 -->
+                <section id="colors" class="mb-5">
+                    <h2 class="mb-4">颜色系统</h2>
+                    <div class="component-card">
+                        <div class="component-header">Bootstrap 5 颜色</div>
+                        <div class="component-body">
+                            <p>Bootstrap 5 包含一系列预定义的颜色，可用于文本、背景、边框等。</p>
+
+                            <h5 class="mt-4">主题颜色</h5>
+                            <div class="row">
+                                <div class="col-md-3 mb-3">
+                                    <div class="color-box bg-primary">Primary</div>
+                                    <code>.bg-primary</code>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="color-box bg-secondary">Secondary</div>
+                                    <code>.bg-secondary</code>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="color-box bg-success">Success</div>
+                                    <code>.bg-success</code>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="color-box bg-danger">Danger</div>
+                                    <code>.bg-danger</code>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="color-box bg-warning text-dark">Warning</div>
+                                    <code>.bg-warning</code>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="color-box bg-info">Info</div>
+                                    <code>.bg-info</code>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="color-box bg-light text-dark">Light</div>
+                                    <code>.bg-light</code>
+                                </div>
+                                <div class="col-md-3 mb-3">
+                                    <div class="color-box bg-dark">Dark</div>
+                                    <code>.bg-dark</code>
+                                </div>
+                            </div>
+
+                            <h5 class="mt-4">使用示例</h5>
+                            <div class="code-container">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre
+                                    class="code-block"><code>&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"text-primary"</span>&gt;主要文本&lt;/<span class="tag">div</span>&gt;
+&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"bg-success text-white p-3"</span>&gt;成功背景&lt;/<span class="tag">div</span>&gt;
+&lt;<span class="tag">button</span> <span class="attr">class</span>=<span class="value">"btn btn-warning"</span>&gt;警告按钮&lt;/<span class="tag">button</span>&gt;
+&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"border border-danger p-2"</span>&gt;危险边框&lt;/<span class="tag">div</span>&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 按钮 -->
+                <section id="buttons" class="mb-5">
+                    <h2 class="mb-4">按钮</h2>
+                    <div class="component-card">
+                        <div class="component-header">按钮样式与变体</div>
+                        <div class="component-body">
+                            <p>Bootstrap 5 提供了多种按钮样式和大小，以及状态和交互效果。</p>
+
+                            <h5 class="mt-4">按钮示例</h5>
+                            <div class="example-container">
+                                <div class="mb-3">
+                                    <button type="button" class="btn btn-primary">Primary</button>
+                                    <button type="button" class="btn btn-secondary">Secondary</button>
+                                    <button type="button" class="btn btn-success">Success</button>
+                                    <button type="button" class="btn btn-danger">Danger</button>
+                                    <button type="button" class="btn btn-warning">Warning</button>
+                                    <button type="button" class="btn btn-info">Info</button>
+                                    <button type="button" class="btn btn-light">Light</button>
+                                    <button type="button" class="btn btn-dark">Dark</button>
+                                </div>
+                                <div class="mb-3">
+                                    <button type="button" class="btn btn-outline-primary">Outline Primary</button>
+                                    <button type="button" class="btn btn-outline-secondary">Outline Secondary</button>
+                                    <button type="button" class="btn btn-outline-success">Outline Success</button>
+                                </div>
+                                <div>
+                                    <button type="button" class="btn btn-primary btn-lg">大按钮</button>
+                                    <button type="button" class="btn btn-primary">常规按钮</button>
+                                    <button type="button" class="btn btn-primary btn-sm">小按钮</button>
+                                </div>
+                            </div>
+
+                            <div class="code-container">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre
+                                    class="code-block"><code>&lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">class</span>=<span class="value">"btn btn-primary"</span>&gt;Primary&lt;/<span class="tag">button</span>&gt;
+&lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">class</span>=<span class="value">"btn btn-secondary"</span>&gt;Secondary&lt;/<span class="tag">button</span>&gt;
+&lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">class</span>=<span class="value">"btn btn-success"</span>&gt;Success&lt;/<span class="tag">button</span>&gt;
+
+&lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">class</span>=<span class="value">"btn btn-outline-primary"</span>&gt;Outline Primary&lt;/<span class="tag">button</span>&gt;
+
+&lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">class</span>=<span class="value">"btn btn-primary btn-lg"</span>&gt;大按钮&lt;/<span class="tag">button</span>&gt;
+&lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">class</span>=<span class="value">"btn btn-primary"</span>&gt;常规按钮&lt;/<span class="tag">button</span>&gt;
+&lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">class</span>=<span class="value">"btn btn-primary btn-sm"</span>&gt;小按钮&lt;/<span class="tag">button</span>&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 卡片 -->
+                <section id="cards" class="mb-5">
+                    <h2 class="mb-4">卡片组件</h2>
+                    <div class="component-card">
+                        <div class="component-header">卡片布局</div>
+                        <div class="component-body">
+                            <p>卡片是 Bootstrap 中一个灵活且可扩展的内容容器，包含页眉、页脚、内容、颜色等选项。</p>
+
+                            <h5 class="mt-4">卡片示例</h5>
+                            <div class="example-container">
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <div class="card">
+                                            <img src="https://via.placeholder.com/300x200/6f42c1/ffffff?text=Bootstrap"
+                                                class="card-img-top" alt="...">
+                                            <div class="card-body">
+                                                <h5 class="card-title">卡片标题</h5>
+                                                <p class="card-text">这是一个简单的卡片示例，包含图片和文字内容。</p>
+                                                <a href="#" class="btn btn-primary">了解更多</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="card text-white bg-primary">
+                                            <div class="card-header">页眉</div>
+                                            <div class="card-body">
+                                                <h5 class="card-title">特殊卡片</h5>
+                                                <p class="card-text">带有自定义背景颜色的卡片，适用于突出显示重要内容。</p>
+                                            </div>
+                                            <div class="card-footer">页脚</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <div class="card border-success">
+                                            <div class="card-header bg-transparent border-success">边框卡片</div>
+                                            <div class="card-body text-success">
+                                                <h5 class="card-title">成功卡片</h5>
+                                                <p class="card-text">带有成功边框和文本颜色的卡片，常用于表示成功状态。</p>
+                                            </div>
+                                            <div class="card-footer bg-transparent border-success">页脚</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="code-container">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"card"</span>&gt;
+    &lt;<span class="tag">img</span> <span class="attr">src</span>=<span class="value">"..."</span> <span class="attr">class</span>=<span class="value">"card-img-top"</span> <span class="attr">alt</span>=<span class="value">"..."</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"card-body"</span>&gt;
+        &lt;<span class="tag">h5</span> <span class="attr">class</span>=<span class="value">"card-title"</span>&gt;卡片标题&lt;/<span class="tag">h5</span>&gt;
+        &lt;<span class="tag">p</span> <span class="attr">class</span>=<span class="value">"card-text"</span>&gt;卡片内容&lt;/<span class="tag">p</span>&gt;
+        &lt;<span class="tag">a</span> <span class="attr">href</span>=<span class="value">"#"</span> <span class="attr">class</span>=<span class="value">"btn btn-primary"</span>&gt;按钮&lt;/<span class="tag">a</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">div</span>&gt;
+
+&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"card text-white bg-primary"</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"card-header"</span>&gt;页眉&lt;/<span class="tag">div</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"card-body"</span>&gt;
+        &lt;<span class="tag">h5</span> <span class="attr">class</span>=<span class="value">"card-title"</span>&gt;特殊卡片&lt;/<span class="tag">h5</span>&gt;
+        &lt;<span class="tag">p</span> <span class="attr">class</span>=<span class="value">"card-text"</span>&gt;卡片内容&lt;/<span class="tag">p</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"card-footer"</span>&gt;页脚&lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">div</span>&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 表单 -->
+                <section id="forms" class="mb-5">
+                    <h2 class="mb-4">表单</h2>
+                    <div class="component-card">
+                        <div class="component-header">表单控件与布局</div>
+                        <div class="component-body">
+                            <p>Bootstrap 5 提供了丰富的表单控件和布局选项，支持各种输入类型、验证状态和自定义样式。</p>
+
+                            <h5 class="mt-4">基本表单</h5>
+                            <div class="example-container">
+                                <form>
+                                    <div class="mb-3">
+                                        <label for="exampleInputEmail1" class="form-label">邮箱地址</label>
+                                        <input type="email" class="form-control" id="exampleInputEmail1"
+                                            aria-describedby="emailHelp">
+                                        <div id="emailHelp" class="form-text">我们不会与他人共享您的邮箱地址。</div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="exampleInputPassword1" class="form-label">密码</label>
+                                        <input type="password" class="form-control" id="exampleInputPassword1">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="exampleFormControlTextarea1" class="form-label">示例文本域</label>
+                                        <textarea class="form-control" id="exampleFormControlTextarea1"
+                                            rows="3"></textarea>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="exampleFormControlSelect1" class="form-label">示例选择框</label>
+                                        <select class="form-select" id="exampleFormControlSelect1">
+                                            <option selected disabled>请选择...</option>
+                                            <option value="1">选项 1</option>
+                                            <option value="2">选项 2</option>
+                                            <option value="3">选项 3</option>
+                                            <option value="4">选项 4</option>
+                                            <option value="5">选项 5</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="formFile" class="form-label">默认文件输入</label>
+                                        <input class="form-control" type="file" id="formFile">
+                                    </div>
+
+                                    <div class="mb-3 form-check">
+                                        <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                                        <label class="form-check-label" for="exampleCheck1">记住我</label>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary">提交</button>
+                                </form>
+                            </div>
+
+                            <div class="code-container mb-4">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;<span class="tag">form</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"mb-3"</span>&gt;
+        &lt;<span class="tag">label</span> <span class="attr">for</span>=<span class="value">"exampleInputEmail1"</span> <span class="attr">class</span>=<span class="value">"form-label"</span>&gt;邮箱地址&lt;/<span class="tag">label</span>&gt;
+        &lt;<span class="tag">input</span> <span class="attr">type</span>=<span class="value">"email"</span> <span class="attr">class</span>=<span class="value">"form-control"</span> <span class="attr">id</span>=<span class="value">"exampleInputEmail1"</span> <span class="attr">aria-describedby</span>=<span class="value">"emailHelp"</span>&gt;
+        &lt;<span class="tag">div</span> <span class="attr">id</span>=<span class="value">"emailHelp"</span> <span class="attr">class</span>=<span class="value">"form-text"</span>&gt;我们不会与他人共享您的邮箱地址。&lt;/<span class="tag">div</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+    
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"mb-3"</span>&gt;
+        &lt;<span class="tag">label</span> <span class="attr">for</span>=<span class="value">"exampleInputPassword1"</span> <span class="attr">class</span>=<span class="value">"form-label"</span>&gt;密码&lt;/<span class="tag">label</span>&gt;
+        &lt;<span class="tag">input</span> <span class="attr">type</span>=<span class="value">"password"</span> <span class="attr">class</span>=<span class="value">"form-control"</span> <span class="attr">id</span>=<span class="value">"exampleInputPassword1"</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+    
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"mb-3"</span>&gt;
+        &lt;<span class="tag">label</span> <span class="attr">for</span>=<span class="value">"exampleFormControlSelect1"</span> <span class="attr">class</span>=<span class="value">"form-label"</span>&gt;示例选择框&lt;/<span class="tag">label</span>&gt;
+        &lt;<span class="tag">select</span> <span class="attr">class</span>=<span class="value">"form-select"</span> <span class="attr">id</span>=<span class="value">"exampleFormControlSelect1"</span>&gt;
+            &lt;<span class="tag">option</span> <span class="attr">selected</span> <span class="attr">disabled</span>&gt;请选择...&lt;/<span class="tag">option</span>&gt;
+            &lt;<span class="tag">option</span> <span class="attr">value</span>=<span class="value">"1"</span>&gt;选项 1&lt;/<span class="tag">option</span>&gt;
+            &lt;<span class="tag">option</span> <span class="attr">value</span>=<span class="value">"2"</span>&gt;选项 2&lt;/<span class="tag">option</span>&gt;
+        &lt;/<span class="tag">select</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+    
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"mb-3 form-check"</span>&gt;
+        &lt;<span class="tag">input</span> <span class="attr">type</span>=<span class="value">"checkbox"</span> <span class="attr">class</span>=<span class="value">"form-check-input"</span> <span class="attr">id</span>=<span class="value">"exampleCheck1"</span>&gt;
+        &lt;<span class="tag">label</span> <span class="attr">class</span>=<span class="value">"form-check-label"</span> <span class="attr">for</span>=<span class="value">"exampleCheck1"</span>&gt;记住我&lt;/<span class="tag">label</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+    
+    &lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"submit"</span> <span class="attr">class</span>=<span class="value">"btn btn-primary"</span>&gt;提交&lt;/<span class="tag">button</span>&gt;
+&lt;/<span class="tag">form</span>&gt;</code></pre>
+                            </div>
+
+                            <h5 class="mt-4">表单布局</h5>
+                            <div class="example-container">
+                                <h6>水平表单</h6>
+                                <form class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="inputFirstName" class="form-label">名字</label>
+                                        <input type="text" class="form-control" id="inputFirstName">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="inputLastName" class="form-label">姓氏</label>
+                                        <input type="text" class="form-control" id="inputLastName">
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label for="inputAddress" class="form-label">地址</label>
+                                        <input type="text" class="form-control" id="inputAddress" placeholder="街道地址">
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="inputCity" class="form-label">城市</label>
+                                        <input type="text" class="form-control" id="inputCity">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="inputState" class="form-label">省份</label>
+                                        <select id="inputState" class="form-select">
+                                            <option selected>选择...</option>
+                                            <option>北京</option>
+                                            <option>上海</option>
+                                            <option>广东</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label for="inputZip" class="form-label">邮编</label>
+                                        <input type="text" class="form-control" id="inputZip">
+                                    </div>
+
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="gridCheck">
+                                            <label class="form-check-label" for="gridCheck">
+                                                记住信息
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary">保存</button>
+                                    </div>
+                                </form>
+
+                                <hr class="my-4">
+
+                                <h6>内联表单</h6>
+                                <form class="row row-cols-lg-auto g-3 align-items-center">
+                                    <div class="col-12">
+                                        <label class="visually-hidden" for="inlineFormInputName">用户名</label>
+                                        <input type="text" class="form-control" id="inlineFormInputName"
+                                            placeholder="用户名">
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label class="visually-hidden" for="inlineFormSelectPref">偏好</label>
+                                        <select class="form-select" id="inlineFormSelectPref">
+                                            <option selected>选择...</option>
+                                            <option value="1">选项一</option>
+                                            <option value="2">选项二</option>
+                                            <option value="3">选项三</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="inlineFormCheck">
+                                            <label class="form-check-label" for="inlineFormCheck">
+                                                记住我
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary">提交</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="code-container mb-4">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;<span class="tag">form</span> <span class="attr">class</span>=<span class="value">"row g-3"</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"col-md-6"</span>&gt;
+        &lt;<span class="tag">label</span> <span class="attr">for</span>=<span class="value">"inputFirstName"</span> <span class="attr">class</span>=<span class="value">"form-label"</span>&gt;名字&lt;/<span class="tag">label</span>&gt;
+        &lt;<span class="tag">input</span> <span class="attr">type</span>=<span class="value">"text"</span> <span class="attr">class</span>=<span class="value">"form-control"</span> <span class="attr">id</span>=<span class="value">"inputFirstName"</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"col-md-6"</span>&gt;
+        &lt;<span class="tag">label</span> <span class="attr">for</span>=<span class="value">"inputLastName"</span> <span class="attr">class</span>=<span class="value">"form-label"</span>&gt;姓氏&lt;/<span class="tag">label</span>&gt;
+        &lt;<span class="tag">input</span> <span class="attr">type</span>=<span class="value">"text"</span> <span class="attr">class</span>=<span class="value">"form-control"</span> <span class="attr">id</span>=<span class="value">"inputLastName"</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+    
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"col-12"</span>&gt;
+        &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"form-check"</span>&gt;
+            &lt;<span class="tag">input</span> <span class="attr">class</span>=<span class="value">"form-check-input"</span> <span class="attr">type</span>=<span class="value">"checkbox"</span> <span class="attr">id</span>=<span class="value">"gridCheck"</span>&gt;
+            &lt;<span class="tag">label</span> <span class="attr">class</span>=<span class="value">"form-check-label"</span> <span class="attr">for</span>=<span class="value">"gridCheck"</span>&gt;
+                记住信息
+            &lt;/<span class="tag">label</span>&gt;
+        &lt;/<span class="tag">div</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+    
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"col-12"</span>&gt;
+        &lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"submit"</span> <span class="attr">class</span>=<span class="value">"btn btn-primary"</span>&gt;保存&lt;/<span class="tag">button</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">form</span>&gt;
+
+&lt;<span class="tag">form</span> <span class="attr">class</span>=<span class="value">"row row-cols-lg-auto g-3 align-items-center"</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"col-12"</span>&gt;
+        &lt;<span class="tag">label</span> <span class="attr">class</span>=<span class="value">"visually-hidden"</span> <span class="attr">for</span>=<span class="value">"inlineFormInputName"</span>&gt;用户名&lt;/<span class="tag">label</span>&gt;
+        &lt;<span class="tag">input</span> <span class="attr">type</span>=<span class="value">"text"</span> <span class="attr">class</span>=<span class="value">"form-control"</span> <span class="attr">id</span>=<span class="value">"inlineFormInputName"</span> <span class="attr">placeholder</span>=<span class="value">"用户名"</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+    
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"col-12"</span>&gt;
+        &lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"submit"</span> <span class="attr">class</span>=<span class="value">"btn btn-primary"</span>&gt;提交&lt;/<span class="tag">button</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">form</span>&gt;</code></pre>
+                            </div>
+
+                            <h5 class="mt-4">输入组</h5>
+                            <div class="example-container">
+                                <div class="mb-3">
+                                    <label for="basic-url" class="form-label">您的个人网站 URL</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"
+                                            id="basic-addon3">https://example.com/users/</span>
+                                        <input type="text" class="form-control" id="basic-url"
+                                            aria-describedby="basic-addon3">
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">带复选框的输入组</label>
+                                    <div class="input-group">
+                                        <div class="input-group-text">
+                                            <input class="form-check-input mt-0" type="checkbox" value=""
+                                                aria-label="勾选此项">
+                                        </div>
+                                        <input type="text" class="form-control" aria-label="文本输入与复选框">
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">带下拉菜单的输入组</label>
+                                    <div class="input-group">
+                                        <button class="btn btn-outline-secondary dropdown-toggle" type="button"
+                                            data-bs-toggle="dropdown" aria-expanded="false">选项</button>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#">选项 1</a></li>
+                                            <li><a class="dropdown-item" href="#">选项 2</a></li>
+                                            <li><a class="dropdown-item" href="#">选项 3</a></li>
+                                        </ul>
+                                        <input type="text" class="form-control" aria-label="文本输入与下拉菜单">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="form-label">带按钮的输入组</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" placeholder="搜索内容..." aria-label="搜索内容">
+                                        <button class="btn btn-outline-secondary" type="button">搜索</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="code-container mb-4">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"mb-3"</span>&gt;
+    &lt;<span class="tag">label</span> <span class="attr">for</span>=<span class="value">"basic-url"</span> <span class="attr">class</span>=<span class="value">"form-label"</span>&gt;您的个人网站 URL&lt;/<span class="tag">label</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"input-group"</span>&gt;
+        &lt;<span class="tag">span</span> <span class="attr">class</span>=<span class="value">"input-group-text"</span> <span class="attr">id</span>=<span class="value">"basic-addon3"</span>&gt;https://example.com/users/&lt;/<span class="tag">span</span>&gt;
+        &lt;<span class="tag">input</span> <span class="attr">type</span>=<span class="value">"text"</span> <span class="attr">class</span>=<span class="value">"form-control"</span> <span class="attr">id</span>=<span class="value">"basic-url"</span> <span class="attr">aria-describedby</span>=<span class="value">"basic-addon3"</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">div</span>&gt;
+
+&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"mb-3"</span>&gt;
+    &lt;<span class="tag">label</span> <span class="attr">class</span>=<span class="value">"form-label"</span>&gt;带按钮的输入组&lt;/<span class="tag">label</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"input-group"</span>&gt;
+        &lt;<span class="tag">input</span> <span class="attr">type</span>=<span class="value">"text"</span> <span class="attr">class</span>=<span class="value">"form-control"</span> <span class="attr">placeholder</span>=<span class="value">"搜索内容..."</span> <span class="attr">aria-label</span>=<span class="value">"搜索内容"</span>&gt;
+        &lt;<span class="tag">button</span> <span class="attr">class</span>=<span class="value">"btn btn-outline-secondary"</span> <span class="attr">type</span>=<span class="value">"button"</span>&gt;搜索&lt;/<span class="tag">button</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">div</span>&gt;</code></pre>
+                            </div>
+
+                            <h5 class="mt-4">表单验证</h5>
+                            <div class="example-container">
+                                <form class="row g-3 needs-validation" novalidate>
+                                    <div class="col-md-4">
+                                        <label for="validationCustom01" class="form-label">名字</label>
+                                        <input type="text" class="form-control" id="validationCustom01" value="张"
+                                            required>
+                                        <div class="valid-feedback">
+                                            看起来不错!
+                                        </div>
+                                        <div class="invalid-feedback">
+                                            请输入有效的名字。
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label for="validationCustom02" class="form-label">姓氏</label>
+                                        <input type="text" class="form-control" id="validationCustom02" value="三"
+                                            required>
+                                        <div class="valid-feedback">
+                                            看起来不错!
+                                        </div>
+                                        <div class="invalid-feedback">
+                                            请输入有效的姓氏。
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label for="validationCustomUsername" class="form-label">用户名</label>
+                                        <div class="input-group has-validation">
+                                            <span class="input-group-text" id="inputGroupPrepend">@</span>
+                                            <input type="text" class="form-control" id="validationCustomUsername"
+                                                aria-describedby="inputGroupPrepend" required>
+                                            <div class="invalid-feedback">
+                                                请选择一个用户名。
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label for="validationCustom03" class="form-label">城市</label>
+                                        <input type="text" class="form-control" id="validationCustom03" required>
+                                        <div class="invalid-feedback">
+                                            请提供有效的城市。
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label for="validationCustom04" class="form-label">省份</label>
+                                        <select class="form-select" id="validationCustom04" required>
+                                            <option selected disabled value="">选择...</option>
+                                            <option>北京</option>
+                                            <option>上海</option>
+                                            <option>广东</option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            请选择一个省份。
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label for="validationCustom05" class="form-label">邮编</label>
+                                        <input type="text" class="form-control" id="validationCustom05" required>
+                                        <div class="invalid-feedback">
+                                            请提供有效的邮编。
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" value="" id="invalidCheck"
+                                                required>
+                                            <label class="form-check-label" for="invalidCheck">
+                                                同意条款和条件
+                                            </label>
+                                            <div class="invalid-feedback">
+                                                您必须同意才能提交。
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <button class="btn btn-primary" type="submit">提交表单</button>
+                                    </div>
+                                </form>
+                            </div>
+
+                            <div class="code-container">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;<span class="tag">form</span> <span class="attr">class</span>=<span class="value">"row g-3 needs-validation"</span> <span class="attr">novalidate</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"col-md-4"</span>&gt;
+        &lt;<span class="tag">label</span> <span class="attr">for</span>=<span class="value">"validationCustom01"</span> <span class="attr">class</span>=<span class="value">"form-label"</span>&gt;名字&lt;/<span class="tag">label</span>&gt;
+        &lt;<span class="tag">input</span> <span class="attr">type</span>=<span class="value">"text"</span> <span class="attr">class</span>=<span class="value">"form-control"</span> <span class="attr">id</span>=<span class="value">"validationCustom01"</span> <span class="attr">value</span>=<span class="value">"张"</span> <span class="attr">required</span>&gt;
+        &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"valid-feedback"</span>&gt;
+            看起来不错!
+        &lt;/<span class="tag">div</span>&gt;
+        &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"invalid-feedback"</span>&gt;
+            请输入有效的名字。
+        &lt;/<span class="tag">div</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+    
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"col-12"</span>&gt;
+        &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"form-check"</span>&gt;
+            &lt;<span class="tag">input</span> <span class="attr">class</span>=<span class="value">"form-check-input"</span> <span class="attr">type</span>=<span class="value">"checkbox"</span> <span class="attr">value</span>=<span class="value">""</span> <span class="attr">id</span>=<span class="value">"invalidCheck"</span> <span class="attr">required</span>&gt;
+            &lt;<span class="tag">label</span> <span class="attr">class</span>=<span class="value">"form-check-label"</span> <span class="attr">for</span>=<span class="value">"invalidCheck"</span>&gt;
+                同意条款和条件
+            &lt;/<span class="tag">label</span>&gt;
+            &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"invalid-feedback"</span>&gt;
+                您必须同意才能提交。
+            &lt;/<span class="tag">div</span>&gt;
+        &lt;/<span class="tag">div</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+    
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"col-12"</span>&gt;
+        &lt;<span class="tag">button</span> <span class="attr">class</span>=<span class="value">"btn btn-primary"</span> <span class="attr">type</span>=<span class="value">"submit"</span>&gt;提交表单&lt;/<span class="tag">button</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">form</span>&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 导航 -->
+                <section id="navs" class="mb-5">
+                    <h2 class="mb-4">导航</h2>
+                    <div class="component-card">
+                        <div class="component-header">导航组件</div>
+                        <div class="component-body">
+                            <p>Bootstrap 5 提供了多种导航组件，包括基础导航、导航选项卡、导航栏等。</p>
+
+                            <h5 class="mt-4">基础导航</h5>
+                            <div class="example-container">
+                                <ul class="nav mb-3">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" aria-current="page" href="#">活动链接</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#">链接</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#">链接</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link disabled">禁用链接</a>
+                                    </li>
+                                </ul>
+
+                                <nav class="nav">
+                                    <a class="nav-link active" aria-current="page" href="#">活动链接</a>
+                                    <a class="nav-link" href="#">链接</a>
+                                    <a class="nav-link" href="#">链接</a>
+                                    <a class="nav-link disabled">禁用链接</a>
+                                </nav>
+                            </div>
+
+                            <div class="code-container mb-4">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;<span class="tag">ul</span> <span class="attr">class</span>=<span class="value">"nav"</span>&gt;
+    &lt;<span class="tag">li</span> <span class="attr">class</span>=<span class="value">"nav-item"</span>&gt;
+        &lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"nav-link active"</span> <span class="attr">aria-current</span>=<span class="value">"page"</span> <span class="attr">href</span>=<span class="value">"#"</span>&gt;活动链接&lt;/<span class="tag">a</span>&gt;
+    &lt;/<span class="tag">li</span>&gt;
+    &lt;<span class="tag">li</span> <span class="attr">class</span>=<span class="value">"nav-item"</span>&gt;
+        &lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"nav-link"</span> <span class="attr">href</span>=<span class="value">"#"</span>&gt;链接&lt;/<span class="tag">a</span>&gt;
+    &lt;/<span class="tag">li</span>&gt;
+    &lt;<span class="tag">li</span> <span class="attr">class</span>=<span class="value">"nav-item"</span>&gt;
+        &lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"nav-link"</span> <span class="attr">href</span>=<span class="value">"#"</span>&gt;链接&lt;/<span class="tag">a</span>&gt;
+    &lt;/<span class="tag">li</span>&gt;
+    &lt;<span class="tag">li</span> <span class="attr">class</span>=<span class="value">"nav-item"</span>&gt;
+        &lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"nav-link disabled"</span>&gt;禁用链接&lt;/<span class="tag">a</span>&gt;
+    &lt;/<span class="tag">li</span>&gt;
+&lt;/<span class="tag">ul</span>&gt;</code></pre>
+                            </div>
+
+                            <h5 class="mt-4">导航选项卡</h5>
+                            <div class="example-container">
+                                <ul class="nav nav-tabs mb-3">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" aria-current="page" href="#">首页</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#">个人资料</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#">联系</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link disabled">禁用</a>
+                                    </li>
+                                </ul>
+
+                                <ul class="nav nav-pills mb-3">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" aria-current="page" href="#">首页</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#">个人资料</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#">联系</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link disabled">禁用</a>
+                                    </li>
+                                </ul>
+
+                                <ul class="nav nav-pills nav-fill">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" aria-current="page" href="#">宽链接</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#">更宽的链接</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#">链接</a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="code-container mb-4">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;<span class="tag">ul</span> <span class="attr">class</span>=<span class="value">"nav nav-tabs"</span>&gt;
+    &lt;<span class="tag">li</span> <span class="attr">class</span>=<span class="value">"nav-item"</span>&gt;
+        &lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"nav-link active"</span> <span class="attr">aria-current</span>=<span class="value">"page"</span> <span class="attr">href</span>=<span class="value">"#"</span>&gt;首页&lt;/<span class="tag">a</span>&gt;
+    &lt;/<span class="tag">li</span>&gt;
+    &lt;<span class="tag">li</span> <span class="attr">class</span>=<span class="value">"nav-item"</span>&gt;
+        &lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"nav-link"</span> <span class="attr">href</span>=<span class="value">"#"</span>&gt;个人资料&lt;/<span class="tag">a</span>&gt;
+    &lt;/<span class="tag">li</span>&gt;
+    &lt;<span class="tag">li</span> <span class="attr">class</span>=<span class="value">"nav-item"</span>&gt;
+        &lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"nav-link"</span> <span class="attr">href</span>=<span class="value">"#"</span>&gt;联系&lt;/<span class="tag">a</span>&gt;
+    &lt;/<span class="tag">li</span>&gt;
+&lt;/<span class="tag">ul</span>&gt;
+
+&lt;<span class="tag">ul</span> <span class="attr">class</span>=<span class="value">"nav nav-pills"</span>&gt;
+    &lt;<span class="tag">li</span> <span class="attr">class</span>=<span class="value">"nav-item"</span>&gt;
+        &lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"nav-link active"</span> <span class="attr">aria-current</span>=<span class="value">"page"</span> <span class="attr">href</span>=<span class="value">"#"</span>&gt;首页&lt;/<span class="tag">a</span>&gt;
+    &lt;/<span class="tag">li</span>&gt;
+    &lt;<span class="tag">li</span> <span class="attr">class</span>=<span class="value">"nav-item"</span>&gt;
+        &lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"nav-link"</span> <span class="attr">href</span>=<span class="value">"#"</span>&gt;个人资料&lt;/<span class="tag">a</span>&gt;
+    &lt;/<span class="tag">li</span>&gt;
+    &lt;<span class="tag">li</span> <span class="attr">class</span>=<span class="value">"nav-item"</span>&gt;
+        &lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"nav-link"</span> <span class="attr">href</span>=<span class="value">"#"</span>&gt;联系&lt;/<span class="tag">a</span>&gt;
+    &lt;/<span class="tag">li</span>&gt;
+&lt;/<span class="tag">ul</span>&gt;</code></pre>
+                            </div>
+
+                            <h5 class="mt-4">带有下拉菜单的导航</h5>
+                            <div class="example-container">
+                                <ul class="nav nav-tabs">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" aria-current="page" href="#">首页</a>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#"
+                                            role="button" aria-expanded="false">下拉菜单</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#">操作</a></li>
+                                            <li><a class="dropdown-item" href="#">另一个操作</a></li>
+                                            <li><a class="dropdown-item" href="#">其他操作</a></li>
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
+                                            <li><a class="dropdown-item" href="#">分隔链接</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#">链接</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link disabled">禁用</a>
+                                    </li>
+                                </ul>
+
+                                <hr class="my-4">
+
+                                <ul class="nav nav-pills">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" aria-current="page" href="#">首页</a>
+                                    </li>
+                                    <li class="nav-item dropdown">
+                                        <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#"
+                                            role="button" aria-expanded="false">下拉菜单</a>
+                                        <ul class="dropdown-menu">
+                                            <li><a class="dropdown-item" href="#">操作</a></li>
+                                            <li><a class="dropdown-item" href="#">另一个操作</a></li>
+                                            <li><a class="dropdown-item" href="#">其他操作</a></li>
+                                            <li>
+                                                <hr class="dropdown-divider">
+                                            </li>
+                                            <li><a class="dropdown-item" href="#">分隔链接</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" href="#">链接</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link disabled">禁用</a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <div class="code-container mb-4">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;<span class="tag">ul</span> <span class="attr">class</span>=<span class="value">"nav nav-tabs"</span>&gt;
+    &lt;<span class="tag">li</span> <span class="attr">class</span>=<span class="value">"nav-item"</span>&gt;
+        &lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"nav-link active"</span> <span class="attr">aria-current</span>=<span class="value">"page"</span> <span class="attr">href</span>=<span class="value">"#"</span>&gt;首页&lt;/<span class="tag">a</span>&gt;
+    &lt;/<span class="tag">li</span>&gt;
+    &lt;<span class="tag">li</span> <span class="attr">class</span>=<span class="value">"nav-item dropdown"</span>&gt;
+        &lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"nav-link dropdown-toggle"</span> <span class="attr">data-bs-toggle</span>=<span class="value">"dropdown"</span> <span class="attr">href</span>=<span class="value">"#"</span> <span class="attr">role</span>=<span class="value">"button"</span> <span class="attr">aria-expanded</span>=<span class="value">"false"</span>&gt;下拉菜单&lt;/<span class="tag">a</span>&gt;
+        &lt;<span class="tag">ul</span> <span class="attr">class</span>=<span class="value">"dropdown-menu"</span>&gt;
+            &lt;<span class="tag">li</span>&gt;&lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"dropdown-item"</span> <span class="attr">href</span>=<span class="value">"#"</span>&gt;操作&lt;/<span class="tag">a</span>&gt;&lt;/<span class="tag">li</span>&gt;
+            &lt;<span class="tag">li</span>&gt;&lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"dropdown-item"</span> <span class="attr">href</span>=<span class="value">"#"</span>&gt;另一个操作&lt;/<span class="tag">a</span>&gt;&lt;/<span class="tag">li</span>&gt;
+            &lt;<span class="tag">li</span>&gt;&lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"dropdown-item"</span> <span class="attr">href</span>=<span class="value">"#"</span>&gt;其他操作&lt;/<span class="tag">a</span>&gt;&lt;/<span class="tag">li</span>&gt;
+            &lt;<span class="tag">li</span>&gt;&lt;<span class="tag">hr</span> <span class="attr">class</span>=<span class="value">"dropdown-divider"</span>&gt;&lt;/<span class="tag">li</span>&gt;
+            &lt;<span class="tag">li</span>&gt;&lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"dropdown-item"</span> <span class="attr">href</span>=<span class="value">"#"</span>&gt;分隔链接&lt;/<span class="tag">a</span>&gt;&lt;/<span class="tag">li</span>&gt;
+        &lt;/<span class="tag">ul</span>&gt;
+    &lt;/<span class="tag">li</span>&gt;
+    &lt;<span class="tag">li</span> <span class="attr">class</span>=<span class="value">"nav-item"</span>&gt;
+        &lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"nav-link"</span> <span class="attr">href</span>=<span class="value">"#"</span>&gt;链接&lt;/<span class="tag">a</span>&gt;
+    &lt;/<span class="tag">li</span>&gt;
+&lt;/<span class="tag">ul</span>&gt;</code></pre>
+                            </div>
+
+                            <h5 class="mt-4">导航栏</h5>
+                            <div class="example-container">
+                                <nav class="navbar navbar-expand-lg navbar-light bg-light mb-3">
+                                    <div class="container-fluid">
+                                        <a class="navbar-brand" href="#">导航栏</a>
+                                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup"
+                                            aria-expanded="false" aria-label="切换导航">
+                                            <span class="navbar-toggler-icon"></span>
+                                        </button>
+                                        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                                            <div class="navbar-nav">
+                                                <a class="nav-link active" aria-current="page" href="#">首页</a>
+                                                <a class="nav-link" href="#">功能</a>
+                                                <a class="nav-link" href="#">定价</a>
+                                                <a class="nav-link disabled">禁用</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </nav>
+
+                                <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+                                    <div class="container-fluid">
+                                        <a class="navbar-brand" href="#">
+                                            <i class="bi bi-bootstrap-fill"></i> Bootstrap
+                                        </a>
+                                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                                            data-bs-target="#navbarDark" aria-controls="navbarDark"
+                                            aria-expanded="false" aria-label="切换导航">
+                                            <span class="navbar-toggler-icon"></span>
+                                        </button>
+                                        <div class="collapse navbar-collapse" id="navbarDark">
+                                            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                                                <li class="nav-item">
+                                                    <a class="nav-link active" aria-current="page" href="#">首页</a>
+                                                </li>
+                                                <li class="nav-item">
+                                                    <a class="nav-link" href="#">链接</a>
+                                                </li>
+                                                <li class="nav-item dropdown">
+                                                    <a class="nav-link dropdown-toggle" href="#" id="navbarDarkDropdown"
+                                                        role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                                        下拉菜单
+                                                    </a>
+                                                    <ul class="dropdown-menu dropdown-menu-dark"
+                                                        aria-labelledby="navbarDarkDropdown">
+                                                        <li><a class="dropdown-item" href="#">操作</a></li>
+                                                        <li><a class="dropdown-item" href="#">另一个操作</a></li>
+                                                        <li>
+                                                            <hr class="dropdown-divider">
+                                                        </li>
+                                                        <li><a class="dropdown-item" href="#">其他操作</a></li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                            <form class="d-flex">
+                                                <input class="form-control me-2" type="search" placeholder="搜索"
+                                                    aria-label="搜索">
+                                                <button class="btn btn-outline-light" type="submit">搜索</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </nav>
+                            </div>
+
+                            <div class="code-container">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;<span class="tag">nav</span> <span class="attr">class</span>=<span class="value">"navbar navbar-expand-lg navbar-light bg-light"</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"container-fluid"</span>&gt;
+        &lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"navbar-brand"</span> <span class="attr">href</span>=<span class="value">"#"</span>&gt;导航栏&lt;/<span class="tag">a</span>&gt;
+        &lt;<span class="tag">button</span> <span class="attr">class</span>=<span class="value">"navbar-toggler"</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">data-bs-toggle</span>=<span class="value">"collapse"</span> <span class="attr">data-bs-target</span>=<span class="value">"#navbarNavAltMarkup"</span> <span class="attr">aria-controls</span>=<span class="value">"navbarNavAltMarkup"</span> <span class="attr">aria-expanded</span>=<span class="value">"false"</span> <span class="attr">aria-label</span>=<span class="value">"切换导航"</span>&gt;
+            &lt;<span class="tag">span</span> <span class="attr">class</span>=<span class="value">"navbar-toggler-icon"</span>&gt;&lt;/<span class="tag">span</span>&gt;
+        &lt;/<span class="tag">button</span>&gt;
+        &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"collapse navbar-collapse"</span> <span class="attr">id</span>=<span class="value">"navbarNavAltMarkup"</span>&gt;
+            &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"navbar-nav"</span>&gt;
+                &lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"nav-link active"</span> <span class="attr">aria-current</span>=<span class="value">"page"</span> <span class="attr">href</span>=<span class="value">"#"</span>&gt;首页&lt;/<span class="tag">a</span>&gt;
+                &lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"nav-link"</span> <span class="attr">href</span>=<span class="value">"#"</span>&gt;功能&lt;/<span class="tag">a</span>&gt;
+                &lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"nav-link"</span> <span class="attr">href</span>=<span class="value">"#"</span>&gt;定价&lt;/<span class="tag">a</span>&gt;
+                &lt;<span class="tag">a</span> <span class="attr">class</span>=<span class="value">"nav-link disabled"</span>&gt;禁用&lt;/<span class="tag">a</span>&gt;
+            &lt;/<span class="tag">div</span>&gt;
+        &lt;/<span class="tag">div</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">nav</span>&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 警告框 -->
+                <section id="alerts" class="mb-5">
+                    <h2 class="mb-4">警告框</h2>
+                    <div class="component-card">
+                        <div class="component-header">警告提示组件</div>
+                        <div class="component-body">
+                            <p>警告框为用户提供上下文反馈消息，用于典型的用户操作，包含多种变体和可选的关闭按钮。</p>
+
+                            <h5 class="mt-4">基础警告框</h5>
+                            <div class="example-container">
+                                <div class="alert alert-primary" role="alert">
+                                    这是一个主要警告框 — 请查看！
+                                </div>
+                                <div class="alert alert-secondary" role="alert">
+                                    这是一个次要警告框 — 请查看！
+                                </div>
+                                <div class="alert alert-success" role="alert">
+                                    这是一个成功警告框 — 请查看！
+                                </div>
+                                <div class="alert alert-danger" role="alert">
+                                    这是一个危险警告框 — 请查看！
+                                </div>
+                                <div class="alert alert-warning" role="alert">
+                                    这是一个警告警告框 — 请查看！
+                                </div>
+                                <div class="alert alert-info" role="alert">
+                                    这是一个信息警告框 — 请查看！
+                                </div>
+                                <div class="alert alert-light" role="alert">
+                                    这是一个浅色警告框 — 请查看！
+                                </div>
+                                <div class="alert alert-dark" role="alert">
+                                    这是一个深色警告框 — 请查看！
+                                </div>
+                            </div>
+
+                            <div class="code-container mb-4">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"alert alert-primary"</span> <span class="attr">role</span>=<span class="value">"alert"</span>&gt;
+    这是一个主要警告框 — 请查看！
+&lt;/<span class="tag">div</span>&gt;
+&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"alert alert-secondary"</span> <span class="attr">role</span>=<span class="value">"alert"</span>&gt;
+    这是一个次要警告框 — 请查看！
+&lt;/<span class="tag">div</span>&gt;
+&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"alert alert-success"</span> <span class="attr">role</span>=<span class="value">"alert"</span>&gt;
+    这是一个成功警告框 — 请查看！
+&lt;/<span class="tag">div</span>&gt;
+&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"alert alert-danger"</span> <span class="attr">role</span>=<span class="value">"alert"</span>&gt;
+    这是一个危险警告框 — 请查看！
+&lt;/<span class="tag">div</span>&gt;</code></pre>
+                            </div>
+
+                            <h5 class="mt-4">带链接的警告框</h5>
+                            <div class="example-container">
+                                <div class="alert alert-primary" role="alert">
+                                    这是一个带 <a href="#" class="alert-link">示例链接</a> 的主要警告框。点击链接查看。
+                                </div>
+                                <div class="alert alert-success" role="alert">
+                                    这是一个带 <a href="#" class="alert-link">示例链接</a> 的成功警告框。点击链接查看。
+                                </div>
+                                <div class="alert alert-danger" role="alert">
+                                    这是一个带 <a href="#" class="alert-link">示例链接</a> 的危险警告框。点击链接查看。
+                                </div>
+                            </div>
+
+                            <div class="code-container mb-4">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"alert alert-primary"</span> <span class="attr">role</span>=<span class="value">"alert"</span>&gt;
+    这是一个带 &lt;<span class="tag">a</span> <span class="attr">href</span>=<span class="value">"#"</span> <span class="attr">class</span>=<span class="value">"alert-link"</span>&gt;示例链接&lt;/<span class="tag">a</span>&gt; 的主要警告框。点击链接查看。
+&lt;/<span class="tag">div</span>&gt;
+&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"alert alert-success"</span> <span class="attr">role</span>=<span class="value">"alert"</span>&gt;
+    这是一个带 &lt;<span class="tag">a</span> <span class="attr">href</span>=<span class="value">"#"</span> <span class="attr">class</span>=<span class="value">"alert-link"</span>&gt;示例链接&lt;/<span class="tag">a</span>&gt; 的成功警告框。点击链接查看。
+&lt;/<span class="tag">div</span>&gt;</code></pre>
+                            </div>
+
+                            <h5 class="mt-4">带关闭按钮的警告框</h5>
+                            <div class="example-container">
+                                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                    <strong>警告!</strong> 您应该仔细阅读此消息。
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                        aria-label="关闭"></button>
+                                </div>
+
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <strong>成功!</strong> 您的操作已成功完成。
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                        aria-label="关闭"></button>
+                                </div>
+
+                                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                                    <strong>错误!</strong> 操作过程中出现问题。
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert"
+                                        aria-label="关闭"></button>
+                                </div>
+                            </div>
+
+                            <div class="code-container mb-4">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"alert alert-warning alert-dismissible fade show"</span> <span class="attr">role</span>=<span class="value">"alert"</span>&gt;
+    &lt;<span class="tag">strong</span>&gt;警告!&lt;/<span class="tag">strong</span>&gt; 您应该仔细阅读此消息。
+    &lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">class</span>=<span class="value">"btn-close"</span> <span class="attr">data-bs-dismiss</span>=<span class="value">"alert"</span> <span class="attr">aria-label</span>=<span class="value">"关闭"</span>&gt;&lt;/<span class="tag">button</span>&gt;
+&lt;/<span class="tag">div</span>&gt;
+
+&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"alert alert-success alert-dismissible fade show"</span> <span class="attr">role</span>=<span class="value">"alert"</span>&gt;
+    &lt;<span class="tag">strong</span>&gt;成功!&lt;/<span class="tag">strong</span>&gt; 您的操作已成功完成。
+    &lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">class</span>=<span class="value">"btn-close"</span> <span class="attr">data-bs-dismiss</span>=<span class="value">"alert"</span> <span class="attr">aria-label</span>=<span class="value">"关闭"</span>&gt;&lt;/<span class="tag">button</span>&gt;
+&lt;/<span class="tag">div</span>&gt;</code></pre>
+                            </div>
+
+                            <h5 class="mt-4">带图标的警告框</h5>
+                            <div class="example-container">
+                                <div class="alert alert-primary d-flex align-items-center" role="alert">
+                                    <i class="bi bi-info-circle-fill flex-shrink-0 me-2"></i>
+                                    <div>
+                                        带图标的主要警告框示例文本。
+                                    </div>
+                                </div>
+
+                                <div class="alert alert-success d-flex align-items-center" role="alert">
+                                    <i class="bi bi-check-circle-fill flex-shrink-0 me-2"></i>
+                                    <div>
+                                        带图标的成功警告框示例文本。
+                                    </div>
+                                </div>
+
+                                <div class="alert alert-warning d-flex align-items-center" role="alert">
+                                    <i class="bi bi-exclamation-triangle-fill flex-shrink-0 me-2"></i>
+                                    <div>
+                                        带图标的警告警告框示例文本。
+                                    </div>
+                                </div>
+
+                                <div class="alert alert-danger d-flex align-items-center" role="alert">
+                                    <i class="bi bi-x-circle-fill flex-shrink-0 me-2"></i>
+                                    <div>
+                                        带图标的危险警告框示例文本。
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="code-container">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"alert alert-primary d-flex align-items-center"</span> <span class="attr">role</span>=<span class="value">"alert"</span>&gt;
+    &lt;<span class="tag">i</span> <span class="attr">class</span>=<span class="value">"bi bi-info-circle-fill flex-shrink-0 me-2"</span>&gt;&lt;/<span class="tag">i</span>&gt;
+    &lt;<span class="tag">div</span>&gt;
+        带图标的主要警告框示例文本。
+    &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">div</span>&gt;
+
+&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"alert alert-success d-flex align-items-center"</span> <span class="attr">role</span>=<span class="value">"alert"</span>&gt;
+    &lt;<span class="tag">i</span> <span class="attr">class</span>=<span class="value">"bi bi-check-circle-fill flex-shrink-0 me-2"</span>&gt;&lt;/<span class="tag">i</span>&gt;
+    &lt;<span class="tag">div</span>&gt;
+        带图标的成功警告框示例文本。
+    &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">div</span>&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 模态框 -->
+                <section id="modals" class="mb-5">
+                    <h2 class="mb-4">模态框</h2>
+                    <div class="component-card">
+                        <div class="component-header">模态对话框</div>
+                        <div class="component-body">
+                            <p>模态框是覆盖在父页面上的对话框，用于显示重要信息、表单或交互内容，需要用户交互才能关闭。</p>
+
+                            <h5 class="mt-4">基础模态框</h5>
+                            <div class="example-container">
+                                <!-- 触发按钮 -->
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#exampleModal">
+                                    启动演示模态框
+                                </button>
+
+                                <!-- 模态框 -->
+                                <div class="modal fade" id="exampleModal" tabindex="-1"
+                                    aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="exampleModalLabel">模态框标题</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                    aria-label="关闭"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                这是一个基础模态框示例。模态框是一个覆盖在父页面上的对话框，用于显示重要信息或需要用户交互的内容。
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary"
+                                                    data-bs-dismiss="modal">关闭</button>
+                                                <button type="button" class="btn btn-primary">保存更改</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="code-container mb-4">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;<span class="tag">!-- 触发按钮 --</span>&gt;
+&lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">class</span>=<span class="value">"btn btn-primary"</span> <span class="attr">data-bs-toggle</span>=<span class="value">"modal"</span> <span class="attr">data-bs-target</span>=<span class="value">"#exampleModal"</span>&gt;
+    启动演示模态框
+&lt;/<span class="tag">button</span>&gt;
+
+&lt;<span class="tag">!-- 模态框 --</span>&gt;
+&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal fade"</span> <span class="attr">id</span>=<span class="value">"exampleModal"</span> <span class="attr">tabindex</span>=<span class="value">"-1"</span> <span class="attr">aria-labelledby</span>=<span class="value">"exampleModalLabel"</span> <span class="attr">aria-hidden</span>=<span class="value">"true"</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-dialog"</span>&gt;
+        &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-content"</span>&gt;
+            &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-header"</span>&gt;
+                &lt;<span class="tag">h5</span> <span class="attr">class</span>=<span class="value">"modal-title"</span> <span class="attr">id</span>=<span class="value">"exampleModalLabel"</span>&gt;模态框标题&lt;/<span class="tag">h5</span>&gt;
+                &lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">class</span>=<span class="value">"btn-close"</span> <span class="attr">data-bs-dismiss</span>=<span class="value">"modal"</span> <span class="attr">aria-label</span>=<span class="value">"关闭"</span>&gt;&lt;/<span class="tag">button</span>&gt;
+            &lt;/<span class="tag">div</span>&gt;
+            &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-body"</span>&gt;
+                这是一个基础模态框示例。
+            &lt;/<span class="tag">div</span>&gt;
+            &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-footer"</span>&gt;
+                &lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">class</span>=<span class="value">"btn btn-secondary"</span> <span class="attr">data-bs-dismiss</span>=<span class="value">"modal"</span>&gt;关闭&lt;/<span class="tag">button</span>&gt;
+                &lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">class</span>=<span class="value">"btn btn-primary"</span>&gt;保存更改&lt;/<span class="tag">button</span>&gt;
+            &lt;/<span class="tag">div</span>&gt;
+        &lt;/<span class="tag">div</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">div</span>&gt;</code></pre>
+                            </div>
+
+                            <h5 class="mt-4">不同尺寸的模态框</h5>
+                            <div class="example-container">
+                                <!-- 小尺寸模态框 -->
+                                <button type="button" class="btn btn-primary me-2" data-bs-toggle="modal"
+                                    data-bs-target="#smallModal">
+                                    小尺寸模态框
+                                </button>
+
+                                <!-- 大尺寸模态框 -->
+                                <button type="button" class="btn btn-primary me-2" data-bs-toggle="modal"
+                                    data-bs-target="#largeModal">
+                                    大尺寸模态框
+                                </button>
+
+                                <!-- 超大尺寸模态框 -->
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#extraLargeModal">
+                                    超大尺寸模态框
+                                </button>
+
+                                <!-- 小尺寸模态框内容 -->
+                                <div class="modal fade" id="smallModal" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog modal-sm">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">小尺寸模态框</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                    aria-label="关闭"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                这是一个小尺寸的模态框。
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 大尺寸模态框内容 -->
+                                <div class="modal fade" id="largeModal" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog modal-lg">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">大尺寸模态框</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                    aria-label="关闭"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                这是一个大尺寸的模态框，适合显示更多内容。
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 超大尺寸模态框内容 -->
+                                <div class="modal fade" id="extraLargeModal" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog modal-xl">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">超大尺寸模态框</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                    aria-label="关闭"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                这是一个超大尺寸的模态框，适合显示大量内容。
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="code-container mb-4">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;<span class="tag">!-- 小尺寸模态框 --</span>&gt;
+&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal fade"</span> <span class="attr">id</span>=<span class="value">"smallModal"</span> <span class="attr">tabindex</span>=<span class="value">"-1"</span> <span class="attr">aria-hidden</span>=<span class="value">"true"</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-dialog modal-sm"</span>&gt;
+        &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-content"</span>&gt;
+            &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-header"</span>&gt;
+                &lt;<span class="tag">h5</span> <span class="attr">class</span>=<span class="value">"modal-title"</span>&gt;小尺寸模态框&lt;/<span class="tag">h5</span>&gt;
+                &lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">class</span>=<span class="value">"btn-close"</span> <span class="attr">data-bs-dismiss</span>=<span class="value">"modal"</span> <span class="attr">aria-label</span>=<span class="value">"关闭"</span>&gt;&lt;/<span class="tag">button</span>&gt;
+            &lt;/<span class="tag">div</span>&gt;
+            &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-body"</span>&gt;
+                这是一个小尺寸的模态框。
+            &lt;/<span class="tag">div</span>&gt;
+        &lt;/<span class="tag">div</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">div</span>&gt;
+
+&lt;<span class="tag">!-- 大尺寸模态框 --</span>&gt;
+&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal fade"</span> <span class="attr">id</span>=<span class="value">"largeModal"</span> <span class="attr">tabindex</span>=<span class="value">"-1"</span> <span class="attr">aria-hidden</span>=<span class="value">"true"</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-dialog modal-lg"</span>&gt;
+        &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-content"</span>&gt;
+            &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-header"</span>&gt;
+                &lt;<span class="tag">h5</span> <span class="attr">class</span>=<span class="value">"modal-title"</span>&gt;大尺寸模态框&lt;/<span class="tag">h5</span>&gt;
+                &lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">class</span>=<span class="value">"btn-close"</span> <span class="attr">data-bs-dismiss</span>=<span class="value">"modal"</span> <span class="attr">aria-label</span>=<span class="value">"关闭"</span>&gt;&lt;/<span class="tag">button</span>&gt;
+            &lt;/<span class="tag">div</span>&gt;
+            &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-body"</span>&gt;
+                这是一个大尺寸的模态框。
+            &lt;/<span class="tag">div</span>&gt;
+        &lt;/<span class="tag">div</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">div</span>&gt;</code></pre>
+                            </div>
+
+                            <h5 class="mt-4">带表单的模态框</h5>
+                            <div class="example-container">
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#formModal">
+                                    带表单的模态框
+                                </button>
+
+                                <!-- 带表单的模态框 -->
+                                <div class="modal fade" id="formModal" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">登录表单</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                    aria-label="关闭"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <form>
+                                                    <div class="mb-3">
+                                                        <label for="loginEmail" class="form-label">邮箱地址</label>
+                                                        <input type="email" class="form-control" id="loginEmail"
+                                                            placeholder="name@example.com">
+                                                    </div>
+                                                    <div class="mb-3">
+                                                        <label for="loginPassword" class="form-label">密码</label>
+                                                        <input type="password" class="form-control" id="loginPassword">
+                                                    </div>
+                                                    <div class="mb-3 form-check">
+                                                        <input type="checkbox" class="form-check-input" id="rememberMe">
+                                                        <label class="form-check-label" for="rememberMe">记住我</label>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary"
+                                                    data-bs-dismiss="modal">取消</button>
+                                                <button type="button" class="btn btn-primary">登录</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="code-container mb-4">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal fade"</span> <span class="attr">id</span>=<span class="value">"formModal"</span> <span class="attr">tabindex</span>=<span class="value">"-1"</span> <span class="attr">aria-hidden</span>=<span class="value">"true"</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-dialog"</span>&gt;
+        &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-content"</span>&gt;
+            &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-header"</span>&gt;
+                &lt;<span class="tag">h5</span> <span class="attr">class</span>=<span class="value">"modal-title"</span>&gt;登录表单&lt;/<span class="tag">h5</span>&gt;
+                &lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">class</span>=<span class="value">"btn-close"</span> <span class="attr">data-bs-dismiss</span>=<span class="value">"modal"</span> <span class="attr">aria-label</span>=<span class="value">"关闭"</span>&gt;&lt;/<span class="tag">button</span>&gt;
+            &lt;/<span class="tag">div</span>&gt;
+            &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-body"</span>&gt;
+                &lt;<span class="tag">form</span>&gt;
+                    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"mb-3"</span>&gt;
+                        &lt;<span class="tag">label</span> <span class="attr">for</span>=<span class="value">"loginEmail"</span> <span class="attr">class</span>=<span class="value">"form-label"</span>&gt;邮箱地址&lt;/<span class="tag">label</span>&gt;
+                        &lt;<span class="tag">input</span> <span class="attr">type</span>=<span class="value">"email"</span> <span class="attr">class</span>=<span class="value">"form-control"</span> <span class="attr">id</span>=<span class="value">"loginEmail"</span> <span class="attr">placeholder</span>=<span class="value">"name@example.com"</span>&gt;
+                    &lt;/<span class="tag">div</span>&gt;
+                    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"mb-3"</span>&gt;
+                        &lt;<span class="tag">label</span> <span class="attr">for</span>=<span class="value">"loginPassword"</span> <span class="attr">class</span>=<span class="value">"form-label"</span>&gt;密码&lt;/<span class="tag">label</span>&gt;
+                        &lt;<span class="tag">input</span> <span class="attr">type</span>=<span class="value">"password"</span> <span class="attr">class</span>=<span class="value">"form-control"</span> <span class="attr">id</span>=<span class="value">"loginPassword"</span>&gt;
+                    &lt;/<span class="tag">div</span>&gt;
+                &lt;/<span class="tag">form</span>&gt;
+            &lt;/<span class="tag">div</span>&gt;
+            &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-footer"</span>&gt;
+                &lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">class</span>=<span class="value">"btn btn-secondary"</span> <span class="attr">data-bs-dismiss</span>=<span class="value">"modal"</span>&gt;取消&lt;/<span class="tag">button</span>&gt;
+                &lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">class</span>=<span class="value">"btn btn-primary"</span>&gt;登录&lt;/<span class="tag">button</span>&gt;
+            &lt;/<span class="tag">div</span>&gt;
+        &lt;/<span class="tag">div</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">div</span>&gt;</code></pre>
+                            </div>
+
+                            <h5 class="mt-4">垂直居中和滚动模态框</h5>
+                            <div class="example-container">
+                                <button type="button" class="btn btn-primary me-2" data-bs-toggle="modal"
+                                    data-bs-target="#verticalModal">
+                                    垂直居中模态框
+                                </button>
+
+                                <button type="button" class="btn btn-primary" data-bs-toggle="modal"
+                                    data-bs-target="#scrollableModal">
+                                    可滚动模态框
+                                </button>
+
+                                <!-- 垂直居中模态框 -->
+                                <div class="modal fade" id="verticalModal" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">垂直居中模态框</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                    aria-label="关闭"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                这个模态框在屏幕上垂直居中显示。
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary"
+                                                    data-bs-dismiss="modal">关闭</button>
+                                                <button type="button" class="btn btn-primary">确定</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 可滚动模态框 -->
+                                <div class="modal fade" id="scrollableModal" tabindex="-1" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-scrollable">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">可滚动模态框</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                                    aria-label="关闭"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <h6>第一部分</h6>
+                                                <p>这是一个可滚动的模态框示例。当内容太长时，您可以在模态框内滚动查看内容。</p>
+
+                                                <h6>第二部分</h6>
+                                                <p>这是另一段内容，用于展示模态框的滚动功能。</p>
+
+                                                <h6>第三部分</h6>
+                                                <p>继续添加更多内容，使模态框高度增加，从而激活滚动功能。</p>
+
+                                                <h6>第四部分</h6>
+                                                <p>更多内容，更多滚动。您可以继续添加更多段落和标题。</p>
+
+                                                <h6>第五部分</h6>
+                                                <p>这是最后一部分内容。当模态框内容超过视口高度时，会自动出现滚动条。</p>
+
+                                                <h6>第六部分</h6>
+                                                <p>额外内容，确保模态框足够高以触发滚动。</p>
+
+                                                <h6>第七部分</h6>
+                                                <p>最后的内容，现在您应该可以看到滚动条了。</p>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary"
+                                                    data-bs-dismiss="modal">关闭</button>
+                                                <button type="button" class="btn btn-primary">确定</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="code-container">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre class="code-block"><code>&lt;<span class="tag">!-- 垂直居中模态框 --</span>&gt;
+&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal fade"</span> <span class="attr">id</span>=<span class="value">"verticalModal"</span> <span class="attr">tabindex</span>=<span class="value">"-1"</span> <span class="attr">aria-hidden</span>=<span class="value">"true"</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-dialog modal-dialog-centered"</span>&gt;
+        &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-content"</span>&gt;
+            &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-header"</span>&gt;
+                &lt;<span class="tag">h5</span> <span class="attr">class</span>=<span class="value">"modal-title"</span>&gt;垂直居中模态框&lt;/<span class="tag">h5</span>&gt;
+                &lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">class</span>=<span class="value">"btn-close"</span> <span class="attr">data-bs-dismiss</span>=<span class="value">"modal"</span> <span class="attr">aria-label</span>=<span class="value">"关闭"</span>&gt;&lt;/<span class="tag">button</span>&gt;
+            &lt;/<span class="tag">div</span>&gt;
+            &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-body"</span>&gt;
+                这个模态框在屏幕上垂直居中显示。
+            &lt;/<span class="tag">div</span>&gt;
+        &lt;/<span class="tag">div</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">div</span>&gt;
+
+&lt;<span class="tag">!-- 可滚动模态框 --</span>&gt;
+&lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal fade"</span> <span class="attr">id</span>=<span class="value">"scrollableModal"</span> <span class="attr">tabindex</span>=<span class="value">"-1"</span> <span class="attr">aria-hidden</span>=<span class="value">"true"</span>&gt;
+    &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-dialog modal-dialog-scrollable"</span>&gt;
+        &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-content"</span>&gt;
+            &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-header"</span>&gt;
+                &lt;<span class="tag">h5</span> <span class="attr">class</span>=<span class="value">"modal-title"</span>&gt;可滚动模态框&lt;/<span class="tag">h5</span>&gt;
+                &lt;<span class="tag">button</span> <span class="attr">type</span>=<span class="value">"button"</span> <span class="attr">class</span>=<span class="value">"btn-close"</span> <span class="attr">data-bs-dismiss</span>=<span class="value">"modal"</span> <span class="attr">aria-label</span>=<span class="value">"关闭"</span>&gt;&lt;/<span class="tag">button</span>&gt;
+            &lt;/<span class="tag">div</span>&gt;
+            &lt;<span class="tag">div</span> <span class="attr">class</span>=<span class="value">"modal-body"</span>&gt;
+                &lt;<span class="tag">h6</span>&gt;第一部分&lt;/<span class="tag">h6</span>&gt;
+                &lt;<span class="tag">p</span>&gt;这是一个可滚动的模态框示例。&lt;/<span class="tag">p</span>&gt;
+                
+                &lt;<span class="tag">h6</span>&gt;第二部分&lt;/<span class="tag">h6</span>&gt;
+                &lt;<span class="tag">p</span>&gt;这是另一段内容。&lt;/<span class="tag">p</span>&gt;
+            &lt;/<span class="tag">div</span>&gt;
+        &lt;/<span class="tag">div</span>&gt;
+    &lt;/<span class="tag">div</span>&gt;
+&lt;/<span class="tag">div</span>&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 工具类 -->
+                <section id="utilities" class="mb-5">
+                    <h2 class="mb-4">工具类</h2>
+                    <div class="component-card">
+                        <div class="component-header">常用工具类</div>
+                        <div class="component-body">
+                            <p>Bootstrap 5 提供了丰富的工具类，用于快速设置间距、文本、边框等样式。</p>
+
+                            <h5 class="mt-4">间距工具类</h5>
+                            <div class="table-responsive mb-4">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>类名</th>
+                                            <th>含义</th>
+                                            <th>示例</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>.m-*</code></td>
+                                            <td>外边距</td>
+                                            <td><code>.m-3</code> (1rem 外边距)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>.p-*</code></td>
+                                            <td>内边距</td>
+                                            <td><code>.p-2</code> (0.5rem 内边距)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>.mt-*</code></td>
+                                            <td>上外边距</td>
+                                            <td><code>.mt-4</code> (1.5rem 上外边距)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>.mx-auto</code></td>
+                                            <td>水平居中</td>
+                                            <td>使块级元素水平居中</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <h5>文本工具类</h5>
+                            <div class="example-container mb-4">
+                                <p class="text-start">左对齐文本</p>
+                                <p class="text-center">居中对齐文本</p>
+                                <p class="text-end">右对齐文本</p>
+                                <p class="text-uppercase">大写文本</p>
+                                <p class="fw-bold">加粗文本</p>
+                                <p class="fst-italic">斜体文本</p>
+                            </div>
+
+                            <div class="code-container">
+                                <button class="copy-btn" onclick="copyCode(this)">复制</button>
+                                <pre
+                                    class="code-block"><code>&lt;<span class="tag">p</span> <span class="attr">class</span>=<span class="value">"text-start"</span>&gt;左对齐文本&lt;/<span class="tag">p</span>&gt;
+&lt;<span class="tag">p</span> <span class="attr">class</span>=<span class="value">"text-center"</span>&gt;居中对齐文本&lt;/<span class="tag">p</span>&gt;
+&lt;<span class="tag">p</span> <span class="attr">class</span>=<span class="value">"text-end"</span>&gt;右对齐文本&lt;/<span class="tag">p</span>&gt;
+&lt;<span class="tag">p</span> <span class="attr">class</span>=<span class="value">"text-uppercase"</span>&gt;大写文本&lt;/<span class="tag">p</span>&gt;
+&lt;<span class="tag">p</span> <span class="attr">class</span>=<span class="value">"fw-bold"</span>&gt;加粗文本&lt;/<span class="tag">p</span>&gt;
+&lt;<span class="tag">p</span> <span class="attr">class</span>=<span class="value">"fst-italic"</span>&gt;斜体文本&lt;/<span class="tag">p</span>&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 总结 -->
+                <div class="alert alert-success" role="alert">
+                    <h4 class="alert-heading"><i class="bi bi-lightbulb me-2"></i>学习提示</h4>
+                    <p>Bootstrap 5 是一个强大的前端框架，掌握其核心概念和组件可以大大加快开发速度。</p>
+                    <hr>
+                    <p class="mb-0">建议通过实践来学习，尝试修改示例代码并观察效果。更多组件和细节请参考 <a
+                            href="https://getbootstrap.com/docs/5.3/getting-started/introduction/"
+                            target="_blank">官方文档</a>。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Bootstrap 5 学习与参考指南</h5>
+                    <p>一个为初学者和开发者设计的 Bootstrap 5 参考资源。</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>© 2025 Bootstrap 学习指南 | 使用 Bootstrap 5 构建</p>
+                    <a href="https://getbootstrap.com" target="_blank" class="text-white me-3"><i
+                            class="bi bi-bootstrap"></i> 官方文档</a>
+                    <a href="https://github.com/twbs/bootstrap" target="_blank" class="text-white"><i
+                            class="bi bi-github"></i> GitHub</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // 复制代码功能
+        function copyCode(button) {
+            const codeBlock = button.parentElement.querySelector('code');
+            const textArea = document.createElement('textarea');
+            textArea.value = codeBlock.innerText;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+
+            // 显示复制成功提示
+            const originalText = button.textContent;
+            button.textContent = '已复制!';
+            button.style.backgroundColor = '#198754';
+
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.style.backgroundColor = '';
+            }, 2000);
+        }
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // 更新侧边栏激活状态
+        window.addEventListener('scroll', function () {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.sidebar .nav-link');
+
+            let currentSection = '';
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop && pageYOffset < sectionTop + sectionHeight) {
+                    currentSection = '#' + section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

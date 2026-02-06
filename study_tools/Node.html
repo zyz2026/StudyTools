@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Node.js 知识点速查手册</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #68a063;
+            --secondary: #3c873a;
+            --bg: #1a1a1a;
+            --card-bg: #242424;
+            --text: #e8e8e8;
+            --text-light: #a0a0a0;
+            --border: #333;
+            --code-bg: #1e1e1e;
+            --accent: #8cc84b;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #333 0%, #1a1a1a 50%, #333 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-bottom: 3px solid var(--accent);
+        }
+        
+        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--accent); }
+        header p { color: var(--text-light); font-size: 1.1rem; }
+        
+        nav {
+            background: var(--card-bg);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+            background: rgba(140, 200, 75, 0.1);
+        }
+        
+        nav a:hover { background: var(--accent); color: #1a1a1a; }
+        
+        main { max-width: 1400px; margin: 0 auto; padding: 2rem; }
+        section { margin-bottom: 3rem; }
+        
+        section h2 {
+            color: var(--accent);
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(90deg, rgba(140, 200, 75, 0.15), transparent);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.2rem;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.2rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px rgba(140, 200, 75, 0.15);
+        }
+        
+        .card h3 { color: var(--primary); margin-bottom: 0.5rem; font-size: 1rem; }
+        .card p { color: var(--text-light); font-size: 0.88rem; margin-bottom: 0.8rem; }
+        
+        code {
+            background: var(--code-bg);
+            color: #9cdcfe;
+            padding: 0.7rem 1rem;
+            border-radius: 6px;
+            display: block;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.8rem;
+            overflow-x: auto;
+            white-space: pre;
+            border-left: 3px solid var(--accent);
+        }
+        
+        .tip {
+            background: rgba(140, 200, 75, 0.1);
+            border-left: 3px solid var(--accent);
+            padding: 0.6rem 1rem;
+            border-radius: 0 6px 6px 0;
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td { padding: 0.7rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: var(--secondary); color: #fff; }
+        tr:hover { background: rgba(140, 200, 75, 0.05); }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+            border-top: 1px solid var(--border);
+        }
+</style>
+</head>
+<body>
+    <header>
+        <h1>⬢ Node.js 知识点速查手册</h1>
+        <p>快速学习 · 高效记忆 · 便捷查阅</p>
+    </header>
+    
+    <nav>
+        <a href="#intro">简介</a>
+        <a href="#module">模块系统</a>
+        <a href="#npm">NPM</a>
+        <a href="#fs">文件系统</a>
+        <a href="#path">路径</a>
+        <a href="#http">HTTP</a>
+        <a href="#events">事件</a>
+        <a href="#stream">流</a>
+        <a href="#buffer">Buffer</a>
+        <a href="#process">进程</a>
+        <a href="#async">异步编程</a>
+        <a href="#error">错误处理</a>
+        <a href="#express">Express</a>
+        <a href="#env">环境变量</a>
+    </nav>
+    
+    <main>
+        <!-- 简介 -->
+        <section id="intro">
+            <h2>📌 Node.js 简介</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>什么是 Node.js</h3>
+                    <p>基于 Chrome V8 引擎的 JavaScript 运行时</p>
+                    <code># 查看版本
+node -v
+npm -v
+
+# 运行脚本
+node app.js
+
+# REPL 交互模式
+node
+
+# 执行代码
+node -e "console.log('Hello')"
+
+# 查看帮助
+node --help</code>
+                </div>
+                <div class="card">
+                    <h3>核心特点</h3>
+                    <p>Node.js 的主要特性</p>
+                    <code>✓ 单线程、事件驱动
+✓ 非阻塞 I/O
+✓ 跨平台
+✓ NPM 生态系统丰富
+✓ 适合 I/O 密集型应用
+
+// 事件循环示意
+┌───────────────────────────┐
+│         timers            │ setTimeout/setInterval
+├───────────────────────────┤
+│     pending callbacks     │ I/O 回调
+├───────────────────────────┤
+│       idle, prepare       │ 内部使用
+├───────────────────────────┤
+│          poll             │ 获取新 I/O 事件
+├───────────────────────────┤
+│          check            │ setImmediate
+├───────────────────────────┤
+│     close callbacks       │ close 事件
+└───────────────────────────┘</code>
+                </div>
+                <div class="card">
+                    <h3>全局对象</h3>
+                    <p>Node.js 全局可用对象</p>
+                    <code>// 全局对象
+global              // 全局命名空间
+process             // 进程信息
+console             // 控制台
+Buffer              // 二进制数据
+__dirname           // 当前目录路径
+__filename          // 当前文件路径
+
+// 定时器
+setTimeout(fn, ms)
+setInterval(fn, ms)
+setImmediate(fn)
+clearTimeout(id)
+clearInterval(id)
+clearImmediate(id)
+
+// 模块相关
+require()           // 导入模块
+module              // 当前模块
+exports             // 导出对象</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模块系统 -->
+        <section id="module">
+            <h2>📦 模块系统</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>CommonJS 模块</h3>
+                    <p>Node.js 默认模块系统</p>
+                    <code>// 导出 - module.exports
+// math.js
+module.exports = {
+    add: (a, b) => a + b,
+    sub: (a, b) => a - b
+};
+
+// 或者
+module.exports.add = (a, b) => a + b;
+exports.sub = (a, b) => a - b;
+
+// 导入 - require
+const math = require('./math');
+const { add, sub } = require('./math');
+
+math.add(1, 2);  // 3
+
+// 导出单个
+module.exports = function() {};
+module.exports = class MyClass {};</code>
+                </div>
+                <div class="card">
+                    <h3>ES 模块 (ESM)</h3>
+                    <p>现代 JavaScript 模块语法</p>
+                    <code>// package.json 中设置
+{ "type": "module" }
+
+// 或使用 .mjs 扩展名
+
+// 导出 - export
+// utils.mjs
+export const name = 'utils';
+export function greet() {}
+export default class MyClass {}
+
+// 导入 - import
+import MyClass from './utils.mjs';
+import { name, greet } from './utils.mjs';
+import * as utils from './utils.mjs';
+
+// 动态导入
+const module = await import('./utils.mjs');</code>
+                </div>
+                <div class="card">
+                    <h3>内置模块</h3>
+                    <p>Node.js 核心模块</p>
+                    <code>const fs = require('fs');        // 文件系统
+const path = require('path');    // 路径处理
+const http = require('http');    // HTTP
+const https = require('https');  // HTTPS
+const url = require('url');      // URL 解析
+const os = require('os');        // 操作系统
+const events = require('events');// 事件
+const stream = require('stream');// 流
+const crypto = require('crypto');// 加密
+const util = require('util');    // 工具
+const child_process = require('child_process');
+const cluster = require('cluster');
+const net = require('net');      // TCP
+const dns = require('dns');      // DNS
+const zlib = require('zlib');    // 压缩</code>
+                </div>
+                <div class="card">
+                    <h3>模块解析规则</h3>
+                    <p>require 查找顺序</p>
+                    <code>require('module')
+
+// 1. 核心模块 (fs, path, http...)
+// 2. node_modules 目录
+//    - 当前目录 node_modules
+//    - 父目录 node_modules
+//    - 直到根目录
+// 3. 文件查找顺序
+//    - module.js
+//    - module.json
+//    - module.node
+//    - module/index.js
+//    - module/package.json main
+
+// 相对路径
+require('./module')   // 当前目录
+require('../module')  // 上级目录
+
+// 查看模块路径
+console.log(module.paths);</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- NPM -->
+        <section id="npm">
+            <h2>📚 NPM 包管理</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>基本命令</h3>
+                    <p>NPM 常用操作</p>
+                    <code># 初始化项目
+npm init
+npm init -y          # 使用默认值
+
+# 安装依赖
+npm install          # 安装所有依赖
+npm install lodash   # 安装包
+npm i lodash         # 简写
+npm i lodash@4.17.0  # 指定版本
+npm i -D nodemon     # 开发依赖
+npm i -g typescript  # 全局安装
+
+# 卸载
+npm uninstall lodash
+npm un lodash        # 简写
+
+# 更新
+npm update
+npm update lodash
+
+# 查看
+npm list             # 已安装包
+npm list -g          # 全局包
+npm outdated         # 过期包</code>
+                </div>
+                <div class="card">
+                    <h3>package.json</h3>
+                    <p>项目配置文件</p>
+                    <code>{
+  "name": "my-app",
+  "version": "1.0.0",
+  "description": "描述",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "jest",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "express": "^4.18.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}</code>
+                </div>
+                <div class="card">
+                    <h3>版本号规则</h3>
+                    <p>语义化版本</p>
+                    <code>// 版本格式: 主版本.次版本.补丁版本
+// major.minor.patch
+
+"express": "4.18.2"   // 精确版本
+"express": "^4.18.2"  // 兼容次版本更新 4.x.x
+"express": "~4.18.2"  // 兼容补丁更新 4.18.x
+"express": "*"        // 最新版本
+"express": ">=4.0.0"  // 大于等于
+"express": "4.0.0 - 5.0.0"  // 范围
+
+# 查看包版本
+npm view express versions
+npm view express version
+
+# 安装指定版本
+npm i express@4.18.0
+npm i express@latest
+npm i express@next</code>
+                </div>
+                <div class="card">
+                    <h3>NPM 脚本</h3>
+                    <p>自定义命令</p>
+                    <code>// package.json
+{
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "test": "jest --coverage",
+    "lint": "eslint .",
+    "build": "tsc && node dist/index.js",
+    "prestart": "npm run build",
+    "postinstall": "node setup.js"
+  }
+}
+
+# 运行脚本
+npm run dev
+npm start            # start 可省略 run
+npm test             # test 可省略 run
+
+# 传递参数
+npm run test -- --watch
+
+# 查看可用脚本
+npm run</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 文件系统 -->
+        <section id="fs">
+            <h2>� 文件系统 (fs)</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>读取文件</h3>
+                    <p>同步和异步读取</p>
+                    <code>const fs = require('fs');
+const fsPromises = require('fs/promises');
+
+// 异步读取 (回调)
+fs.readFile('file.txt', 'utf8', (err, data) => {
+    if (err) throw err;
+    console.log(data);
+});
+
+// 同步读取
+const data = fs.readFileSync('file.txt', 'utf8');
+
+// Promise 方式
+const data = await fsPromises.readFile('file.txt', 'utf8');
+
+// 或者
+const fs = require('fs').promises;
+const data = await fs.readFile('file.txt', 'utf8');</code>
+                </div>
+                <div class="card">
+                    <h3>写入文件</h3>
+                    <p>写入和追加内容</p>
+                    <code>// 写入 (覆盖)
+fs.writeFile('file.txt', 'Hello', (err) => {
+    if (err) throw err;
+});
+
+// 同步写入
+fs.writeFileSync('file.txt', 'Hello');
+
+// Promise 方式
+await fsPromises.writeFile('file.txt', 'Hello');
+
+// 追加内容
+fs.appendFile('file.txt', '\nWorld', (err) => {});
+fs.appendFileSync('file.txt', '\nWorld');
+
+// 写入选项
+fs.writeFileSync('file.txt', 'Hello', {
+    encoding: 'utf8',
+    mode: 0o666,
+    flag: 'w'  // w 覆盖, a 追加
+});</code>
+                </div>
+                <div class="card">
+                    <h3>目录操作</h3>
+                    <p>创建、读取、删除目录</p>
+                    <code>// 创建目录
+fs.mkdirSync('newDir');
+fs.mkdirSync('a/b/c', { recursive: true });
+
+// 读取目录
+const files = fs.readdirSync('.');
+fs.readdir('.', (err, files) => {
+    console.log(files);
+});
+
+// 带文件类型
+const items = fs.readdirSync('.', { withFileTypes: true });
+items.forEach(item => {
+    console.log(item.name, item.isDirectory());
+});
+
+// 删除目录
+fs.rmdirSync('emptyDir');
+fs.rmSync('dir', { recursive: true, force: true });</code>
+                </div>
+                <div class="card">
+                    <h3>文件信息</h3>
+                    <p>获取文件状态</p>
+                    <code>// 获取文件信息
+const stats = fs.statSync('file.txt');
+console.log(stats.isFile());       // 是否文件
+console.log(stats.isDirectory());  // 是否目录
+console.log(stats.size);           // 文件大小
+console.log(stats.mtime);          // 修改时间
+console.log(stats.birthtime);      // 创建时间
+
+// 检查文件是否存在
+fs.existsSync('file.txt');  // true/false
+
+// 重命名/移动
+fs.renameSync('old.txt', 'new.txt');
+
+// 复制文件
+fs.copyFileSync('src.txt', 'dest.txt');
+
+// 删除文件
+fs.unlinkSync('file.txt');
+fs.rmSync('file.txt');</code>
+                </div>
+                <div class="card">
+                    <h3>监听文件变化</h3>
+                    <p>watch 和 watchFile</p>
+                    <code>// 监听文件/目录变化
+fs.watch('file.txt', (eventType, filename) => {
+    console.log(eventType, filename);
+    // eventType: 'rename' 或 'change'
+});
+
+// 监听目录 (递归)
+fs.watch('.', { recursive: true }, (event, file) => {
+    console.log(event, file);
+});
+
+// watchFile (轮询方式)
+fs.watchFile('file.txt', { interval: 1000 }, (curr, prev) => {
+    console.log('文件被修改');
+    console.log('当前修改时间:', curr.mtime);
+    console.log('之前修改时间:', prev.mtime);
+});
+
+// 停止监听
+fs.unwatchFile('file.txt');</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 路径 -->
+        <section id="path">
+            <h2>📂 路径处理 (path)</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>路径拼接与解析</h3>
+                    <p>常用路径操作</p>
+                    <code>const path = require('path');
+
+// 拼接路径
+path.join('/user', 'local', 'bin');
+// '/user/local/bin'
+
+path.join(__dirname, 'files', 'data.txt');
+// '/project/files/data.txt'
+
+// 解析为绝对路径
+path.resolve('file.txt');
+// '/current/dir/file.txt'
+
+path.resolve('/foo', 'bar', 'baz');
+// '/foo/bar/baz'
+
+// 相对路径
+path.relative('/data/test', '/data/demo');
+// '../demo'
+
+// 规范化路径
+path.normalize('/foo/bar//baz/./qux/..');
+// '/foo/bar/baz'</code>
+                </div>
+                <div class="card">
+                    <h3>路径信息</h3>
+                    <p>提取路径各部分</p>
+                    <code>const filePath = '/home/user/docs/file.txt';
+
+// 目录名
+path.dirname(filePath);   // '/home/user/docs'
+
+// 文件名
+path.basename(filePath);  // 'file.txt'
+path.basename(filePath, '.txt');  // 'file'
+
+// 扩展名
+path.extname(filePath);   // '.txt'
+
+// 解析路径
+path.parse(filePath);
+// {
+//   root: '/',
+//   dir: '/home/user/docs',
+//   base: 'file.txt',
+//   ext: '.txt',
+//   name: 'file'
+// }
+
+// 格式化路径
+path.format({
+    dir: '/home/user',
+    base: 'file.txt'
+});  // '/home/user/file.txt'</code>
+                </div>
+                <div class="card">
+                    <h3>跨平台路径</h3>
+                    <p>处理不同系统路径</p>
+                    <code>// 路径分隔符
+path.sep;      // '/' (POSIX) 或 '\\' (Windows)
+path.delimiter; // ':' (POSIX) 或 ';' (Windows)
+
+// 判断绝对路径
+path.isAbsolute('/foo/bar');  // true
+path.isAbsolute('./foo');     // false
+
+// Windows 风格
+path.win32.join('C:', 'Users', 'file.txt');
+// 'C:\\Users\\file.txt'
+
+// POSIX 风格
+path.posix.join('/home', 'user', 'file.txt');
+// '/home/user/file.txt'
+
+// 常用组合
+const configPath = path.join(__dirname, 'config.json');
+const absolutePath = path.resolve(__dirname, '../data');</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- HTTP -->
+        <section id="http">
+            <h2>🌐 HTTP 模块</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>创建服务器</h3>
+                    <p>基本 HTTP 服务器</p>
+                    <code>const http = require('http');
+
+const server = http.createServer((req, res) => {
+    // 请求信息
+    console.log(req.method);      // GET, POST...
+    console.log(req.url);         // /path
+    console.log(req.headers);     // 请求头
+    
+    // 设置响应
+    res.statusCode = 200;
+    res.setHeader('Content-Type', 'text/html');
+    res.write('&lt;h1&gt;Hello&lt;/h1&gt;');
+    res.end();
+    
+    // 或者简写
+    res.writeHead(200, { 'Content-Type': 'text/plain' });
+    res.end('Hello World');
+});
+
+server.listen(3000, () => {
+    console.log('Server running at http://localhost:3000');
+});</code>
+                </div>
+                <div class="card">
+                    <h3>路由处理</h3>
+                    <p>处理不同请求</p>
+                    <code>const http = require('http');
+const url = require('url');
+
+const server = http.createServer((req, res) => {
+    const parsedUrl = url.parse(req.url, true);
+    const pathname = parsedUrl.pathname;
+    const query = parsedUrl.query;
+    
+    // 路由
+    if (req.method === 'GET' && pathname === '/') {
+        res.end('Home');
+    } else if (req.method === 'GET' && pathname === '/api/users') {
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify([{ id: 1, name: '张三' }]));
+    } else if (req.method === 'POST' && pathname === '/api/users') {
+        let body = '';
+        req.on('data', chunk => body += chunk);
+        req.on('end', () => {
+            const data = JSON.parse(body);
+            res.end(JSON.stringify({ success: true }));
+        });
+    } else {
+        res.statusCode = 404;
+        res.end('Not Found');
+    }
+});
+
+server.listen(3000);</code>
+                </div>
+                <div class="card">
+                    <h3>发送请求</h3>
+                    <p>HTTP 客户端</p>
+                    <code>const http = require('http');
+const https = require('https');
+
+// GET 请求
+https.get('https://api.example.com/data', (res) => {
+    let data = '';
+    res.on('data', chunk => data += chunk);
+    res.on('end', () => {
+        console.log(JSON.parse(data));
+    });
+}).on('error', err => console.error(err));
+
+// POST 请求
+const options = {
+    hostname: 'api.example.com',
+    port: 443,
+    path: '/users',
+    method: 'POST',
+    headers: {
+        'Content-Type': 'application/json'
+    }
+};
+
+const req = https.request(options, (res) => {
+    let data = '';
+    res.on('data', chunk => data += chunk);
+    res.on('end', () => console.log(data));
+});
+
+req.write(JSON.stringify({ name: '张三' }));
+req.end();</code>
+                </div>
+                <div class="card">
+                    <h3>URL 解析</h3>
+                    <p>URL 模块</p>
+                    <code>const { URL, URLSearchParams } = require('url');
+
+// 解析 URL
+const myUrl = new URL('https://example.com:8080/path?name=张三&age=25#section');
+
+console.log(myUrl.href);       // 完整 URL
+console.log(myUrl.protocol);   // 'https:'
+console.log(myUrl.host);       // 'example.com:8080'
+console.log(myUrl.hostname);   // 'example.com'
+console.log(myUrl.port);       // '8080'
+console.log(myUrl.pathname);   // '/path'
+console.log(myUrl.search);     // '?name=张三&age=25'
+console.log(myUrl.hash);       // '#section'
+
+// 查询参数
+const params = myUrl.searchParams;
+params.get('name');      // '张三'
+params.has('age');       // true
+params.append('city', '北京');
+params.toString();       // 'name=张三&age=25&city=北京'</code>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>📚 Node.js 知识点速查手册 | 持续学习，不断进步</p>
+    </footer>
+</body>
+</html>
+
+        <!-- 事件 -->
+        <section id="events">
+            <h2>📡 事件 (Events)</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>EventEmitter</h3>
+                    <p>事件发射器</p>
+                    <code>const EventEmitter = require('events');
+
+// 创建实例
+const emitter = new EventEmitter();
+
+// 监听事件
+emitter.on('message', (data) => {
+    console.log('收到消息:', data);
+});
+
+// 只监听一次
+emitter.once('connect', () => {
+    console.log('已连接');
+});
+
+// 触发事件
+emitter.emit('message', { text: 'Hello' });
+emitter.emit('connect');
+
+// 移除监听
+const handler = (data) => console.log(data);
+emitter.on('data', handler);
+emitter.off('data', handler);
+// 或
+emitter.removeListener('data', handler);
+emitter.removeAllListeners('data');</code>
+                </div>
+                <div class="card">
+                    <h3>继承 EventEmitter</h3>
+                    <p>自定义事件类</p>
+                    <code>const EventEmitter = require('events');
+
+class MyEmitter extends EventEmitter {
+    constructor() {
+        super();
+        this.data = [];
+    }
+    
+    addData(item) {
+        this.data.push(item);
+        this.emit('dataAdded', item);
+        
+        if (this.data.length >= 10) {
+            this.emit('full', this.data);
+        }
+    }
+}
+
+const myEmitter = new MyEmitter();
+
+myEmitter.on('dataAdded', (item) => {
+    console.log('添加了:', item);
+});
+
+myEmitter.on('full', (data) => {
+    console.log('数据已满:', data.length);
+});
+
+myEmitter.addData('item1');</code>
+                </div>
+                <div class="card">
+                    <h3>事件方法</h3>
+                    <p>常用 API</p>
+                    <code>const emitter = new EventEmitter();
+
+// 获取监听器数量
+emitter.listenerCount('event');
+
+// 获取监听器数组
+emitter.listeners('event');
+
+// 前置监听器
+emitter.prependListener('event', handler);
+emitter.prependOnceListener('event', handler);
+
+// 设置最大监听器数量 (默认 10)
+emitter.setMaxListeners(20);
+emitter.getMaxListeners();
+
+// 错误处理
+emitter.on('error', (err) => {
+    console.error('发生错误:', err);
+});
+
+// 异步事件
+emitter.on('async', async (data) => {
+    await someAsyncOperation(data);
+});</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 流 -->
+        <section id="stream">
+            <h2>🌊 流 (Stream)</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>流的类型</h3>
+                    <p>四种基本流类型</p>
+                    <code>const { Readable, Writable, Duplex, Transform } = require('stream');
+
+// Readable  - 可读流 (fs.createReadStream)
+// Writable  - 可写流 (fs.createWriteStream)
+// Duplex    - 双工流 (net.Socket)
+// Transform - 转换流 (zlib.createGzip)
+
+// 读取流
+const readable = fs.createReadStream('file.txt', {
+    encoding: 'utf8',
+    highWaterMark: 64 * 1024  // 缓冲区大小
+});
+
+readable.on('data', (chunk) => {
+    console.log('收到数据:', chunk.length);
+});
+
+readable.on('end', () => {
+    console.log('读取完成');
+});
+
+readable.on('error', (err) => {
+    console.error('错误:', err);
+});</code>
+                </div>
+                <div class="card">
+                    <h3>管道 (pipe)</h3>
+                    <p>连接流</p>
+                    <code>const fs = require('fs');
+const zlib = require('zlib');
+
+// 基本管道
+const readable = fs.createReadStream('input.txt');
+const writable = fs.createWriteStream('output.txt');
+readable.pipe(writable);
+
+// 链式管道
+fs.createReadStream('file.txt')
+    .pipe(zlib.createGzip())
+    .pipe(fs.createWriteStream('file.txt.gz'));
+
+// 解压
+fs.createReadStream('file.txt.gz')
+    .pipe(zlib.createGunzip())
+    .pipe(fs.createWriteStream('file.txt'));
+
+// pipeline (推荐，自动处理错误)
+const { pipeline } = require('stream');
+
+pipeline(
+    fs.createReadStream('input.txt'),
+    zlib.createGzip(),
+    fs.createWriteStream('output.txt.gz'),
+    (err) => {
+        if (err) console.error('Pipeline failed:', err);
+        else console.log('Pipeline succeeded');
+    }
+);</code>
+                </div>
+                <div class="card">
+                    <h3>自定义流</h3>
+                    <p>创建自定义流</p>
+                    <code>const { Readable, Writable, Transform } = require('stream');
+
+// 自定义可读流
+class MyReadable extends Readable {
+    constructor(data) {
+        super();
+        this.data = data;
+        this.index = 0;
+    }
+    
+    _read() {
+        if (this.index < this.data.length) {
+            this.push(this.data[this.index++]);
+        } else {
+            this.push(null);  // 结束
+        }
+    }
+}
+
+// 自定义转换流
+class UpperCase extends Transform {
+    _transform(chunk, encoding, callback) {
+        this.push(chunk.toString().toUpperCase());
+        callback();
+    }
+}
+
+// 使用
+const myStream = new MyReadable(['a', 'b', 'c']);
+myStream.pipe(new UpperCase()).pipe(process.stdout);</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- Buffer -->
+        <section id="buffer">
+            <h2>💾 Buffer</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>创建 Buffer</h3>
+                    <p>二进制数据处理</p>
+                    <code>// 创建 Buffer
+const buf1 = Buffer.alloc(10);           // 10字节，填充0
+const buf2 = Buffer.alloc(10, 1);        // 10字节，填充1
+const buf3 = Buffer.allocUnsafe(10);     // 未初始化，更快
+const buf4 = Buffer.from([1, 2, 3]);     // 从数组
+const buf5 = Buffer.from('Hello');       // 从字符串
+const buf6 = Buffer.from('Hello', 'utf8');
+
+// 属性
+buf1.length;           // 字节长度
+Buffer.byteLength('Hello');  // 字符串字节长度
+
+// 判断
+Buffer.isBuffer(buf1);  // true
+Buffer.isEncoding('utf8');  // true</code>
+                </div>
+                <div class="card">
+                    <h3>Buffer 操作</h3>
+                    <p>读写和转换</p>
+                    <code>const buf = Buffer.from('Hello World');
+
+// 转换
+buf.toString();           // 'Hello World'
+buf.toString('utf8');     // 指定编码
+buf.toString('base64');   // Base64
+buf.toString('hex');      // 十六进制
+buf.toJSON();             // { type: 'Buffer', data: [...] }
+
+// 读写
+buf[0];                   // 72 (H 的 ASCII)
+buf[0] = 65;              // 修改为 A
+buf.write('Hi');          // 写入字符串
+
+// 切片
+buf.slice(0, 5);          // 'Hello'
+buf.subarray(0, 5);       // 同上，推荐
+
+// 复制
+const target = Buffer.alloc(5);
+buf.copy(target, 0, 0, 5);
+
+// 比较
+buf.equals(Buffer.from('Hello World'));  // true
+buf.compare(otherBuf);    // -1, 0, 1</code>
+                </div>
+                <div class="card">
+                    <h3>Buffer 合并</h3>
+                    <p>拼接多个 Buffer</p>
+                    <code>const buf1 = Buffer.from('Hello ');
+const buf2 = Buffer.from('World');
+
+// 合并
+const combined = Buffer.concat([buf1, buf2]);
+console.log(combined.toString());  // 'Hello World'
+
+// 指定长度
+const combined2 = Buffer.concat([buf1, buf2], 5);
+console.log(combined2.toString());  // 'Hello'
+
+// 填充
+const buf = Buffer.alloc(10);
+buf.fill('a');            // 'aaaaaaaaaa'
+buf.fill('abc');          // 'abcabcabca'
+buf.fill(0);              // 清零
+
+// 查找
+buf.indexOf('World');     // 6
+buf.includes('Hello');    // true
+buf.lastIndexOf('o');     // 7</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 进程 -->
+        <section id="process">
+            <h2>⚙️ 进程 (Process)</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>process 对象</h3>
+                    <p>进程信息和控制</p>
+                    <code>// 进程信息
+process.pid;              // 进程 ID
+process.ppid;             // 父进程 ID
+process.title;            // 进程名称
+process.version;          // Node 版本
+process.versions;         // 依赖版本
+process.platform;         // 'darwin', 'win32', 'linux'
+process.arch;             // 'x64', 'arm'
+process.cwd();            // 当前工作目录
+process.execPath;         // Node 可执行文件路径
+process.uptime();         // 运行时间(秒)
+process.memoryUsage();    // 内存使用
+
+// 命令行参数
+process.argv;             // [node路径, 脚本路径, ...参数]
+process.argv.slice(2);    // 获取自定义参数
+
+// 退出
+process.exit(0);          // 正常退出
+process.exit(1);          // 异常退出
+process.exitCode = 1;     // 设置退出码</code>
+                </div>
+                <div class="card">
+                    <h3>子进程</h3>
+                    <p>child_process 模块</p>
+                    <code>const { exec, execSync, spawn, fork } = require('child_process');
+
+// exec - 执行命令
+exec('ls -la', (err, stdout, stderr) => {
+    console.log(stdout);
+});
+
+// execSync - 同步执行
+const result = execSync('ls -la').toString();
+
+// spawn - 流式处理
+const ls = spawn('ls', ['-la']);
+ls.stdout.on('data', (data) => {
+    console.log(`stdout: ${data}`);
+});
+ls.on('close', (code) => {
+    console.log(`退出码: ${code}`);
+});
+
+// fork - 创建 Node 子进程
+const child = fork('child.js');
+child.send({ hello: 'world' });
+child.on('message', (msg) => {
+    console.log('来自子进程:', msg);
+});</code>
+                </div>
+                <div class="card">
+                    <h3>进程事件</h3>
+                    <p>监听进程事件</p>
+                    <code>// 退出事件
+process.on('exit', (code) => {
+    console.log('进程退出，退出码:', code);
+});
+
+// 未捕获异常
+process.on('uncaughtException', (err) => {
+    console.error('未捕获异常:', err);
+    process.exit(1);
+});
+
+// 未处理的 Promise 拒绝
+process.on('unhandledRejection', (reason, promise) => {
+    console.error('未处理的拒绝:', reason);
+});
+
+// 信号处理
+process.on('SIGINT', () => {
+    console.log('收到 SIGINT，正在关闭...');
+    process.exit(0);
+});
+
+process.on('SIGTERM', () => {
+    console.log('收到 SIGTERM');
+    // 清理资源
+    server.close(() => process.exit(0));
+});</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 异步编程 -->
+        <section id="async">
+            <h2>⏳ 异步编程</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>回调函数</h3>
+                    <p>传统异步方式</p>
+                    <code>const fs = require('fs');
+
+// 错误优先回调
+fs.readFile('file.txt', 'utf8', (err, data) => {
+    if (err) {
+        console.error('读取失败:', err);
+        return;
+    }
+    console.log(data);
+});
+
+// 回调地狱
+fs.readFile('a.txt', (err, a) => {
+    fs.readFile('b.txt', (err, b) => {
+        fs.readFile('c.txt', (err, c) => {
+            console.log(a + b + c);
+        });
+    });
+});</code>
+                </div>
+                <div class="card">
+                    <h3>Promise</h3>
+                    <p>Promise 方式</p>
+                    <code>const fs = require('fs').promises;
+
+// 基本使用
+fs.readFile('file.txt', 'utf8')
+    .then(data => console.log(data))
+    .catch(err => console.error(err));
+
+// 链式调用
+fs.readFile('a.txt', 'utf8')
+    .then(a => fs.readFile('b.txt', 'utf8').then(b => a + b))
+    .then(result => console.log(result))
+    .catch(err => console.error(err));
+
+// Promise.all - 并行执行
+Promise.all([
+    fs.readFile('a.txt', 'utf8'),
+    fs.readFile('b.txt', 'utf8'),
+    fs.readFile('c.txt', 'utf8')
+]).then(([a, b, c]) => {
+    console.log(a + b + c);
+});
+
+// Promise.race - 竞速
+// Promise.allSettled - 全部完成
+// Promise.any - 任一成功</code>
+                </div>
+                <div class="card">
+                    <h3>async/await</h3>
+                    <p>现代异步语法</p>
+                    <code>const fs = require('fs').promises;
+
+async function readFiles() {
+    try {
+        // 顺序执行
+        const a = await fs.readFile('a.txt', 'utf8');
+        const b = await fs.readFile('b.txt', 'utf8');
+        console.log(a + b);
+        
+        // 并行执行
+        const [x, y, z] = await Promise.all([
+            fs.readFile('x.txt', 'utf8'),
+            fs.readFile('y.txt', 'utf8'),
+            fs.readFile('z.txt', 'utf8')
+        ]);
+        
+        return x + y + z;
+    } catch (err) {
+        console.error('读取失败:', err);
+        throw err;
+    }
+}
+
+// 顶层 await (ES Module)
+const data = await fs.readFile('file.txt', 'utf8');</code>
+                </div>
+                <div class="card">
+                    <h3>util.promisify</h3>
+                    <p>回调转 Promise</p>
+                    <code>const util = require('util');
+const fs = require('fs');
+
+// 将回调函数转为 Promise
+const readFile = util.promisify(fs.readFile);
+const writeFile = util.promisify(fs.writeFile);
+
+async function main() {
+    const data = await readFile('file.txt', 'utf8');
+    await writeFile('copy.txt', data);
+}
+
+// 自定义 promisify
+const sleep = util.promisify(setTimeout);
+await sleep(1000);
+
+// 或手动包装
+function readFileAsync(path) {
+    return new Promise((resolve, reject) => {
+        fs.readFile(path, 'utf8', (err, data) => {
+            if (err) reject(err);
+            else resolve(data);
+        });
+    });
+}</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 错误处理 -->
+        <section id="error">
+            <h2>⚠️ 错误处理</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>同步错误</h3>
+                    <p>try-catch 捕获</p>
+                    <code>// 同步代码错误处理
+try {
+    const data = fs.readFileSync('notexist.txt');
+} catch (err) {
+    if (err.code === 'ENOENT') {
+        console.log('文件不存在');
+    } else {
+        throw err;
+    }
+}
+
+// 自定义错误
+class ValidationError extends Error {
+    constructor(message) {
+        super(message);
+        this.name = 'ValidationError';
+        this.code = 'VALIDATION_ERROR';
+    }
+}
+
+throw new ValidationError('无效的输入');</code>
+                </div>
+                <div class="card">
+                    <h3>异步错误</h3>
+                    <p>异步错误处理</p>
+                    <code>// 回调方式
+fs.readFile('file.txt', (err, data) => {
+    if (err) {
+        console.error('错误:', err.message);
+        return;
+    }
+    // 处理数据
+});
+
+// Promise 方式
+readFile('file.txt')
+    .then(data => {})
+    .catch(err => console.error(err));
+
+// async/await 方式
+async function main() {
+    try {
+        const data = await readFile('file.txt');
+    } catch (err) {
+        console.error('错误:', err);
+    }
+}
+
+// 全局处理
+process.on('unhandledRejection', (reason) => {
+    console.error('未处理的 Promise 拒绝:', reason);
+});</code>
+                </div>
+                <div class="card">
+                    <h3>错误类型</h3>
+                    <p>常见错误码</p>
+                    <code>// 系统错误码
+ENOENT    // 文件或目录不存在
+EACCES    // 权限不足
+EEXIST    // 文件已存在
+EISDIR    // 是目录
+ENOTDIR   // 不是目录
+ENOTEMPTY // 目录非空
+ECONNREFUSED  // 连接被拒绝
+ETIMEDOUT     // 连接超时
+EADDRINUSE    // 地址已被使用
+
+// 检查错误类型
+try {
+    fs.accessSync('file.txt');
+} catch (err) {
+    switch (err.code) {
+        case 'ENOENT':
+            console.log('文件不存在');
+            break;
+        case 'EACCES':
+            console.log('没有权限');
+            break;
+        default:
+            throw err;
+    }
+}</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- Express -->
+        <section id="express">
+            <h2>🚀 Express 框架</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>基本使用</h3>
+                    <p>创建 Express 应用</p>
+                    <code>const express = require('express');
+const app = express();
+
+// 中间件
+app.use(express.json());           // 解析 JSON
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static('public')); // 静态文件
+
+// 路由
+app.get('/', (req, res) => {
+    res.send('Hello World');
+});
+
+app.get('/api/users', (req, res) => {
+    res.json([{ id: 1, name: '张三' }]);
+});
+
+app.post('/api/users', (req, res) => {
+    const user = req.body;
+    res.status(201).json(user);
+});
+
+// 启动服务器
+app.listen(3000, () => {
+    console.log('Server running on port 3000');
+});</code>
+                </div>
+                <div class="card">
+                    <h3>路由参数</h3>
+                    <p>获取请求数据</p>
+                    <code>// 路径参数
+app.get('/users/:id', (req, res) => {
+    const { id } = req.params;
+    res.json({ id });
+});
+
+// 查询参数 /search?q=node&page=1
+app.get('/search', (req, res) => {
+    const { q, page } = req.query;
+    res.json({ q, page });
+});
+
+// 请求体
+app.post('/users', (req, res) => {
+    const { name, email } = req.body;
+    res.json({ name, email });
+});
+
+// 请求头
+app.get('/headers', (req, res) => {
+    const token = req.headers.authorization;
+    const contentType = req.get('Content-Type');
+    res.json({ token, contentType });
+});</code>
+                </div>
+                <div class="card">
+                    <h3>中间件</h3>
+                    <p>请求处理管道</p>
+                    <code>// 应用级中间件
+app.use((req, res, next) => {
+    console.log(`${req.method} ${req.url}`);
+    next();
+});
+
+// 路由级中间件
+const auth = (req, res, next) => {
+    const token = req.headers.authorization;
+    if (!token) {
+        return res.status(401).json({ error: '未授权' });
+    }
+    req.user = verifyToken(token);
+    next();
+};
+
+app.get('/protected', auth, (req, res) => {
+    res.json({ user: req.user });
+});
+
+// 错误处理中间件
+app.use((err, req, res, next) => {
+    console.error(err.stack);
+    res.status(500).json({ error: '服务器错误' });
+});</code>
+                </div>
+                <div class="card">
+                    <h3>路由模块化</h3>
+                    <p>Router 分离路由</p>
+                    <code>// routes/users.js
+const express = require('express');
+const router = express.Router();
+
+router.get('/', (req, res) => {
+    res.json([]);
+});
+
+router.get('/:id', (req, res) => {
+    res.json({ id: req.params.id });
+});
+
+router.post('/', (req, res) => {
+    res.status(201).json(req.body);
+});
+
+router.put('/:id', (req, res) => {
+    res.json({ id: req.params.id, ...req.body });
+});
+
+router.delete('/:id', (req, res) => {
+    res.status(204).send();
+});
+
+module.exports = router;
+
+// app.js
+const usersRouter = require('./routes/users');
+app.use('/api/users', usersRouter);</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 环境变量 -->
+        <section id="env">
+            <h2>🔧 环境变量</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>process.env</h3>
+                    <p>访问环境变量</p>
+                    <code>// 读取环境变量
+const port = process.env.PORT || 3000;
+const nodeEnv = process.env.NODE_ENV;
+const dbUrl = process.env.DATABASE_URL;
+
+// 设置环境变量 (命令行)
+// Linux/Mac
+// PORT=3000 node app.js
+// NODE_ENV=production node app.js
+
+// Windows
+// set PORT=3000 && node app.js
+
+// 跨平台 (使用 cross-env)
+// cross-env NODE_ENV=production node app.js
+
+// 判断环境
+if (process.env.NODE_ENV === 'production') {
+    // 生产环境配置
+} else {
+    // 开发环境配置
+}</code>
+                </div>
+                <div class="card">
+                    <h3>dotenv</h3>
+                    <p>从 .env 文件加载</p>
+                    <code>// 安装
+// npm install dotenv
+
+// .env 文件
+PORT=3000
+DATABASE_URL=mongodb://localhost/mydb
+JWT_SECRET=your-secret-key
+NODE_ENV=development
+
+// app.js
+require('dotenv').config();
+
+// 或指定路径
+require('dotenv').config({ path: '.env.local' });
+
+// 使用
+const port = process.env.PORT;
+const dbUrl = process.env.DATABASE_URL;
+
+// .env 文件应加入 .gitignore
+// 提供 .env.example 作为模板</code>
+                </div>
+                <div class="card">
+                    <h3>配置管理</h3>
+                    <p>多环境配置</p>
+                    <code>// config/index.js
+const config = {
+    development: {
+        port: 3000,
+        db: 'mongodb://localhost/dev',
+        debug: true
+    },
+    production: {
+        port: process.env.PORT || 8080,
+        db: process.env.DATABASE_URL,
+        debug: false
+    },
+    test: {
+        port: 3001,
+        db: 'mongodb://localhost/test',
+        debug: true
+    }
+};
+
+const env = process.env.NODE_ENV || 'development';
+module.exports = config[env];
+
+// 使用
+const config = require('./config');
+console.log(config.port);
+console.log(config.db);</code>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>📚 Node.js 知识点速查手册 | 持续学习，不断进步</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>jQuery 速查手册</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: #4f46e5 #1e1b4b;
+        }
+        pre {
+            background: #1e1b4b !important;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        code {
+            font-family: 'Consolas', 'Monaco', monospace;
+        }
+        .category-card {
+            transition: all 0.3s ease;
+        }
+        .category-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(79, 70, 229, 0.3);
+        }
+        .code-block {
+            position: relative;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .code-block:hover .copy-btn {
+            opacity: 1;
+        }
+        .highlight {
+            background: #fef08a;
+            color: #000;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+        .nav-link {
+            transition: all 0.2s;
+        }
+        .nav-link:hover, .nav-link.active {
+            background: linear-gradient(90deg, #4f46e5, #7c3aed);
+            color: white;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen">
+    <!-- 顶部导航 -->
+    <header class="bg-gradient-to-r from-indigo-900 to-purple-900 sticky top-0 z-50 shadow-xl">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <h1 class="text-2xl font-bold text-white flex items-center gap-2">
+                    <span class="text-3xl">📚</span> jQuery 速查手册
+                </h1>
+                <div class="relative w-full md:w-96">
+                    <input type="text" id="searchInput" placeholder="搜索功能、方法、示例..." 
+                        class="w-full px-4 py-2 pl-10 rounded-lg bg-white/10 border border-white/20 text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+                    <span class="absolute left-3 top-2.5 text-gray-300">🔍</span>
+                    <span id="searchCount" class="absolute right-3 top-2.5 text-xs text-gray-400"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex">
+        <!-- 侧边栏导航 -->
+        <nav class="hidden lg:block w-64 bg-gray-800 min-h-screen sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto p-4">
+            <ul class="space-y-1" id="navList">
+                <li><a href="#selectors" class="nav-link block px-4 py-2 rounded-lg text-gray-300">🎯 选择器</a></li>
+                <li><a href="#dom" class="nav-link block px-4 py-2 rounded-lg text-gray-300">📦 DOM 操作</a></li>
+                <li><a href="#css" class="nav-link block px-4 py-2 rounded-lg text-gray-300">🎨 CSS 样式</a></li>
+                <li><a href="#events" class="nav-link block px-4 py-2 rounded-lg text-gray-300">⚡ 事件处理</a></li>
+                <li><a href="#effects" class="nav-link block px-4 py-2 rounded-lg text-gray-300">✨ 动画效果</a></li>
+                <li><a href="#ajax" class="nav-link block px-4 py-2 rounded-lg text-gray-300">🌐 AJAX</a></li>
+                <li><a href="#traversing" class="nav-link block px-4 py-2 rounded-lg text-gray-300">🔄 遍历</a></li>
+                <li><a href="#utilities" class="nav-link block px-4 py-2 rounded-lg text-gray-300">🛠️ 工具方法</a></li>
+                <li><a href="#forms" class="nav-link block px-4 py-2 rounded-lg text-gray-300">📝 表单</a></li>
+                <li><a href="#attributes" class="nav-link block px-4 py-2 rounded-lg text-gray-300">🏷️ 属性</a></li>
+            </ul>
+        </nav>
+
+        <!-- 主内容区 -->
+        <main class="flex-1 p-4 md:p-8" id="mainContent">
+            
+            <!-- 选择器 -->
+            <section id="selectors" class="mb-12 category-card bg-gray-800 rounded-xl p-6 border border-gray-700">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2 text-indigo-400">
+                    <span>🎯</span> 选择器 Selectors
+                </h2>
+                <div class="grid gap-4">
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">基础选择器</h3>
+                        <p class="text-gray-400 mb-2">通过ID、类名、标签等选择元素</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// ID选择器
+$('#myId')
+
+// 类选择器
+$('.myClass')
+
+// 标签选择器
+$('div')
+
+// 通配符选择器
+$('*')
+
+// 多重选择器
+$('div, p, span')
+
+// 后代选择器
+$('div p')
+
+// 子元素选择器
+$('ul > li')
+
+// 相邻兄弟选择器
+$('h1 + p')
+
+// 通用兄弟选择器
+$('h1 ~ p')</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+                    
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">属性选择器</h3>
+                        <p class="text-gray-400 mb-2">根据元素属性选择</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 有某属性的元素
+$('[href]')
+
+// 属性等于某值
+$('[type="text"]')
+
+// 属性不等于
+$('[type!="hidden"]')
+
+// 属性以某值开头
+$('[href^="https"]')
+
+// 属性以某值结尾
+$('[href$=".pdf"]')
+
+// 属性包含某值
+$('[title*="hello"]')
+
+// 属性包含某单词
+$('[class~="active"]')</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">过滤选择器</h3>
+                        <p class="text-gray-400 mb-2">进一步筛选元素</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 第一个元素
+$('li:first')
+
+// 最后一个元素
+$('li:last')
+
+// 偶数索引 (0,2,4...)
+$('tr:even')
+
+// 奇数索引 (1,3,5...)
+$('tr:odd')
+
+// 指定索引
+$('li:eq(2)')
+
+// 大于索引
+$('li:gt(2)')
+
+// 小于索引
+$('li:lt(2)')
+
+// 排除某些元素
+$('div:not(.hidden)')
+
+// 包含文本
+$('p:contains("hello")')
+
+// 有指定后代
+$('div:has(p)')
+
+// 空元素
+$('td:empty')
+
+// 可见/隐藏
+$('div:visible')
+$('div:hidden')
+
+// 获取标题元素
+$(':header')</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">表单选择器</h3>
+                        <p class="text-gray-400 mb-2">选择表单相关元素</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 所有input元素
+$(':input')
+
+// 文本框
+$(':text')
+
+// 密码框
+$(':password')
+
+// 单选按钮
+$(':radio')
+
+// 复选框
+$(':checkbox')
+
+// 提交按钮
+$(':submit')
+
+// 重置按钮
+$(':reset')
+
+// 按钮
+$(':button')
+
+// 文件上传
+$(':file')
+
+// 被选中的
+$(':checked')
+$(':selected')
+
+// 启用/禁用的
+$(':enabled')
+$(':disabled')
+
+// 获取焦点的
+$(':focus')</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- DOM 操作 -->
+            <section id="dom" class="mb-12 category-card bg-gray-800 rounded-xl p-6 border border-gray-700">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2 text-indigo-400">
+                    <span>📦</span> DOM 操作
+                </h2>
+                <div class="grid gap-4">
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">内容操作</h3>
+                        <p class="text-gray-400 mb-2">获取和设置元素内容</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 获取/设置HTML内容
+$('#div').html()
+$('#div').html('&lt;b&gt;新内容&lt;/b&gt;')
+
+// 获取/设置文本内容
+$('#div').text()
+$('#div').text('纯文本')
+
+// 获取/设置表单值
+$('#input').val()
+$('#input').val('新值')</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">插入元素</h3>
+                        <p class="text-gray-400 mb-2">在DOM中添加新元素</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 内部末尾追加
+$('#div').append('&lt;p&gt;追加内容&lt;/p&gt;')
+$('&lt;p&gt;内容&lt;/p&gt;').appendTo('#div')
+
+// 内部开头插入
+$('#div').prepend('&lt;p&gt;前置内容&lt;/p&gt;')
+$('&lt;p&gt;内容&lt;/p&gt;').prependTo('#div')
+
+// 外部后面插入
+$('#div').after('&lt;p&gt;后面&lt;/p&gt;')
+$('&lt;p&gt;内容&lt;/p&gt;').insertAfter('#div')
+
+// 外部前面插入
+$('#div').before('&lt;p&gt;前面&lt;/p&gt;')
+$('&lt;p&gt;内容&lt;/p&gt;').insertBefore('#div')
+
+// 包裹元素
+$('p').wrap('&lt;div class="wrapper"&gt;&lt;/div&gt;')
+$('p').wrapAll('&lt;div&gt;&lt;/div&gt;')
+$('p').wrapInner('&lt;b&gt;&lt;/b&gt;')</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">删除和替换</h3>
+                        <p class="text-gray-400 mb-2">移除或替换DOM元素</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 删除元素(保留数据和事件)
+$('#div').detach()
+
+// 删除元素(完全移除)
+$('#div').remove()
+
+// 清空子元素
+$('#div').empty()
+
+// 替换元素
+$('#div').replaceWith('&lt;p&gt;新元素&lt;/p&gt;')
+$('&lt;p&gt;新元素&lt;/p&gt;').replaceAll('#div')
+
+// 移除包裹
+$('p').unwrap()</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">克隆</h3>
+                        <p class="text-gray-400 mb-2">复制元素</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 浅克隆(不包含事件)
+$('#div').clone()
+
+// 深克隆(包含事件和数据)
+$('#div').clone(true)
+
+// 克隆并追加
+$('#div').clone().appendTo('#container')</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CSS 样式 -->
+            <section id="css" class="mb-12 category-card bg-gray-800 rounded-xl p-6 border border-gray-700">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2 text-indigo-400">
+                    <span>🎨</span> CSS 样式
+                </h2>
+                <div class="grid gap-4">
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">CSS 属性</h3>
+                        <p class="text-gray-400 mb-2">获取和设置CSS样式</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 获取CSS属性
+$('#div').css('color')
+
+// 设置单个CSS属性
+$('#div').css('color', 'red')
+
+// 设置多个CSS属性
+$('#div').css({
+    'color': 'red',
+    'background': 'blue',
+    'font-size': '16px'
+})
+
+// 使用函数设置
+$('#div').css('width', function(index, value) {
+    return parseFloat(value) * 1.2 + 'px';
+})</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">类操作</h3>
+                        <p class="text-gray-400 mb-2">添加、移除、切换CSS类</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 添加类
+$('#div').addClass('active')
+$('#div').addClass('class1 class2')
+
+// 移除类
+$('#div').removeClass('active')
+$('#div').removeClass() // 移除所有类
+
+// 切换类
+$('#div').toggleClass('active')
+$('#div').toggleClass('active', true/false)
+
+// 检查是否有某类
+$('#div').hasClass('active') // 返回 boolean</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">尺寸</h3>
+                        <p class="text-gray-400 mb-2">获取和设置元素尺寸</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 内容尺寸
+$('#div').width()
+$('#div').height()
+$('#div').width(200)
+
+// 包含padding
+$('#div').innerWidth()
+$('#div').innerHeight()
+
+// 包含padding和border
+$('#div').outerWidth()
+$('#div').outerHeight()
+
+// 包含padding、border和margin
+$('#div').outerWidth(true)
+$('#div').outerHeight(true)</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">位置</h3>
+                        <p class="text-gray-400 mb-2">获取和设置元素位置</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 相对于文档的偏移
+$('#div').offset()
+$('#div').offset({ top: 100, left: 200 })
+
+// 相对于父元素的位置
+$('#div').position()
+
+// 滚动条位置
+$(window).scrollTop()
+$(window).scrollLeft()
+$(window).scrollTop(100)</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 事件处理 -->
+            <section id="events" class="mb-12 category-card bg-gray-800 rounded-xl p-6 border border-gray-700">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2 text-indigo-400">
+                    <span>⚡</span> 事件处理
+                </h2>
+                <div class="grid gap-4">
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">事件绑定</h3>
+                        <p class="text-gray-400 mb-2">绑定和解绑事件处理器</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 通用事件绑定
+$('#btn').on('click', function(e) {
+    console.log('点击了');
+});
+
+// 绑定多个事件
+$('#div').on('mouseenter mouseleave', function(e) {
+    $(this).toggleClass('hover');
+});
+
+// 使用对象绑定多个事件
+$('#div').on({
+    mouseenter: function() { },
+    mouseleave: function() { },
+    click: function() { }
+});
+
+// 事件委托
+$('#list').on('click', 'li', function() {
+    console.log($(this).text());
+});
+
+// 传递数据
+$('#btn').on('click', { name: 'John' }, function(e) {
+    console.log(e.data.name);
+});
+
+// 解绑事件
+$('#btn').off('click')
+$('#btn').off('click', handlerFunction)
+$('#btn').off() // 解绑所有事件
+
+// 只执行一次
+$('#btn').one('click', function() {
+    console.log('只执行一次');
+});</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">常用事件快捷方法</h3>
+                        <p class="text-gray-400 mb-2">常用事件的快捷绑定方式</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 鼠标事件
+$('#div').click(fn)
+$('#div').dblclick(fn)
+$('#div').mouseenter(fn)
+$('#div').mouseleave(fn)
+$('#div').mouseover(fn)
+$('#div').mouseout(fn)
+$('#div').mousemove(fn)
+$('#div').mousedown(fn)
+$('#div').mouseup(fn)
+$('#div').hover(enterFn, leaveFn)
+
+// 键盘事件
+$('#input').keydown(fn)
+$('#input').keyup(fn)
+$('#input').keypress(fn)
+
+// 表单事件
+$('#input').focus(fn)
+$('#input').blur(fn)
+$('#input').change(fn)
+$('#input').select(fn)
+$('#form').submit(fn)
+
+// 窗口事件
+$(window).resize(fn)
+$(window).scroll(fn)
+
+// 文档就绪
+$(document).ready(fn)
+$(fn) // 简写</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">事件对象</h3>
+                        <p class="text-gray-400 mb-2">事件对象的常用属性和方法</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">$('#div').on('click', function(e) {
+    // 事件类型
+    e.type  // 'click'
+    
+    // 触发事件的元素
+    e.target
+    e.currentTarget
+    
+    // 鼠标位置
+    e.pageX, e.pageY  // 相对于文档
+    e.clientX, e.clientY  // 相对于视口
+    
+    // 按键信息
+    e.which  // 键码或鼠标按钮
+    e.metaKey, e.ctrlKey, e.shiftKey, e.altKey
+    
+    // 阻止默认行为
+    e.preventDefault()
+    
+    // 阻止冒泡
+    e.stopPropagation()
+    
+    // 阻止默认行为和冒泡
+    e.stopImmediatePropagation()
+    
+    // 相关元素(mouseover/mouseout)
+    e.relatedTarget
+});</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">手动触发事件</h3>
+                        <p class="text-gray-400 mb-2">通过代码触发事件</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 触发事件
+$('#btn').trigger('click')
+$('#btn').click() // 快捷方式
+
+// 触发并传递数据
+$('#btn').trigger('click', [param1, param2])
+
+// 只触发事件处理器,不触发默认行为
+$('#btn').triggerHandler('click')
+
+// 自定义事件
+$('#div').on('myEvent', function(e, data) {
+    console.log(data);
+});
+$('#div').trigger('myEvent', { msg: 'hello' });</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 动画效果 -->
+            <section id="effects" class="mb-12 category-card bg-gray-800 rounded-xl p-6 border border-gray-700">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2 text-indigo-400">
+                    <span>✨</span> 动画效果
+                </h2>
+                <div class="grid gap-4">
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">显示隐藏</h3>
+                        <p class="text-gray-400 mb-2">控制元素的显示与隐藏</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 显示
+$('#div').show()
+$('#div').show(400)  // 400ms
+$('#div').show('slow')  // 600ms
+$('#div').show('fast')  // 200ms
+
+// 隐藏
+$('#div').hide()
+$('#div').hide(400)
+
+// 切换
+$('#div').toggle()
+$('#div').toggle(400)
+
+// 带回调
+$('#div').show(400, function() {
+    console.log('动画完成');
+});</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">淡入淡出</h3>
+                        <p class="text-gray-400 mb-2">透明度渐变效果</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 淡入
+$('#div').fadeIn()
+$('#div').fadeIn(400)
+
+// 淡出
+$('#div').fadeOut()
+$('#div').fadeOut(400)
+
+// 切换
+$('#div').fadeToggle()
+$('#div').fadeToggle(400)
+
+// 渐变到指定透明度
+$('#div').fadeTo(400, 0.5)  // 400ms内透明度变为0.5
+
+// 带回调
+$('#div').fadeIn(400, function() {
+    console.log('淡入完成');
+});</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">滑动效果</h3>
+                        <p class="text-gray-400 mb-2">滑动显示和隐藏</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 向下滑出
+$('#div').slideDown()
+$('#div').slideDown(400)
+
+// 向上收起
+$('#div').slideUp()
+$('#div').slideUp(400)
+
+// 切换
+$('#div').slideToggle()
+$('#div').slideToggle(400)
+
+// 带回调
+$('#div').slideDown(400, function() {
+    console.log('滑动完成');
+});</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">自定义动画</h3>
+                        <p class="text-gray-400 mb-2">创建自定义动画效果</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 基本动画
+$('#div').animate({
+    width: '300px',
+    height: '200px',
+    opacity: 0.5
+}, 400);
+
+// 带缓动函数
+$('#div').animate({
+    left: '250px'
+}, 400, 'swing'); // 或 'linear'
+
+// 带回调
+$('#div').animate({
+    width: '+=50px',  // 相对值
+    height: '-=20px'
+}, 400, function() {
+    console.log('动画完成');
+});
+
+// 链式动画(队列)
+$('#div')
+    .animate({ left: '100px' }, 400)
+    .animate({ top: '100px' }, 400)
+    .animate({ opacity: 0.5 }, 400);</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">动画控制</h3>
+                        <p class="text-gray-400 mb-2">控制动画队列</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 停止当前动画
+$('#div').stop()
+
+// 停止并清空队列
+$('#div').stop(true)
+
+// 停止并跳到动画结束状态
+$('#div').stop(true, true)
+
+// 完成当前动画
+$('#div').finish()
+
+// 延迟
+$('#div').delay(1000).fadeIn()
+
+// 检查是否在动画中
+$('#div').is(':animated')
+
+// 全局禁用动画
+$.fx.off = true;
+
+// 动画间隔(默认13ms)
+$.fx.interval = 10;</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- AJAX -->
+            <section id="ajax" class="mb-12 category-card bg-gray-800 rounded-xl p-6 border border-gray-700">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2 text-indigo-400">
+                    <span>🌐</span> AJAX
+                </h2>
+                <div class="grid gap-4">
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">核心方法 $.ajax()</h3>
+                        <p class="text-gray-400 mb-2">最完整的AJAX请求方法</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">$.ajax({
+    url: '/api/data',
+    method: 'POST',  // 或 type: 'POST'
+    data: { id: 1, name: 'test' },
+    dataType: 'json',  // 期望返回类型
+    contentType: 'application/json',
+    headers: {
+        'Authorization': 'Bearer token'
+    },
+    timeout: 5000,
+    async: true,
+    cache: false,
+    beforeSend: function(xhr) {
+        // 发送前
+    },
+    success: function(data, status, xhr) {
+        console.log(data);
+    },
+    error: function(xhr, status, error) {
+        console.error(error);
+    },
+    complete: function(xhr, status) {
+        // 完成后(无论成功失败)
+    }
+});
+
+// Promise 风格
+$.ajax({ url: '/api/data' })
+    .done(function(data) { })
+    .fail(function(xhr) { })
+    .always(function() { });</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">快捷方法</h3>
+                        <p class="text-gray-400 mb-2">常用AJAX请求的简化写法</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// GET 请求
+$.get('/api/data', { id: 1 }, function(data) {
+    console.log(data);
+}, 'json');
+
+// POST 请求
+$.post('/api/data', { name: 'test' }, function(data) {
+    console.log(data);
+});
+
+// 获取 JSON
+$.getJSON('/api/data', { id: 1 }, function(data) {
+    console.log(data);
+});
+
+// 获取脚本并执行
+$.getScript('/js/plugin.js', function() {
+    console.log('脚本已加载');
+});
+
+// 加载HTML片段
+$('#container').load('/page.html');
+$('#container').load('/page.html #content');  // 只加载部分
+$('#container').load('/page.html', { id: 1 }, function() {
+    console.log('加载完成');
+});</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">全局AJAX设置</h3>
+                        <p class="text-gray-400 mb-2">设置全局默认值和事件</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 设置全局默认值
+$.ajaxSetup({
+    url: '/api/',
+    type: 'POST',
+    dataType: 'json',
+    timeout: 10000,
+    headers: {
+        'X-CSRF-Token': 'token'
+    }
+});
+
+// 全局AJAX事件
+$(document).ajaxStart(function() {
+    $('#loading').show();
+});
+
+$(document).ajaxStop(function() {
+    $('#loading').hide();
+});
+
+$(document).ajaxError(function(e, xhr, settings, error) {
+    console.error('AJAX错误:', error);
+});
+
+$(document).ajaxSuccess(function(e, xhr, settings) {
+    console.log('请求成功');
+});
+
+$(document).ajaxComplete(function(e, xhr, settings) {
+    console.log('请求完成');
+});
+
+$(document).ajaxSend(function(e, xhr, settings) {
+    console.log('开始发送');
+});</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">序列化</h3>
+                        <p class="text-gray-400 mb-2">表单数据序列化</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 序列化为查询字符串
+$('#form').serialize()
+// 输出: "name=John&age=30"
+
+// 序列化为数组
+$('#form').serializeArray()
+// 输出: [{name: "name", value: "John"}, {name: "age", value: "30"}]
+
+// 对象序列化为查询字符串
+$.param({ name: 'John', age: 30 })
+// 输出: "name=John&age=30"
+
+// 深度序列化
+$.param({ user: { name: 'John', age: 30 } }, false)
+// 输出: "user[name]=John&user[age]=30"</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 遍历 -->
+            <section id="traversing" class="mb-12 category-card bg-gray-800 rounded-xl p-6 border border-gray-700">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2 text-indigo-400">
+                    <span>🔄</span> 遍历
+                </h2>
+                <div class="grid gap-4">
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">祖先元素</h3>
+                        <p class="text-gray-400 mb-2">查找父级和祖先元素</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 直接父元素
+$('#div').parent()
+$('#div').parent('.container')
+
+// 所有祖先元素
+$('#div').parents()
+$('#div').parents('.wrapper')
+
+// 直到某元素的祖先
+$('#div').parentsUntil('.container')
+
+// 最近的匹配祖先(包括自身)
+$('#div').closest('.wrapper')
+
+// 定位父元素
+$('#div').offsetParent()</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">后代元素</h3>
+                        <p class="text-gray-400 mb-2">查找子级和后代元素</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 直接子元素
+$('#div').children()
+$('#div').children('.item')
+
+// 所有后代元素(包括文本节点)
+$('#div').contents()
+
+// 查找后代
+$('#div').find('span')
+$('#div').find('*')  // 所有后代</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">兄弟元素</h3>
+                        <p class="text-gray-400 mb-2">查找同级元素</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 所有兄弟元素
+$('#div').siblings()
+$('#div').siblings('.active')
+
+// 下一个兄弟
+$('#div').next()
+$('#div').next('.item')
+
+// 之后所有兄弟
+$('#div').nextAll()
+$('#div').nextAll('.item')
+
+// 直到某元素之前的兄弟
+$('#div').nextUntil('.end')
+
+// 上一个兄弟
+$('#div').prev()
+$('#div').prev('.item')
+
+// 之前所有兄弟
+$('#div').prevAll()
+
+// 直到某元素之前的兄弟
+$('#div').prevUntil('.start')</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">过滤</h3>
+                        <p class="text-gray-400 mb-2">过滤和筛选元素集合</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 过滤匹配的
+$('li').filter('.active')
+$('li').filter(function(index) {
+    return $(this).text().length > 10;
+})
+
+// 过滤不匹配的
+$('li').not('.active')
+
+// 检测是否匹配
+$('li').is('.active')  // 返回 boolean
+
+// 根据索引获取
+$('li').first()
+$('li').last()
+$('li').eq(2)
+$('li').eq(-1)  // 倒数第一个
+
+// 切片
+$('li').slice(2)      // 从索引2开始
+$('li').slice(1, 4)   // 索引1到3
+
+// 包含特定后代的
+$('div').has('p')
+
+// 添加元素到集合
+$('li').add('p').addClass('highlight')</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">遍历方法</h3>
+                        <p class="text-gray-400 mb-2">遍历元素集合</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 遍历jQuery对象
+$('li').each(function(index, element) {
+    console.log(index, $(element).text());
+    // return false; 可中断循环
+});
+
+// 遍历数组或对象(工具方法)
+$.each([1, 2, 3], function(index, value) {
+    console.log(index, value);
+});
+
+$.each({ name: 'John', age: 30 }, function(key, value) {
+    console.log(key, value);
+});
+
+// 转换元素
+$('li').map(function(index, element) {
+    return $(element).text();
+}).get();  // 返回数组
+
+// 返回上一个状态
+$('li').filter('.active').addClass('highlight').end().removeClass('old');</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 工具方法 -->
+            <section id="utilities" class="mb-12 category-card bg-gray-800 rounded-xl p-6 border border-gray-700">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2 text-indigo-400">
+                    <span>🛠️</span> 工具方法
+                </h2>
+                <div class="grid gap-4">
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">类型检测</h3>
+                        <p class="text-gray-400 mb-2">检测变量类型</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 获取类型
+$.type(obj)  // "array", "object", "function", "string", etc.
+
+// 是否为数组
+$.isArray([1, 2, 3])  // true
+
+// 是否为函数
+$.isFunction(fn)  // true
+
+// 是否为数值
+$.isNumeric('123')  // true
+$.isNumeric(123)    // true
+
+// 是否为纯对象
+$.isPlainObject({})  // true
+$.isPlainObject(new Date())  // false
+
+// 是否为空对象
+$.isEmptyObject({})  // true
+
+// 是否为窗口对象
+$.isWindow(window)  // true
+
+// 是否为 jQuery 对象
+obj instanceof jQuery</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">数组和对象</h3>
+                        <p class="text-gray-400 mb-2">数组和对象操作工具</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 合并数组
+$.merge([1, 2], [3, 4])  // [1, 2, 3, 4]
+
+// 转为真正的数组
+$.makeArray($('li'))
+
+// 数组去重(仅DOM元素)
+$.unique(array)
+
+// 查找元素索引
+$.inArray(3, [1, 2, 3, 4])  // 2
+$.inArray(5, [1, 2, 3, 4])  // -1
+
+// 过滤数组
+$.grep([1, 2, 3, 4], function(value) {
+    return value > 2;
+})  // [3, 4]
+
+// 转换数组
+$.map([1, 2, 3], function(value, index) {
+    return value * 2;
+})  // [2, 4, 6]
+
+// 深度合并对象
+$.extend(true, target, obj1, obj2)
+
+// 浅合并对象
+$.extend(target, obj1, obj2)
+
+// 克隆对象
+var clone = $.extend({}, original);
+var deepClone = $.extend(true, {}, original);</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">字符串</h3>
+                        <p class="text-gray-400 mb-2">字符串处理工具</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 去除首尾空白
+$.trim('  hello  ')  // 'hello'
+
+// 解析 JSON
+$.parseJSON('{"name":"John"}')
+
+// 解析 XML
+$.parseXML(xmlString)
+
+// 解析 HTML
+$.parseHTML('&lt;div&gt;content&lt;/div&gt;')
+
+// 全局求值
+$.globalEval('var x = 10;')</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">其他工具</h3>
+                        <p class="text-gray-400 mb-2">其他常用工具方法</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 延迟对象
+var deferred = $.Deferred();
+deferred.resolve('success');
+deferred.reject('error');
+deferred.promise();
+
+// when - 等待多个异步操作
+$.when(ajax1, ajax2).done(function(result1, result2) {
+    console.log('全部完成');
+});
+
+// 代理函数(绑定this)
+var handler = $.proxy(obj.method, obj);
+var handler = $.proxy(function() {}, context);
+
+// 数据存储
+$.data(element, 'key', 'value')
+$.data(element, 'key')
+$.removeData(element, 'key')
+
+// 检查是否包含
+$.contains(container, contained)  // boolean
+
+// 空函数
+$.noop  // function() {}
+
+// 返回当前时间戳
+$.now()  // 等同于 Date.now()
+
+// 无冲突模式
+var $j = $.noConflict();
+$.noConflict(true);  // 完全让出$和jQuery</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 表单 -->
+            <section id="forms" class="mb-12 category-card bg-gray-800 rounded-xl p-6 border border-gray-700">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2 text-indigo-400">
+                    <span>📝</span> 表单
+                </h2>
+                <div class="grid gap-4">
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">表单值操作</h3>
+                        <p class="text-gray-400 mb-2">获取和设置表单元素值</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 获取输入框值
+$('#input').val()
+
+// 设置输入框值
+$('#input').val('新值')
+
+// 获取选中的单选按钮值
+$('input[name="gender"]:checked').val()
+
+// 获取多选框选中的值
+$('input[name="hobby"]:checked').map(function() {
+    return $(this).val();
+}).get()
+
+// 获取下拉框选中值
+$('#select').val()
+
+// 获取多选下拉框选中值(数组)
+$('#multiSelect').val()
+
+// 设置下拉框选中
+$('#select').val('option2')
+
+// 设置复选框/单选框选中
+$('#checkbox').prop('checked', true)
+$('input[name="gender"][value="male"]').prop('checked', true)</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">表单事件</h3>
+                        <p class="text-gray-400 mb-2">处理表单相关事件</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 表单提交
+$('#form').on('submit', function(e) {
+    e.preventDefault();
+    // 处理提交
+    var data = $(this).serialize();
+    console.log(data);
+});
+
+// 输入事件(实时)
+$('#input').on('input', function() {
+    console.log($(this).val());
+});
+
+// 值改变事件
+$('#select').on('change', function() {
+    console.log($(this).val());
+});
+
+// 获得焦点
+$('#input').on('focus', function() {
+    $(this).addClass('focused');
+});
+
+// 失去焦点
+$('#input').on('blur', function() {
+    $(this).removeClass('focused');
+});
+
+// 手动触发焦点
+$('#input').focus();
+$('#input').blur();
+$('#input').select();  // 选中文本</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 属性 -->
+            <section id="attributes" class="mb-12 category-card bg-gray-800 rounded-xl p-6 border border-gray-700">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-2 text-indigo-400">
+                    <span>🏷️</span> 属性
+                </h2>
+                <div class="grid gap-4">
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">HTML属性 attr()</h3>
+                        <p class="text-gray-400 mb-2">操作HTML属性</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 获取属性
+$('#link').attr('href')
+
+// 设置单个属性
+$('#link').attr('href', 'https://example.com')
+
+// 设置多个属性
+$('#img').attr({
+    src: 'image.jpg',
+    alt: '图片',
+    title: '标题'
+})
+
+// 使用函数设置
+$('#link').attr('href', function(index, oldValue) {
+    return oldValue + '?v=1';
+})
+
+// 移除属性
+$('#link').removeAttr('target')
+$('#input').removeAttr('disabled readonly')</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">DOM属性 prop()</h3>
+                        <p class="text-gray-400 mb-2">操作DOM属性(布尔属性推荐用prop)</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// 获取属性
+$('#checkbox').prop('checked')  // true/false
+$('#input').prop('disabled')
+
+// 设置属性
+$('#checkbox').prop('checked', true)
+$('#input').prop('disabled', true)
+$('#select option:first').prop('selected', true)
+
+// 设置多个属性
+$('#input').prop({
+    disabled: true,
+    readonly: true
+})
+
+// 移除属性
+$('#checkbox').removeProp('checked')
+
+// attr vs prop 区别
+// attr: 获取HTML属性的初始值
+// prop: 获取DOM属性的当前值
+$('#checkbox').attr('checked')  // "checked" 或 undefined
+$('#checkbox').prop('checked')  // true 或 false</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+
+                    <div class="method-item">
+                        <h3 class="text-lg font-semibold text-purple-300">数据属性 data()</h3>
+                        <p class="text-gray-400 mb-2">操作自定义数据(data-*属性)</p>
+                        <div class="code-block">
+                            <pre class="p-4 text-sm"><code class="text-green-300">// HTML: &lt;div id="user" data-user-id="123" data-role="admin"&gt;
+
+// 获取数据
+$('#user').data('userId')  // 123 (自动驼峰转换)
+$('#user').data('role')    // "admin"
+$('#user').data()          // { userId: 123, role: "admin" }
+
+// 设置数据(不会改变HTML属性)
+$('#user').data('name', 'John')
+$('#user').data({ age: 30, city: 'NYC' })
+
+// 移除数据
+$('#user').removeData('name')
+$('#user').removeData()  // 移除所有
+
+// 注意: data()设置的值存在内存中
+// 不会反映到HTML的data-*属性上
+// 如需修改HTML属性,使用attr()
+$('#user').attr('data-user-id', '456')</code></pre>
+                            <button class="copy-btn bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded text-sm">复制</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 页脚 -->
+            <footer class="text-center text-gray-500 py-8 border-t border-gray-700">
+                <p>jQuery 速查手册 | 快速学习、高效开发</p>
+                <p class="mt-2 text-sm">提示：点击代码块右上角按钮可复制代码</p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- 回到顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-indigo-600 hover:bg-indigo-500 text-white w-12 h-12 rounded-full shadow-lg hidden items-center justify-center text-xl transition-all">
+        ↑
+    </button>
+
+    <!-- Toast 提示 -->
+    <div id="toast" class="fixed bottom-20 right-8 bg-green-600 text-white px-4 py-2 rounded-lg shadow-lg hidden transition-all">
+        已复制到剪贴板！
+    </div>
+
+    <script>
+        // 搜索功能
+        const searchInput = document.getElementById('searchInput');
+        const searchCount = document.getElementById('searchCount');
+        const methodItems = document.querySelectorAll('.method-item');
+        const sections = document.querySelectorAll('section');
+
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            // 移除之前的高亮
+            document.querySelectorAll('.highlight').forEach(el => {
+                el.outerHTML = el.textContent;
+            });
+
+            if (!searchTerm) {
+                // 显示所有
+                methodItems.forEach(item => item.style.display = '');
+                sections.forEach(section => section.style.display = '');
+                searchCount.textContent = '';
+                return;
+            }
+
+            sections.forEach(section => {
+                const items = section.querySelectorAll('.method-item');
+                let sectionVisible = false;
+
+                items.forEach(item => {
+                    const text = item.textContent.toLowerCase();
+                    const code = item.querySelector('code');
+                    
+                    if (text.includes(searchTerm)) {
+                        item.style.display = '';
+                        sectionVisible = true;
+                        visibleCount++;
+
+                        // 高亮匹配文本(仅在标题和描述中)
+                        const title = item.querySelector('h3');
+                        const desc = item.querySelector('p');
+                        [title, desc].forEach(el => {
+                            if (el) {
+                                const regex = new RegExp(`(${searchTerm})`, 'gi');
+                                el.innerHTML = el.textContent.replace(regex, '<span class="highlight">$1</span>');
+                            }
+                        });
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                section.style.display = sectionVisible ? '' : 'none';
+            });
+
+            searchCount.textContent = `${visibleCount} 个结果`;
+        });
+
+        // 复制功能
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const code = this.parentElement.querySelector('code').textContent;
+                navigator.clipboard.writeText(code).then(() => {
+                    showToast('已复制到剪贴板！');
+                });
+            });
+        });
+
+        // Toast 提示
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2000);
+        }
+
+        // 回到顶部
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTop.classList.remove('hidden');
+                backToTop.classList.add('flex');
+            } else {
+                backToTop.classList.add('hidden');
+                backToTop.classList.remove('flex');
+            }
+        });
+
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // 导航高亮
+        const navLinks = document.querySelectorAll('.nav-link');
+        const observerOptions = {
+            rootMargin: '-20% 0px -80% 0px'
+        };
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    const activeLink = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+                    if (activeLink) activeLink.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => observer.observe(section));
+
+        // 平滑滚动
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').slice(1);
+                const target = document.getElementById(targetId);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // 键盘快捷键
+        document.addEventListener('keydown', function(e) {
+            // Ctrl/Cmd + K 聚焦搜索框
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                searchInput.focus();
+            }
+            // ESC 清空搜索
+            if (e.key === 'Escape') {
+                searchInput.value = '';
+                searchInput.dispatchEvent(new Event('input'));
+                searchInput.blur();
+            }
+        });
+    </script>
+</body>
+</html>

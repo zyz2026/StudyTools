@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTTP 协议详解与报文格式指南</title>
+    <style>
+        :root {
+            --primary-color: #0066cc;
+            --secondary-color: #f0f4f8;
+            --text-color: #333333;
+            --heading-color: #1a202c;
+            --code-bg: #1e1e1e;
+            --code-text: #d4d4d4;
+            --accent-blue: #3b82f6;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --border-color: #e2e8f0;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        /* 导航栏 */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* 主体布局 */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        section {
+            margin-bottom: 5rem;
+            scroll-margin-top: 80px; /* 为锚点定位留出空间 */
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--heading-color);
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+            color: var(--heading-color);
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin: 1.5rem 0 1rem;
+            color: var(--heading-color);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+            color: #4a5568;
+        }
+
+        /* 英雄区域 */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: radial-gradient(circle at center, var(--secondary-color) 0%, #fff 70%);
+            border-radius: 1rem;
+            margin-bottom: 4rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* 报文展示区 - 核心功能 */
+        .message-diagram {
+            background: var(--code-bg);
+            border-radius: 8px;
+            padding: 1.5rem;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            box-shadow: var(--card-shadow);
+            position: relative;
+        }
+
+        .message-diagram::before {
+            content: attr(data-label);
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: rgba(255,255,255,0.1);
+            color: #888;
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-bottom-left-radius: 8px;
+            font-family: monospace;
+        }
+
+        pre {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.95rem;
+            color: var(--code-text);
+        }
+
+        code {
+            display: block;
+        }
+
+        /* 报文结构标注 */
+        .annotation {
+            color: #6a9955; /* 绿色注释 */
+            font-style: italic;
+        }
+
+        .token-method { color: #569cd6; font-weight: bold; } /* 蓝色 */
+        .token-path { color: #ce9178; } /* 橙色 */
+        .token-version { color: #808080; } /* 灰色 */
+        .token-header-name { color: #9cdcfe; } /* 浅蓝 */
+        .token-header-val { color: #ce9178; }
+        .token-status { color: #4ec9b0; font-weight: bold; } /* 青色 */
+        .token-phrase { color: #ce9178; }
+
+        /* 报文结构图示说明 */
+        .structure-breakdown {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .structure-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .structure-card h4 {
+            margin-bottom: 0.5rem;
+            color: var(--heading-color);
+        }
+
+        .structure-card p {
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        /* 表格样式 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--secondary-color);
+            font-weight: 600;
+            color: var(--heading-color);
+        }
+
+        tr:hover td {
+            background-color: #f8fafc;
+        }
+
+        /* 标签 Badge */
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .badge-get { background: #dbeafe; color: #1e40af; }
+        .badge-post { background: #fee2e2; color: #991b1b; }
+        .badge-put { background: #fef3c7; color: #92400e; }
+        .badge-del { background: #f3f4f6; color: #374151; }
+        .badge-200 { background: #d1fae5; color: #065f46; }
+        .badge-300 { background: #ffedd5; color: #9a3412; }
+        .badge-400 { background: #fee2e2; color: #991b1b; }
+        .badge-500 { background: #f3f4f6; color: #1f2937; }
+
+        /* 页脚 */
+        footer {
+            background: var(--secondary-color);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* 简化：移动端隐藏菜单，实际项目可用汉堡菜单 */
+            }
+            h1 { font-size: 2rem; }
+            main { padding: 2rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">HTTP Guide</a>
+            <div class="nav-links">
+                <a href="#intro">概述</a>
+                <a href="#request-format">请求报文</a>
+                <a href="#response-format">响应报文</a>
+                <a href="#methods">请求方法</a>
+                <a href="#status">状态码</a>
+                <a href="#headers">常用头部</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>HTTP 协议完全指南</h1>
+            <p>超文本传输协议 是现代互联网通信的基石。本文档详细解析 HTTP 的工作原理，特别是<strong>请求与响应报文</strong>的内部结构。</p>
+        </section>
+
+        <!-- Introduction -->
+        <section id="intro">
+            <h2>1. HTTP 协议概述</h2>
+            <p>HTTP 是一个基于 TCP/IP 的应用层协议。它规定了客户端（通常是浏览器）与服务器之间如何通信。</p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                <div class="structure-card" style="flex: 1; min-width: 280px;">
+                    <h4>📡 无状态</h4>
+                    <p>协议对于事务处理没有记忆能力，每次请求都需要携带所有必要信息。后续通过 Cookies/Session 解决。</p>
+                </div>
+                <div class="structure-card" style="flex: 1; min-width: 280px;">
+                    <h4>👁️ 请求/响应模型</h4>
+                    <p>客户端发起请求，服务器返回响应。一问一答，简单直接。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Request Message Format -->
+        <section id="request-format">
+            <h2>2. HTTP 请求报文格式</h2>
+            <p>当你在浏览器地址栏输入 URL 并回车时，浏览器会向服务器发送一个请求报文。报文由四个主要部分组成。</p>
+
+            <h3>2.1 请求报文示例</h3>
+            <!-- 模拟一个真实的 HTTP Request 包 -->
+            <div class="message-diagram" data-label="HTTP Request Example">
+<pre><code><span class="token-method">POST</span> <span class="token-path">/api/login</span> <span class="token-version">HTTP/1.1</span>        <span class="annotation">&lt;-- 请求行</span>
+<span class="token-header-name">Host</span>: <span class="token-header-val">www.example.com</span>           <span class="annotation">&lt;-- 请求头</span>
+<span class="token-header-name">User-Agent</span>: <span class="token-header-val">Mozilla/5.0...</span>
+<span class="token-header-name">Accept</span>: <span class="token-header-val">application/json</span>
+<span class="token-header-name">Content-Type</span>: <span class="token-header-val">application/json</span>
+<span class="token-header-name">Content-Length</span>: <span class="token-header-val">24</span>
+                                            <span class="annotation">&lt;-- 空行 (CRLF)</span>
+{"user": "admin", "pwd": "***"}             <span class="annotation">&lt;-- 请求体</span></code></pre>
+            </div>
+
+            <h3>2.2 结构拆解</h3>
+            <div class="structure-breakdown">
+                <div class="structure-card">
+                    <h4>请求行</h4>
+                    <p>包含：<strong>方法</strong> (GET/POST)、<strong>URL</strong> (资源路径)、<strong>协议版本</strong>。例如：<code>GET /index.html HTTP/1.1</code></p>
+                </div>
+                <div class="structure-card">
+                    <h4>请求头</h4>
+                    <p>键值对形式，传递附加信息（如缓存控制、客户端身份、内容类型等）。格式：<code>Name: Value</code></p>
+                </div>
+                <div class="structure-card">
+                    <h4>空行</h4>
+                    <p>一个回车换行符（CRLF），用于<strong>分隔头部和主体</strong>。这是 HTTP 协议语法要求的。</p>
+                </div>
+                <div class="structure-card">
+                    <h4>请求体</h4>
+                    <p>仅在 POST/PUT 等方法中存在。包含要发送给服务器的数据（如表单数据、JSON 字符串）。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Response Message Format -->
+        <section id="response-format">
+            <h2>3. HTTP 响应报文格式</h2>
+            <p>服务器接收并处理请求后，会返回响应报文。结构上与请求报文类似，但第一行不同。</p>
+
+            <h3>3.1 响应报文示例</h3>
+            <!-- 模拟一个真实的 HTTP Response 包 -->
+            <div class="message-diagram" data-label="HTTP Response Example">
+<pre><code><span class="token-version">HTTP/1.1</span> <span class="token-status">200</span> <span class="token-phrase">OK</span>                 <span class="annotation">&lt;-- 状态行</span>
+<span class="token-header-name">Date</span>: <span class="token-header-val">Wed, 25 Oct 2023 10:00:00 GMT</span>
+<span class="token-header-name">Server</span>: <span class="token-header-val">Apache/2.4.41 (Ubuntu)</span>
+<span class="token-header-name">Content-Type</span>: <span class="token-header-val">text/html; charset=utf-8</span>
+<span class="token-header-name">Content-Length</span>: <span class="token-header-val">345</span>
+                                            <span class="annotation">&lt;-- 空行</span>
+&lt;!DOCTYPE html&gt;                           <span class="annotation">&lt;-- 响应体</span>
+&lt;html&gt;
+&lt;head&gt;&lt;title&gt;Hello&lt;/title&gt;&lt;/head&gt;
+&lt;body&gt;...&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+
+            <h3>3.2 结构拆解</h3>
+            <div class="structure-breakdown">
+                <div class="structure-card">
+                    <h4>状态行</h4>
+                    <p>包含：<strong>协议版本</strong>、<strong>状态码</strong> (如 200, 404)、<strong>状态短语</strong> (如 OK, Not Found)。</p>
+                </div>
+                <div class="structure-card">
+                    <h4>响应头</h4>
+                    <p>描述服务器的信息、返回数据的类型和长度、缓存策略等。</p>
+                </div>
+                <div class="structure-card">
+                    <h4>空行</h4>
+                    <p>同样用于分隔头部和主体。</p>
+                </div>
+                <div class="structure-card">
+                    <h4>响应体</h4>
+                    <p>服务器返回的实际资源数据，通常是 HTML 文件、图片、JSON 数据或二进制流。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Request Methods -->
+        <section id="methods">
+            <h2>4. 常见请求方法</h2>
+            <p>HTTP 定义了多种操作资源的方法。最常见的是 GET 和 POST。</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>方法</th>
+                        <th>描述</th>
+                        <th>是否包含请求体</th>
+                        <th>用途</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="badge badge-get">GET</span></td>
+                        <td>请求获取指定资源</td>
+                        <td>无 (通常)</td>
+                        <td>读取数据、打开网页</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-post">POST</span></td>
+                        <td>提交实体数据</td>
+                        <td>有</td>
+                        <td>表单提交、新建资源</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-put">PUT</span></td>
+                        <td>上传/更新全部内容</td>
+                        <td>有</td>
+                        <td>更新整个资源</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-del">DELETE</span></td>
+                        <td>请求删除指定资源</td>
+                        <td>无/有</td>
+                        <td>删除资源</td>
+                    </tr>
+                    <tr>
+                        <td><span class="badge badge-get">HEAD</span></td>
+                        <td>只获取响应头</td>
+                        <td>无</td>
+                        <td>检查资源是否存在或大小</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Status Codes -->
+        <section id="status">
+            <h2>5. 响应状态码</h2>
+            <p>状态码由三位数字组成，第一位数字定义了响应的类别。</p>
+            <div class="structure-breakdown">
+                <div class="structure-card" style="border-left-color: var(--accent-green);">
+                    <h4>1xx 信息性</h4>
+                    <p>服务器已收到请求，正在处理。如 <code>100 Continue</code>。</p>
+                </div>
+                <div class="structure-card" style="border-left-color: var(--accent-blue);">
+                    <h4>2xx 成功</h4>
+                    <p>请求已成功处理。如 <code>200 OK</code>, <code>201 Created</code>, <code>204 No Content</code>。</p>
+                </div>
+                <div class="structure-card" style="border-left-color: var(--accent-blue);">
+                    <h4>3xx 重定向</h4>
+                    <p>需要进一步操作以完成请求。如 <code>301 Moved Permanently</code>, <code>302 Found</code>。</p>
+                </div>
+                <div class="structure-card" style="border-left-color: var(--accent-red);">
+                    <h4>4xx 客户端错误</h4>
+                    <p>请求包含错误或无法完成。如 <code>400 Bad Request</code>, <code>404 Not Found</code>。</p>
+                </div>
+                <div class="structure-card" style="border-left-color: #6b7280;">
+                    <h4>5xx 服务器错误</h4>
+                    <p>服务器在处理请求时发生了错误。如 <code>500 Internal Server Error</code>。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Common Headers -->
+        <section id="headers">
+            <h2>6. 常用头部字段</h2>
+            <p>头部字段是报文元数据的核心，分为通用头部、请求头部、响应头部和实体头部。</p>
+            
+            <h3>重要实体头部</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Header 名称</th>
+                        <th>类型</th>
+                        <th>说明</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Content-Type</strong></td>
+                        <td>请求/响应</td>
+                        <td>告知接收者数据的媒体类型。例如：<code>text/html</code>, <code>application/json</code>, <code>image/jpeg</code>。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Content-Length</strong></td>
+                        <td>请求/响应</td>
+                        <td>表示请求体或响应体的大小（字节数）。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>User-Agent</strong></td>
+                        <td>请求</td>
+                        <td>识别发起请求的客户端软件（浏览器名称、版本、操作系统）。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Host</strong></td>
+                        <td>请求</td>
+                        <td>指定服务器的域名和端口号（虚拟主机托管的关键）。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Set-Cookie</strong></td>
+                        <td>响应</td>
+                        <td>服务器向客户端发送 Cookie，用于状态管理。</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2023 HTTP 协议学习指南 | 基于 HTML5 & CSS3 构建</p>
+    </footer>
+
+</body>
+</html>

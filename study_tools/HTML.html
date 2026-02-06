@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="zh-CN"></html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML 知识点速查手册</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #334155;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --code-bg: #1e293b;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        nav {
+            background: var(--card-bg);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        nav a {
+            color: var(--primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        nav a:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        section {
+            margin-bottom: 3rem;
+        }
+        
+        section h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid var(--primary);
+            display: inline-block;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+        
+        .card h3 {
+            color: var(--secondary);
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        
+        .card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        
+        code {
+            background: var(--code-bg);
+            color: #e2e8f0;
+            padding: 0.8rem 1rem;
+            border-radius: 8px;
+            display: block;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            white-space: pre;
+        }
+        
+        .inline-code {
+            display: inline;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        th {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background: #f1f5f9;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            margin: 0.2rem;
+        }
+        
+        .tip {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1rem 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+            background: var(--card-bg);
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📄 HTML 知识点速查手册</h1>
+        <p>快速学习 · 高效记忆 · 便捷查阅</p>
+    </header>
+    
+    <nav>
+        <a href="#basic">基础结构</a>
+        <a href="#text">文本标签</a>
+        <a href="#list">列表</a>
+        <a href="#link">链接与图片</a>
+        <a href="#table">表格</a>
+        <a href="#form">表单</a>
+        <a href="#semantic">语义化</a>
+        <a href="#media">多媒体</a>
+        <a href="#attr">全局属性</a>
+        <a href="#entity">特殊字符</a>
+    </nav>
+    
+    <main>
+        <!-- 基础结构 -->
+        <section id="basic">
+            <h2>🏗️ HTML 基础结构</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>文档声明</h3>
+                    <p>告诉浏览器使用 HTML5 标准解析</p>
+                    <code>&lt;!DOCTYPE html&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>基本骨架</h3>
+                    <p>每个 HTML 文档的必备结构</p>
+                    <code>&lt;html lang="zh-CN"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;标题&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    内容
+  &lt;/body&gt;
+&lt;/html&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>常用 meta 标签</h3>
+                    <p>设置页面元信息</p>
+                    <code>&lt;!-- 字符编码 --&gt;
+&lt;meta charset="UTF-8"&gt;
+
+&lt;!-- 视口设置(响应式) --&gt;
+&lt;meta name="viewport" 
+  content="width=device-width, 
+  initial-scale=1.0"&gt;
+
+&lt;!-- 页面描述 --&gt;
+&lt;meta name="description" 
+  content="描述"&gt;
+
+&lt;!-- 关键词 --&gt;
+&lt;meta name="keywords" 
+  content="关键词"&gt;</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 文本标签 -->
+        <section id="text">
+            <h2>📝 文本标签</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>标题标签</h3>
+                    <p>h1-h6，重要性依次递减</p>
+                    <code>&lt;h1&gt;一级标题&lt;/h1&gt;
+&lt;h2&gt;二级标题&lt;/h2&gt;
+&lt;h3&gt;三级标题&lt;/h3&gt;
+...
+&lt;h6&gt;六级标题&lt;/h6&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>段落与换行</h3>
+                    <p>文本内容的基本组织</p>
+                    <code>&lt;p&gt;这是一个段落&lt;/p&gt;
+&lt;br&gt; &lt;!-- 换行 --&gt;
+&lt;hr&gt; &lt;!-- 水平线 --&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>文本格式化</h3>
+                    <p>强调、加粗、斜体等</p>
+                    <code>&lt;strong&gt;重要文本&lt;/strong&gt;
+&lt;em&gt;强调文本&lt;/em&gt;
+&lt;b&gt;粗体&lt;/b&gt;
+&lt;i&gt;斜体&lt;/i&gt;
+&lt;u&gt;下划线&lt;/u&gt;
+&lt;s&gt;删除线&lt;/s&gt;
+&lt;mark&gt;高亮&lt;/mark&gt;
+&lt;small&gt;小号文本&lt;/small&gt;
+&lt;sub&gt;下标&lt;/sub&gt;
+&lt;sup&gt;上标&lt;/sup&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>引用标签</h3>
+                    <p>引用内容的语义化表示</p>
+                    <code>&lt;blockquote&gt;
+  块级引用
+&lt;/blockquote&gt;
+
+&lt;q&gt;行内引用&lt;/q&gt;
+
+&lt;cite&gt;作品标题&lt;/cite&gt;
+
+&lt;abbr title="全称"&gt;
+  缩写
+&lt;/abbr&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>代码相关</h3>
+                    <p>展示代码和预格式化文本</p>
+                    <code>&lt;code&gt;行内代码&lt;/code&gt;
+
+&lt;pre&gt;预格式化文本
+  保留空格和换行&lt;/pre&gt;
+
+&lt;kbd&gt;键盘输入&lt;/kbd&gt;
+&lt;samp&gt;程序输出&lt;/samp&gt;
+&lt;var&gt;变量&lt;/var&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>容器标签</h3>
+                    <p>用于布局和样式控制</p>
+                    <code>&lt;div&gt;块级容器&lt;/div&gt;
+
+&lt;span&gt;行内容器&lt;/span&gt;</code>
+                    <div class="tip">💡 div 独占一行，span 不换行</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 列表 -->
+        <section id="list">
+            <h2>📋 列表</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>无序列表</h3>
+                    <p>项目符号列表</p>
+                    <code>&lt;ul&gt;
+  &lt;li&gt;项目一&lt;/li&gt;
+  &lt;li&gt;项目二&lt;/li&gt;
+  &lt;li&gt;项目三&lt;/li&gt;
+&lt;/ul&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>有序列表</h3>
+                    <p>编号列表</p>
+                    <code>&lt;ol&gt;
+  &lt;li&gt;第一步&lt;/li&gt;
+  &lt;li&gt;第二步&lt;/li&gt;
+  &lt;li&gt;第三步&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- 属性 --&gt;
+&lt;ol start="5" reversed&gt;
+  &lt;li&gt;从5开始倒序&lt;/li&gt;
+&lt;/ol&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>定义列表</h3>
+                    <p>术语和描述</p>
+                    <code>&lt;dl&gt;
+  &lt;dt&gt;术语&lt;/dt&gt;
+  &lt;dd&gt;术语的描述&lt;/dd&gt;
+  
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;超文本标记语言&lt;/dd&gt;
+&lt;/dl&gt;</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 链接与图片 -->
+        <section id="link">
+            <h2>🔗 链接与图片</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>超链接</h3>
+                    <p>页面跳转和锚点</p>
+                    <code>&lt;!-- 外部链接 --&gt;
+&lt;a href="https://example.com"&gt;
+  链接文本
+&lt;/a&gt;
+
+&lt;!-- 新窗口打开 --&gt;
+&lt;a href="url" target="_blank"&gt;
+  新窗口
+&lt;/a&gt;
+
+&lt;!-- 锚点链接 --&gt;
+&lt;a href="#section"&gt;跳转&lt;/a&gt;
+&lt;div id="section"&gt;目标&lt;/div&gt;
+
+&lt;!-- 邮件链接 --&gt;
+&lt;a href="mailto:a@b.com"&gt;
+  发邮件
+&lt;/a&gt;
+
+&lt;!-- 电话链接 --&gt;
+&lt;a href="tel:123456"&gt;
+  打电话
+&lt;/a&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>图片</h3>
+                    <p>插入图像内容</p>
+                    <code>&lt;img src="image.jpg" 
+     alt="图片描述"
+     width="300"
+     height="200"
+     loading="lazy"&gt;
+
+&lt;!-- 响应式图片 --&gt;
+&lt;picture&gt;
+  &lt;source media="(min-width:800px)"
+          srcset="large.jpg"&gt;
+  &lt;source media="(min-width:400px)"
+          srcset="medium.jpg"&gt;
+  &lt;img src="small.jpg" alt="描述"&gt;
+&lt;/picture&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>图片映射</h3>
+                    <p>图片上的可点击区域</p>
+                    <code>&lt;img src="map.jpg" usemap="#mymap"&gt;
+
+&lt;map name="mymap"&gt;
+  &lt;area shape="rect" 
+        coords="0,0,100,100"
+        href="page1.html"&gt;
+  &lt;area shape="circle"
+        coords="200,200,50"
+        href="page2.html"&gt;
+&lt;/map&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>figure 元素</h3>
+                    <p>图片与说明的语义化组合</p>
+                    <code>&lt;figure&gt;
+  &lt;img src="photo.jpg" 
+       alt="照片"&gt;
+  &lt;figcaption&gt;
+    图片说明文字
+  &lt;/figcaption&gt;
+&lt;/figure&gt;</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 表格 -->
+        <section id="table">
+            <h2>📊 表格</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>基本表格</h3>
+                    <p>行列数据展示</p>
+                    <code>&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th&gt;表头1&lt;/th&gt;
+      &lt;th&gt;表头2&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;数据1&lt;/td&gt;
+      &lt;td&gt;数据2&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;td&gt;页脚&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>单元格合并</h3>
+                    <p>跨行跨列</p>
+                    <code>&lt;!-- 跨列 --&gt;
+&lt;td colspan="2"&gt;
+  横跨2列
+&lt;/td&gt;
+
+&lt;!-- 跨行 --&gt;
+&lt;td rowspan="3"&gt;
+  横跨3行
+&lt;/td&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>表格标题</h3>
+                    <p>为表格添加说明</p>
+                    <code>&lt;table&gt;
+  &lt;caption&gt;
+    表格标题
+  &lt;/caption&gt;
+  &lt;tr&gt;...&lt;/tr&gt;
+&lt;/table&gt;</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 表单 -->
+        <section id="form">
+            <h2>📝 表单</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>表单结构</h3>
+                    <p>数据收集的基本框架</p>
+                    <code>&lt;form action="/submit" 
+      method="POST"
+      enctype="multipart/form-data"&gt;
+  &lt;!-- 表单元素 --&gt;
+&lt;/form&gt;</code>
+                    <div class="tip">💡 method: GET(查询) / POST(提交)</div>
+                </div>
+                <div class="card">
+                    <h3>输入类型</h3>
+                    <p>各种 input type</p>
+                    <code>&lt;input type="text"&gt;     文本
+&lt;input type="password"&gt; 密码
+&lt;input type="email"&gt;    邮箱
+&lt;input type="number"&gt;   数字
+&lt;input type="tel"&gt;      电话
+&lt;input type="url"&gt;      网址
+&lt;input type="date"&gt;     日期
+&lt;input type="time"&gt;     时间
+&lt;input type="color"&gt;    颜色
+&lt;input type="range"&gt;    滑块
+&lt;input type="file"&gt;     文件
+&lt;input type="hidden"&gt;   隐藏
+&lt;input type="search"&gt;   搜索</code>
+                </div>
+                <div class="card">
+                    <h3>选择控件</h3>
+                    <p>单选、多选、下拉</p>
+                    <code>&lt;!-- 单选 --&gt;
+&lt;input type="radio" 
+       name="gender" value="m"&gt;男
+&lt;input type="radio" 
+       name="gender" value="f"&gt;女
+
+&lt;!-- 多选 --&gt;
+&lt;input type="checkbox" 
+       name="hobby" value="read"&gt;
+阅读
+
+&lt;!-- 下拉 --&gt;
+&lt;select name="city"&gt;
+  &lt;option value=""&gt;请选择&lt;/option&gt;
+  &lt;option value="bj"&gt;北京&lt;/option&gt;
+  &lt;option value="sh"&gt;上海&lt;/option&gt;
+&lt;/select&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>文本域与标签</h3>
+                    <p>多行文本和表单标签</p>
+                    <code>&lt;!-- 多行文本 --&gt;
+&lt;textarea name="content"
+          rows="5" 
+          cols="30"&gt;
+&lt;/textarea&gt;
+
+&lt;!-- 标签关联 --&gt;
+&lt;label for="username"&gt;
+  用户名
+&lt;/label&gt;
+&lt;input type="text" 
+       id="username"&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>按钮</h3>
+                    <p>提交、重置、普通按钮</p>
+                    <code>&lt;!-- 提交按钮 --&gt;
+&lt;input type="submit" 
+       value="提交"&gt;
+&lt;button type="submit"&gt;
+  提交
+&lt;/button&gt;
+
+&lt;!-- 重置按钮 --&gt;
+&lt;input type="reset" 
+       value="重置"&gt;
+
+&lt;!-- 普通按钮 --&gt;
+&lt;button type="button"&gt;
+  点击
+&lt;/button&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>表单属性</h3>
+                    <p>常用输入属性</p>
+                    <code>placeholder="提示文字"
+required        必填
+disabled        禁用
+readonly        只读
+autofocus       自动聚焦
+autocomplete    自动完成
+maxlength="10"  最大长度
+minlength="3"   最小长度
+min="0"         最小值
+max="100"       最大值
+step="5"        步长
+pattern="正则"  验证模式
+multiple        多选/多文件</code>
+                </div>
+                <div class="card">
+                    <h3>表单分组</h3>
+                    <p>fieldset 和 legend</p>
+                    <code>&lt;fieldset&gt;
+  &lt;legend&gt;个人信息&lt;/legend&gt;
+  &lt;label&gt;姓名:
+    &lt;input type="text"&gt;
+  &lt;/label&gt;
+  &lt;label&gt;年龄:
+    &lt;input type="number"&gt;
+  &lt;/label&gt;
+&lt;/fieldset&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>数据列表</h3>
+                    <p>输入建议</p>
+                    <code>&lt;input list="browsers"&gt;
+&lt;datalist id="browsers"&gt;
+  &lt;option value="Chrome"&gt;
+  &lt;option value="Firefox"&gt;
+  &lt;option value="Safari"&gt;
+&lt;/datalist&gt;</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 语义化标签 -->
+        <section id="semantic">
+            <h2>🏷️ 语义化标签 (HTML5)</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>页面结构</h3>
+                    <p>语义化布局标签</p>
+                    <code>&lt;header&gt;页头&lt;/header&gt;
+&lt;nav&gt;导航&lt;/nav&gt;
+&lt;main&gt;主要内容&lt;/main&gt;
+&lt;aside&gt;侧边栏&lt;/aside&gt;
+&lt;footer&gt;页脚&lt;/footer&gt;
+&lt;section&gt;章节&lt;/section&gt;
+&lt;article&gt;文章&lt;/article&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>结构示意</h3>
+                    <p>典型页面布局</p>
+                    <code>┌─────────────────────┐
+│      &lt;header&gt;       │
+├─────────────────────┤
+│        &lt;nav&gt;        │
+├───────────┬─────────┤
+│           │         │
+│  &lt;main&gt;   │ &lt;aside&gt; │
+│           │         │
+├───────────┴─────────┤
+│      &lt;footer&gt;       │
+└─────────────────────┘</code>
+                </div>
+                <div class="card">
+                    <h3>其他语义标签</h3>
+                    <p>增强内容语义</p>
+                    <code>&lt;time datetime="2024-01-01"&gt;
+  元旦
+&lt;/time&gt;
+
+&lt;address&gt;
+  联系信息
+&lt;/address&gt;
+
+&lt;details&gt;
+  &lt;summary&gt;点击展开&lt;/summary&gt;
+  隐藏的内容
+&lt;/details&gt;
+
+&lt;dialog open&gt;
+  对话框内容
+&lt;/dialog&gt;
+
+&lt;progress value="70" max="100"&gt;
+&lt;/progress&gt;
+
+&lt;meter value="0.6"&gt;60%&lt;/meter&gt;</code>
+                </div>
+            </div>
+            <div class="tip" style="margin-top: 1.5rem;">
+                💡 语义化优势：提升 SEO、增强可访问性、代码更易维护
+            </div>
+        </section>
+
+        <!-- 多媒体 -->
+        <section id="media">
+            <h2>🎬 多媒体</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>音频</h3>
+                    <p>嵌入音频内容</p>
+                    <code>&lt;audio controls&gt;
+  &lt;source src="audio.mp3" 
+          type="audio/mpeg"&gt;
+  &lt;source src="audio.ogg" 
+          type="audio/ogg"&gt;
+  浏览器不支持音频
+&lt;/audio&gt;
+
+&lt;!-- 属性 --&gt;
+controls  显示控件
+autoplay  自动播放
+loop      循环播放
+muted     静音
+preload   预加载</code>
+                </div>
+                <div class="card">
+                    <h3>视频</h3>
+                    <p>嵌入视频内容</p>
+                    <code>&lt;video controls 
+       width="640" 
+       height="360"
+       poster="cover.jpg"&gt;
+  &lt;source src="video.mp4" 
+          type="video/mp4"&gt;
+  &lt;source src="video.webm" 
+          type="video/webm"&gt;
+  浏览器不支持视频
+&lt;/video&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>嵌入内容</h3>
+                    <p>iframe 和 embed</p>
+                    <code>&lt;!-- 嵌入网页 --&gt;
+&lt;iframe src="page.html"
+        width="600"
+        height="400"
+        frameborder="0"&gt;
+&lt;/iframe&gt;
+
+&lt;!-- 嵌入外部资源 --&gt;
+&lt;embed src="file.pdf"
+       type="application/pdf"
+       width="600"
+       height="400"&gt;
+
+&lt;!-- 嵌入对象 --&gt;
+&lt;object data="file.swf"
+        type="application/x-shockwave-flash"&gt;
+&lt;/object&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>Canvas 画布</h3>
+                    <p>图形绘制区域</p>
+                    <code>&lt;canvas id="myCanvas"
+        width="400"
+        height="300"&gt;
+  浏览器不支持 Canvas
+&lt;/canvas&gt;
+
+&lt;script&gt;
+const ctx = document
+  .getElementById('myCanvas')
+  .getContext('2d');
+ctx.fillStyle = 'red';
+ctx.fillRect(10, 10, 100, 50);
+&lt;/script&gt;</code>
+                </div>
+                <div class="card">
+                    <h3>SVG 矢量图</h3>
+                    <p>可缩放矢量图形</p>
+                    <code>&lt;svg width="100" height="100"&gt;
+  &lt;circle cx="50" cy="50" r="40"
+          fill="blue"/&gt;
+  &lt;rect x="10" y="10" 
+        width="30" height="30"
+        fill="red"/&gt;
+  &lt;line x1="0" y1="0" 
+        x2="100" y2="100"
+        stroke="green"/&gt;
+&lt;/svg&gt;</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 全局属性 -->
+        <section id="attr">
+            <h2>⚙️ 全局属性</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>属性</th>
+                        <th>说明</th>
+                        <th>示例</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code class="inline-code">id</code></td>
+                        <td>唯一标识符</td>
+                        <td><code class="inline-code">id="header"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline-code">class</code></td>
+                        <td>类名（可多个）</td>
+                        <td><code class="inline-code">class="btn primary"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline-code">style</code></td>
+                        <td>内联样式</td>
+                        <td><code class="inline-code">style="color: red;"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline-code">title</code></td>
+                        <td>鼠标悬停提示</td>
+                        <td><code class="inline-code">title="提示文字"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline-code">data-*</code></td>
+                        <td>自定义数据属性</td>
+                        <td><code class="inline-code">data-id="123"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline-code">hidden</code></td>
+                        <td>隐藏元素</td>
+                        <td><code class="inline-code">hidden</code></td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline-code">tabindex</code></td>
+                        <td>Tab 键顺序</td>
+                        <td><code class="inline-code">tabindex="1"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline-code">contenteditable</code></td>
+                        <td>可编辑内容</td>
+                        <td><code class="inline-code">contenteditable="true"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline-code">draggable</code></td>
+                        <td>可拖拽</td>
+                        <td><code class="inline-code">draggable="true"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline-code">lang</code></td>
+                        <td>语言</td>
+                        <td><code class="inline-code">lang="zh-CN"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline-code">dir</code></td>
+                        <td>文字方向</td>
+                        <td><code class="inline-code">dir="rtl"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code class="inline-code">spellcheck</code></td>
+                        <td>拼写检查</td>
+                        <td><code class="inline-code">spellcheck="true"</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 特殊字符 -->
+        <section id="entity">
+            <h2>✨ 特殊字符（HTML 实体）</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>字符</th>
+                        <th>实体名称</th>
+                        <th>实体编号</th>
+                        <th>说明</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>&lt;</td><td>&amp;lt;</td><td>&amp;#60;</td><td>小于号</td></tr>
+                    <tr><td>&gt;</td><td>&amp;gt;</td><td>&amp;#62;</td><td>大于号</td></tr>
+                    <tr><td>&amp;</td><td>&amp;amp;</td><td>&amp;#38;</td><td>和号</td></tr>
+                    <tr><td>"</td><td>&amp;quot;</td><td>&amp;#34;</td><td>双引号</td></tr>
+                    <tr><td>'</td><td>&amp;apos;</td><td>&amp;#39;</td><td>单引号</td></tr>
+                    <tr><td>&nbsp;</td><td>&amp;nbsp;</td><td>&amp;#160;</td><td>不换行空格</td></tr>
+                    <tr><td>©</td><td>&amp;copy;</td><td>&amp;#169;</td><td>版权符号</td></tr>
+                    <tr><td>®</td><td>&amp;reg;</td><td>&amp;#174;</td><td>注册商标</td></tr>
+                    <tr><td>™</td><td>&amp;trade;</td><td>&amp;#8482;</td><td>商标</td></tr>
+                    <tr><td>×</td><td>&amp;times;</td><td>&amp;#215;</td><td>乘号</td></tr>
+                    <tr><td>÷</td><td>&amp;divide;</td><td>&amp;#247;</td><td>除号</td></tr>
+                    <tr><td>→</td><td>&amp;rarr;</td><td>&amp;#8594;</td><td>右箭头</td></tr>
+                    <tr><td>←</td><td>&amp;larr;</td><td>&amp;#8592;</td><td>左箭头</td></tr>
+                    <tr><td>↑</td><td>&amp;uarr;</td><td>&amp;#8593;</td><td>上箭头</td></tr>
+                    <tr><td>↓</td><td>&amp;darr;</td><td>&amp;#8595;</td><td>下箭头</td></tr>
+                    <tr><td>♥</td><td>&amp;hearts;</td><td>&amp;#9829;</td><td>心形</td></tr>
+                    <tr><td>★</td><td>-</td><td>&amp;#9733;</td><td>实心星</td></tr>
+                    <tr><td>☆</td><td>-</td><td>&amp;#9734;</td><td>空心星</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>📚 HTML 知识点速查手册 | 持续学习，不断进步</p>
+    </footer>
+</body>
+</html>

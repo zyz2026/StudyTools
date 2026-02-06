@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python 知识点速查手册</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #3776ab;
+            --secondary: #ffd43b;
+            --bg: #1a1a2e;
+            --card-bg: #16213e;
+            --text: #eaeaea;
+            --text-light: #a0a0a0;
+            --border: #0f3460;
+            --code-bg: #0d1117;
+            --accent: #4b8bbe;
+            --highlight: #ffd43b;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #306998 0%, #ffd43b 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: #fff; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        header p { color: rgba(255,255,255,0.9); font-size: 1.1rem; }
+        
+        nav {
+            background: var(--card-bg);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        nav a {
+            color: var(--secondary);
+            text-decoration: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+            background: rgba(255, 212, 59, 0.1);
+        }
+        
+        nav a:hover { background: var(--secondary); color: #1a1a2e; }
+        
+        main { max-width: 1400px; margin: 0 auto; padding: 2rem; }
+        section { margin-bottom: 3rem; }
+        
+        section h2 {
+            color: var(--secondary);
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            padding-left: 1rem;
+            border-left: 4px solid var(--primary);
+            background: linear-gradient(90deg, rgba(55, 118, 171, 0.2), transparent);
+            padding: 0.5rem 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.2rem;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.2rem;
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(55, 118, 171, 0.2);
+        }
+        
+        .card h3 { color: var(--accent); margin-bottom: 0.5rem; font-size: 1rem; }
+        .card p { color: var(--text-light); font-size: 0.88rem; margin-bottom: 0.8rem; }
+        
+        code {
+            background: var(--code-bg);
+            color: #7ee787;
+            padding: 0.7rem 1rem;
+            border-radius: 6px;
+            display: block;
+            font-family: 'Monaco', 'Consolas', monospace;
+            font-size: 0.8rem;
+            overflow-x: auto;
+            white-space: pre;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .tip {
+            background: rgba(255, 212, 59, 0.15);
+            border-left: 3px solid var(--secondary);
+            padding: 0.6rem 1rem;
+            border-radius: 0 6px 6px 0;
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        th, td { padding: 0.7rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: linear-gradient(135deg, #306998, #4b8bbe); color: #fff; }
+        tr:hover { background: rgba(55, 118, 171, 0.1); }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+            border-top: 1px solid var(--border);
+        }
+</style>
+</head>
+<body>
+    <header>
+        <h1>🐍 Python 知识点速查手册</h1>
+        <p>快速学习 · 高效记忆 · 便捷查阅</p>
+    </header>
+    
+    <nav>
+        <a href="#basic">基础语法</a>
+        <a href="#types">数据类型</a>
+        <a href="#string">字符串</a>
+        <a href="#list">列表</a>
+        <a href="#dict">字典</a>
+        <a href="#set">集合</a>
+        <a href="#control">流程控制</a>
+        <a href="#function">函数</a>
+        <a href="#oop">面向对象</a>
+        <a href="#file">文件操作</a>
+        <a href="#exception">异常处理</a>
+        <a href="#module">模块包</a>
+        <a href="#comprehension">推导式</a>
+        <a href="#builtin">内置函数</a>
+    </nav>
+    
+    <main>
+        <!-- 基础语法 -->
+        <section id="basic">
+            <h2>📌 基础语法</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>变量与赋值</h3>
+                    <p>Python 是动态类型语言</p>
+                    <code># 变量赋值
+name = "张三"
+age = 25
+pi = 3.14
+is_student = True
+
+# 多重赋值
+a, b, c = 1, 2, 3
+x = y = z = 0
+
+# 交换变量
+a, b = b, a
+
+# 删除变量
+del name</code>
+                </div>
+                <div class="card">
+                    <h3>注释</h3>
+                    <p>单行和多行注释</p>
+                    <code># 单行注释
+
+"""
+多行注释
+可以跨越多行
+也叫文档字符串
+"""
+
+'''
+也可以用单引号
+'''
+
+def func():
+    """函数文档字符串"""
+    pass</code>
+                </div>
+                <div class="card">
+                    <h3>输入输出</h3>
+                    <p>基本 I/O 操作</p>
+                    <code># 输出
+print("Hello")
+print("a", "b", "c", sep="-")  # a-b-c
+print("不换行", end="")
+
+# 格式化输出
+name, age = "张三", 25
+print(f"姓名: {name}, 年龄: {age}")  # f-string
+print("姓名: {}, 年龄: {}".format(name, age))
+print("姓名: %s, 年龄: %d" % (name, age))
+
+# 输入
+name = input("请输入姓名: ")
+age = int(input("请输入年龄: "))</code>
+                </div>
+                <div class="card">
+                    <h3>运算符</h3>
+                    <p>各类运算符</p>
+                    <code># 算术运算符
++  -  *  /      # 加减乘除
+//              # 整除
+%               # 取余
+**              # 幂运算
+
+# 比较运算符
+==  !=  >  <  >=  <=
+
+# 逻辑运算符
+and  or  not
+
+# 成员运算符
+in    not in
+
+# 身份运算符
+is    is not
+
+# 海象运算符 (Python 3.8+)
+if (n := len(data)) > 10:
+    print(f"长度 {n}")</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 数据类型 -->
+        <section id="types">
+            <h2>📊 数据类型</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>基本类型</h3>
+                    <p>Python 内置类型</p>
+                    <code># 数字
+int_num = 42          # 整数
+float_num = 3.14      # 浮点数
+complex_num = 3 + 4j  # 复数
+
+# 布尔
+is_true = True
+is_false = False
+
+# 空值
+nothing = None
+
+# 类型转换
+int("123")      # 123
+float("3.14")   # 3.14
+str(123)        # "123"
+bool(1)         # True
+bool(0)         # False</code>
+                </div>
+                <div class="card">
+                    <h3>类型检查</h3>
+                    <p>判断数据类型</p>
+                    <code># type() 返回类型
+type(123)        # &lt;class 'int'&gt;
+type("hello")    # &lt;class 'str'&gt;
+type([1, 2])     # &lt;class 'list'&gt;
+
+# isinstance() 判断类型
+isinstance(123, int)           # True
+isinstance("hi", str)          # True
+isinstance([1,2], (list,tuple)) # True
+
+# 类型注解 (Python 3.5+)
+def greet(name: str) -> str:
+    return f"Hello, {name}"
+
+age: int = 25
+names: list[str] = ["张三", "李四"]</code>
+                </div>
+                <div class="card">
+                    <h3>数字操作</h3>
+                    <p>数字相关函数</p>
+                    <code># 内置函数
+abs(-5)         # 5 绝对值
+round(3.567, 2) # 3.57 四舍五入
+pow(2, 3)       # 8 幂运算
+divmod(10, 3)   # (3, 1) 商和余数
+max(1, 2, 3)    # 3
+min(1, 2, 3)    # 1
+sum([1, 2, 3])  # 6
+
+# math 模块
+import math
+math.ceil(3.2)   # 4 向上取整
+math.floor(3.8)  # 3 向下取整
+math.sqrt(16)    # 4.0 平方根
+math.pi          # 3.14159...
+math.e           # 2.71828...</code>
+                </div>
+                <div class="card">
+                    <h3>序列类型概览</h3>
+                    <p>有序数据结构</p>
+                    <code># 字符串 (不可变)
+s = "hello"
+
+# 列表 (可变)
+lst = [1, 2, 3]
+
+# 元组 (不可变)
+tup = (1, 2, 3)
+single = (1,)  # 单元素元组需要逗号
+
+# 通用操作
+len(seq)       # 长度
+seq[0]         # 索引
+seq[-1]        # 负索引
+seq[1:3]       # 切片
+seq + seq      # 连接
+seq * 3        # 重复
+x in seq       # 成员检测</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 字符串 -->
+        <section id="string">
+            <h2>📝 字符串</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>字符串创建</h3>
+                    <p>多种创建方式</p>
+                    <code># 单引号/双引号
+s1 = 'hello'
+s2 = "world"
+
+# 三引号 (多行)
+s3 = """多行
+字符串"""
+
+# 原始字符串
+s4 = r"C:\new\test"  # 不转义
+
+# 字节字符串
+b = b"hello"
+
+# 转义字符
+\n  换行    \t  制表符
+\\  反斜杠  \'  单引号
+\"  双引号  \r  回车</code>
+                </div>
+                <div class="card">
+                    <h3>字符串方法</h3>
+                    <p>常用字符串操作</p>
+                    <code># 大小写
+s.upper()        # 大写
+s.lower()        # 小写
+s.capitalize()   # 首字母大写
+s.title()        # 每个单词首字母大写
+s.swapcase()     # 大小写互换
+
+# 查找
+s.find("sub")    # 返回索引，没有返回-1
+s.index("sub")   # 返回索引，没有报错
+s.count("sub")   # 出现次数
+s.startswith("he")
+s.endswith("lo")
+
+# 判断
+s.isalpha()      # 全是字母
+s.isdigit()      # 全是数字
+s.isalnum()      # 字母或数字
+s.isspace()      # 全是空白</code>
+                </div>
+                <div class="card">
+                    <h3>字符串处理</h3>
+                    <p>修改和格式化</p>
+                    <code># 去除空白
+s.strip()        # 两端
+s.lstrip()       # 左端
+s.rstrip()       # 右端
+s.strip("xy")    # 去除指定字符
+
+# 替换和分割
+s.replace("old", "new")
+s.replace("a", "b", 2)  # 最多替换2次
+s.split(",")     # 按分隔符分割
+s.split()        # 按空白分割
+s.splitlines()   # 按行分割
+
+# 连接和填充
+"-".join(["a", "b", "c"])  # "a-b-c"
+s.center(20, "-")  # 居中填充
+s.ljust(20)        # 左对齐
+s.rjust(20)        # 右对齐
+s.zfill(10)        # 左侧补零</code>
+                </div>
+                <div class="card">
+                    <h3>格式化字符串</h3>
+                    <p>f-string 和 format</p>
+                    <code>name, age, score = "张三", 25, 95.5
+
+# f-string (推荐)
+f"姓名: {name}"
+f"年龄: {age:03d}"      # 003
+f"分数: {score:.2f}"    # 95.50
+f"{'居中':^10}"         # 居中对齐
+f"{name!r}"             # repr()
+
+# format 方法
+"{} {}".format(name, age)
+"{0} {1} {0}".format("a", "b")
+"{name}".format(name="张三")
+
+# 格式规范
+{:d}   整数
+{:f}   浮点数
+{:s}   字符串
+{:b}   二进制
+{:x}   十六进制
+{:,}   千分位</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 列表 -->
+        <section id="list">
+            <h2>📚 列表 List</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>创建列表</h3>
+                    <p>列表的创建方式</p>
+                    <code># 字面量
+lst = [1, 2, 3]
+mixed = [1, "hello", True, [4, 5]]
+
+# 构造函数
+lst = list()
+lst = list("abc")     # ['a', 'b', 'c']
+lst = list(range(5))  # [0, 1, 2, 3, 4]
+
+# 列表推导式
+squares = [x**2 for x in range(5)]
+evens = [x for x in range(10) if x % 2 == 0]
+
+# 重复
+zeros = [0] * 5  # [0, 0, 0, 0, 0]</code>
+                </div>
+                <div class="card">
+                    <h3>增删改查</h3>
+                    <p>列表基本操作</p>
+                    <code># 添加
+lst.append(4)         # 末尾添加
+lst.insert(0, "a")    # 指定位置插入
+lst.extend([5, 6])    # 扩展列表
+lst += [7, 8]         # 同上
+
+# 删除
+lst.pop()             # 删除末尾
+lst.pop(0)            # 删除指定索引
+lst.remove("a")       # 删除首个匹配值
+del lst[0]            # 删除指定索引
+lst.clear()           # 清空
+
+# 修改
+lst[0] = "new"
+lst[1:3] = [10, 20]   # 切片赋值
+
+# 查找
+lst.index("a")        # 索引位置
+lst.count("a")        # 出现次数
+"a" in lst            # 是否存在</code>
+                </div>
+                <div class="card">
+                    <h3>排序与反转</h3>
+                    <p>列表排序操作</p>
+                    <code># 原地排序
+lst.sort()                    # 升序
+lst.sort(reverse=True)        # 降序
+lst.sort(key=len)             # 按长度
+lst.sort(key=lambda x: x[1])  # 自定义
+
+# 返回新列表
+sorted(lst)
+sorted(lst, reverse=True)
+sorted(lst, key=str.lower)
+
+# 反转
+lst.reverse()         # 原地反转
+reversed(lst)         # 返回迭代器
+lst[::-1]             # 切片反转
+
+# 复制
+lst2 = lst.copy()     # 浅拷贝
+lst2 = lst[:]         # 浅拷贝
+import copy
+lst2 = copy.deepcopy(lst)  # 深拷贝</code>
+                </div>
+                <div class="card">
+                    <h3>切片操作</h3>
+                    <p>强大的切片语法</p>
+                    <code>lst = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+# 基本切片 [start:stop:step]
+lst[2:5]      # [2, 3, 4]
+lst[:3]       # [0, 1, 2]
+lst[7:]       # [7, 8, 9]
+lst[::2]      # [0, 2, 4, 6, 8]
+lst[::-1]     # [9, 8, 7, 6, 5, 4, 3, 2, 1, 0]
+
+# 负索引
+lst[-1]       # 9
+lst[-3:]      # [7, 8, 9]
+lst[:-3]      # [0, 1, 2, 3, 4, 5, 6]
+lst[-5:-2]    # [5, 6, 7]
+
+# 切片赋值
+lst[2:4] = [20, 30]
+lst[1:1] = [10, 11]  # 插入</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 字典 -->
+        <section id="dict">
+            <h2>📖 字典 Dict</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>创建字典</h3>
+                    <p>键值对数据结构</p>
+                    <code># 字面量
+d = {"name": "张三", "age": 25}
+
+# 构造函数
+d = dict()
+d = dict(name="张三", age=25)
+d = dict([("name", "张三"), ("age", 25)])
+
+# 字典推导式
+d = {x: x**2 for x in range(5)}
+# {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}
+
+# fromkeys
+d = dict.fromkeys(["a", "b"], 0)
+# {"a": 0, "b": 0}</code>
+                </div>
+                <div class="card">
+                    <h3>增删改查</h3>
+                    <p>字典基本操作</p>
+                    <code># 访问
+d["name"]              # 不存在会报错
+d.get("name")          # 不存在返回 None
+d.get("name", "默认")  # 不存在返回默认值
+
+# 添加/修改
+d["email"] = "a@b.com"
+d.update({"age": 26, "city": "北京"})
+
+# 删除
+del d["age"]
+d.pop("name")          # 删除并返回值
+d.pop("key", "默认")   # 不存在返回默认
+d.popitem()            # 删除最后一项
+d.clear()              # 清空
+
+# 设置默认值
+d.setdefault("count", 0)  # 不存在才设置</code>
+                </div>
+                <div class="card">
+                    <h3>遍历字典</h3>
+                    <p>迭代字典内容</p>
+                    <code>d = {"a": 1, "b": 2, "c": 3}
+
+# 遍历键
+for key in d:
+    print(key)
+for key in d.keys():
+    print(key)
+
+# 遍历值
+for value in d.values():
+    print(value)
+
+# 遍历键值对
+for key, value in d.items():
+    print(f"{key}: {value}")
+
+# 获取所有键/值
+list(d.keys())    # ['a', 'b', 'c']
+list(d.values())  # [1, 2, 3]
+list(d.items())   # [('a',1), ('b',2), ('c',3)]</code>
+                </div>
+                <div class="card">
+                    <h3>字典合并</h3>
+                    <p>合并多个字典</p>
+                    <code>d1 = {"a": 1, "b": 2}
+d2 = {"b": 3, "c": 4}
+
+# update 方法 (原地修改)
+d1.update(d2)
+
+# 解包合并 (Python 3.5+)
+d3 = {**d1, **d2}
+
+# 合并运算符 (Python 3.9+)
+d3 = d1 | d2       # 返回新字典
+d1 |= d2           # 原地合并
+
+# 检测
+"name" in d        # 键是否存在
+len(d)             # 键值对数量</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 集合 -->
+        <section id="set">
+            <h2>🎯 集合 Set</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>创建集合</h3>
+                    <p>无序不重复元素</p>
+                    <code># 字面量
+s = {1, 2, 3}
+s = set()  # 空集合，不能用 {}
+
+# 构造函数
+s = set([1, 2, 2, 3])  # {1, 2, 3}
+s = set("hello")       # {'h','e','l','o'}
+
+# 集合推导式
+s = {x**2 for x in range(5)}
+
+# 不可变集合
+fs = frozenset([1, 2, 3])</code>
+                </div>
+                <div class="card">
+                    <h3>集合操作</h3>
+                    <p>增删和判断</p>
+                    <code># 添加
+s.add(4)
+s.update([5, 6])
+
+# 删除
+s.remove(4)      # 不存在会报错
+s.discard(4)     # 不存在不报错
+s.pop()          # 随机删除一个
+s.clear()        # 清空
+
+# 判断
+3 in s           # 是否存在
+s.issubset(s2)   # 是否子集
+s.issuperset(s2) # 是否超集
+s.isdisjoint(s2) # 是否无交集</code>
+                </div>
+                <div class="card">
+                    <h3>集合运算</h3>
+                    <p>交并差对称差</p>
+                    <code>a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+
+# 并集
+a | b              # {1, 2, 3, 4, 5, 6}
+a.union(b)
+
+# 交集
+a & b              # {3, 4}
+a.intersection(b)
+
+# 差集
+a - b              # {1, 2}
+a.difference(b)
+
+# 对称差集 (不同时存在的)
+a ^ b              # {1, 2, 5, 6}
+a.symmetric_difference(b)</code>
+                </div>
+                <div class="card">
+                    <h3>集合应用</h3>
+                    <p>常见使用场景</p>
+                    <code># 列表去重
+lst = [1, 2, 2, 3, 3, 3]
+unique = list(set(lst))
+
+# 保持顺序去重
+unique = list(dict.fromkeys(lst))
+
+# 快速成员检测
+valid = {"apple", "banana", "orange"}
+if fruit in valid:
+    print("有效")
+
+# 找出两个列表的差异
+list1 = [1, 2, 3, 4]
+list2 = [3, 4, 5, 6]
+only_in_1 = set(list1) - set(list2)
+only_in_2 = set(list2) - set(list1)</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 流程控制 -->
+        <section id="control">
+            <h2>🔀 流程控制</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>条件语句</h3>
+                    <p>if-elif-else</p>
+                    <code>if score >= 90:
+    grade = "A"
+elif score >= 80:
+    grade = "B"
+elif score >= 60:
+    grade = "C"
+else:
+    grade = "D"
+
+# 三元表达式
+result = "及格" if score >= 60 else "不及格"
+
+# 条件表达式链
+x = a if a > b else b if b > c else c
+
+# match-case (Python 3.10+)
+match status:
+    case 200:
+        print("OK")
+    case 404:
+        print("Not Found")
+    case _:
+        print("Unknown")</code>
+                </div>
+                <div class="card">
+                    <h3>for 循环</h3>
+                    <p>遍历可迭代对象</p>
+                    <code># 遍历列表
+for item in [1, 2, 3]:
+    print(item)
+
+# 带索引遍历
+for i, item in enumerate(lst):
+    print(i, item)
+
+for i, item in enumerate(lst, start=1):
+    print(i, item)
+
+# range
+for i in range(5):       # 0-4
+    print(i)
+for i in range(1, 10, 2): # 1,3,5,7,9
+    print(i)
+
+# 并行遍历
+for a, b in zip(list1, list2):
+    print(a, b)</code>
+                </div>
+                <div class="card">
+                    <h3>while 循环</h3>
+                    <p>条件循环</p>
+                    <code># 基本 while
+count = 0
+while count < 5:
+    print(count)
+    count += 1
+
+# while-else
+while condition:
+    # 循环体
+else:
+    # 正常结束时执行
+    print("循环正常结束")
+
+# 无限循环
+while True:
+    data = input()
+    if data == "quit":
+        break</code>
+                </div>
+                <div class="card">
+                    <h3>循环控制</h3>
+                    <p>break、continue、else</p>
+                    <code># break 跳出循环
+for i in range(10):
+    if i == 5:
+        break
+    print(i)  # 0,1,2,3,4
+
+# continue 跳过本次
+for i in range(5):
+    if i == 2:
+        continue
+    print(i)  # 0,1,3,4
+
+# for-else
+for item in lst:
+    if item == target:
+        print("找到了")
+        break
+else:
+    print("没找到")  # 没有 break 时执行
+
+# pass 占位符
+if condition:
+    pass  # 待实现</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 函数 -->
+        <section id="function">
+            <h2>⚙️ 函数</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>函数定义</h3>
+                    <p>def 关键字定义函数</p>
+                    <code># 基本定义
+def greet(name):
+    """函数文档字符串"""
+    return f"Hello, {name}"
+
+# 调用
+result = greet("张三")
+
+# 无返回值
+def say_hello():
+    print("Hello")
+    # 隐式返回 None
+
+# 多返回值
+def get_info():
+    return "张三", 25, "北京"
+
+name, age, city = get_info()</code>
+                </div>
+                <div class="card">
+                    <h3>参数类型</h3>
+                    <p>各种参数形式</p>
+                    <code># 默认参数
+def greet(name, msg="Hello"):
+    return f"{msg}, {name}"
+
+# 关键字参数
+greet(name="张三", msg="Hi")
+
+# 可变位置参数
+def sum_all(*args):
+    return sum(args)
+sum_all(1, 2, 3)  # 6
+
+# 可变关键字参数
+def info(**kwargs):
+    for k, v in kwargs.items():
+        print(f"{k}: {v}")
+info(name="张三", age=25)
+
+# 混合使用
+def func(a, b, *args, c=0, **kwargs):
+    pass</code>
+                </div>
+                <div class="card">
+                    <h3>Lambda 函数</h3>
+                    <p>匿名函数</p>
+                    <code># 基本语法
+square = lambda x: x ** 2
+add = lambda x, y: x + y
+
+# 常与高阶函数配合
+lst = [1, 2, 3, 4, 5]
+
+# map
+list(map(lambda x: x*2, lst))
+
+# filter
+list(filter(lambda x: x > 2, lst))
+
+# sorted
+sorted(lst, key=lambda x: -x)
+
+# 条件表达式
+f = lambda x: "正" if x > 0 else "负" if x < 0 else "零"</code>
+                </div>
+                <div class="card">
+                    <h3>作用域</h3>
+                    <p>变量作用域规则</p>
+                    <code># LEGB 规则
+# Local -> Enclosing -> Global -> Built-in
+
+x = "global"
+
+def outer():
+    x = "enclosing"
+    
+    def inner():
+        x = "local"
+        print(x)  # local
+    
+    inner()
+
+# global 声明
+def func():
+    global x
+    x = "modified"
+
+# nonlocal 声明
+def outer():
+    x = 1
+    def inner():
+        nonlocal x
+        x = 2
+    inner()
+    print(x)  # 2</code>
+                </div>
+                <div class="card">
+                    <h3>装饰器</h3>
+                    <p>函数增强</p>
+                    <code># 基本装饰器
+def timer(func):
+    def wrapper(*args, **kwargs):
+        import time
+        start = time.time()
+        result = func(*args, **kwargs)
+        print(f"耗时: {time.time()-start:.2f}s")
+        return result
+    return wrapper
+
+@timer
+def slow_func():
+    import time
+    time.sleep(1)
+
+# 带参数的装饰器
+def repeat(n):
+    def decorator(func):
+        def wrapper(*args, **kwargs):
+            for _ in range(n):
+                func(*args, **kwargs)
+        return wrapper
+    return decorator
+
+@repeat(3)
+def say_hi():
+    print("Hi")</code>
+                </div>
+                <div class="card">
+                    <h3>生成器</h3>
+                    <p>惰性求值</p>
+                    <code># yield 生成器函数
+def count_up(n):
+    i = 0
+    while i < n:
+        yield i
+        i += 1
+
+for num in count_up(5):
+    print(num)
+
+# 生成器表达式
+gen = (x**2 for x in range(10))
+next(gen)  # 0
+next(gen)  # 1
+
+# yield from
+def chain(*iterables):
+    for it in iterables:
+        yield from it
+
+list(chain([1,2], [3,4]))  # [1,2,3,4]</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 面向对象 -->
+        <section id="oop">
+            <h2>🎭 面向对象</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>类定义</h3>
+                    <p>class 关键字</p>
+                    <code>class Person:
+    """类文档字符串"""
+    
+    # 类属性
+    species = "人类"
+    
+    # 初始化方法
+    def __init__(self, name, age):
+        self.name = name    # 实例属性
+        self.age = age
+        self._private = 1   # 约定私有
+        self.__secret = 2   # 名称改写
+    
+    # 实例方法
+    def greet(self):
+        return f"我是{self.name}"
+    
+    # 类方法
+    @classmethod
+    def create(cls, name):
+        return cls(name, 0)
+    
+    # 静态方法
+    @staticmethod
+    def is_adult(age):
+        return age >= 18</code>
+                </div>
+                <div class="card">
+                    <h3>继承</h3>
+                    <p>类的继承机制</p>
+                    <code># 单继承
+class Student(Person):
+    def __init__(self, name, age, grade):
+        super().__init__(name, age)
+        self.grade = grade
+    
+    # 方法重写
+    def greet(self):
+        return f"我是学生{self.name}"
+
+# 多继承
+class A:
+    def method(self):
+        print("A")
+
+class B:
+    def method(self):
+        print("B")
+
+class C(A, B):  # MRO: C -> A -> B
+    pass
+
+# 查看方法解析顺序
+C.__mro__</code>
+                </div>
+                <div class="card">
+                    <h3>特殊方法</h3>
+                    <p>魔术方法</p>
+                    <code>class Vector:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+    
+    def __str__(self):      # str()
+        return f"({self.x}, {self.y})"
+    
+    def __repr__(self):     # repr()
+        return f"Vector({self.x}, {self.y})"
+    
+    def __len__(self):      # len()
+        return 2
+    
+    def __add__(self, other):  # +
+        return Vector(self.x+other.x, self.y+other.y)
+    
+    def __eq__(self, other):   # ==
+        return self.x == other.x and self.y == other.y
+    
+    def __getitem__(self, i):  # []
+        return (self.x, self.y)[i]</code>
+                </div>
+                <div class="card">
+                    <h3>属性装饰器</h3>
+                    <p>property 属性</p>
+                    <code>class Circle:
+    def __init__(self, radius):
+        self._radius = radius
+    
+    @property
+    def radius(self):
+        """获取半径"""
+        return self._radius
+    
+    @radius.setter
+    def radius(self, value):
+        """设置半径"""
+        if value < 0:
+            raise ValueError("半径不能为负")
+        self._radius = value
+    
+    @property
+    def area(self):
+        """只读属性"""
+        return 3.14 * self._radius ** 2
+
+c = Circle(5)
+print(c.radius)   # 5
+c.radius = 10
+print(c.area)     # 314.0</code>
+                </div>
+                <div class="card">
+                    <h3>数据类</h3>
+                    <p>dataclass 装饰器</p>
+                    <code>from dataclasses import dataclass, field
+
+@dataclass
+class Point:
+    x: float
+    y: float
+    z: float = 0.0
+
+p = Point(1.0, 2.0)
+print(p)  # Point(x=1.0, y=2.0, z=0.0)
+
+@dataclass
+class Student:
+    name: str
+    age: int
+    scores: list = field(default_factory=list)
+    
+    def average(self):
+        return sum(self.scores) / len(self.scores)
+
+# 自动生成 __init__, __repr__, __eq__ 等</code>
+                </div>
+                <div class="card">
+                    <h3>抽象类</h3>
+                    <p>ABC 抽象基类</p>
+                    <code>from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        """计算面积"""
+        pass
+    
+    @abstractmethod
+    def perimeter(self):
+        """计算周长"""
+        pass
+
+class Rectangle(Shape):
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+    
+    def area(self):
+        return self.width * self.height
+    
+    def perimeter(self):
+        return 2 * (self.width + self.height)
+
+# Shape() 会报错，必须实现所有抽象方法</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 文件操作 -->
+        <section id="file">
+            <h2>📁 文件操作</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>文件读写</h3>
+                    <p>基本文件操作</p>
+                    <code># 推荐使用 with 语句
+with open("file.txt", "r", encoding="utf-8") as f:
+    content = f.read()       # 读取全部
+    # content = f.readline() # 读取一行
+    # lines = f.readlines()  # 读取所有行
+
+# 写入文件
+with open("file.txt", "w", encoding="utf-8") as f:
+    f.write("Hello\n")
+    f.writelines(["a\n", "b\n"])
+
+# 追加写入
+with open("file.txt", "a", encoding="utf-8") as f:
+    f.write("追加内容")
+
+# 逐行读取 (内存友好)
+with open("file.txt") as f:
+    for line in f:
+        print(line.strip())</code>
+                </div>
+                <div class="card">
+                    <h3>文件模式</h3>
+                    <p>open() 模式参数</p>
+                    <code># 模式
+"r"   读取 (默认)
+"w"   写入 (覆盖)
+"a"   追加
+"x"   创建 (存在则报错)
+"b"   二进制模式
+"t"   文本模式 (默认)
+"+"   读写模式
+
+# 组合
+"rb"  二进制读取
+"wb"  二进制写入
+"r+"  读写
+"w+"  读写 (覆盖)
+"a+"  读写 (追加)
+
+# 二进制文件
+with open("image.png", "rb") as f:
+    data = f.read()</code>
+                </div>
+                <div class="card">
+                    <h3>路径操作</h3>
+                    <p>pathlib 模块</p>
+                    <code>from pathlib import Path
+
+# 创建路径
+p = Path("folder/file.txt")
+p = Path.home() / "documents"
+p = Path.cwd()  # 当前目录
+
+# 路径属性
+p.name       # 文件名
+p.stem       # 不含扩展名
+p.suffix     # 扩展名
+p.parent     # 父目录
+p.parts      # 路径各部分
+
+# 路径操作
+p.exists()   # 是否存在
+p.is_file()  # 是否文件
+p.is_dir()   # 是否目录
+p.mkdir(parents=True, exist_ok=True)
+p.unlink()   # 删除文件
+p.rename("new.txt")
+
+# 遍历目录
+for f in Path(".").glob("*.py"):
+    print(f)</code>
+                </div>
+                <div class="card">
+                    <h3>JSON 操作</h3>
+                    <p>JSON 序列化</p>
+                    <code>import json
+
+data = {"name": "张三", "age": 25}
+
+# 转 JSON 字符串
+json_str = json.dumps(data, ensure_ascii=False, indent=2)
+
+# 解析 JSON 字符串
+obj = json.loads(json_str)
+
+# 写入 JSON 文件
+with open("data.json", "w", encoding="utf-8") as f:
+    json.dump(data, f, ensure_ascii=False, indent=2)
+
+# 读取 JSON 文件
+with open("data.json", "r", encoding="utf-8") as f:
+    data = json.load(f)</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 异常处理 -->
+        <section id="exception">
+            <h2>⚠️ 异常处理</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>try-except</h3>
+                    <p>捕获异常</p>
+                    <code>try:
+    result = 10 / 0
+except ZeroDivisionError:
+    print("除零错误")
+except (TypeError, ValueError) as e:
+    print(f"类型或值错误: {e}")
+except Exception as e:
+    print(f"其他错误: {e}")
+else:
+    print("没有异常时执行")
+finally:
+    print("无论如何都执行")
+
+# 简单捕获
+try:
+    risky_operation()
+except:
+    pass  # 不推荐，会隐藏所有错误</code>
+                </div>
+                <div class="card">
+                    <h3>常见异常</h3>
+                    <p>内置异常类型</p>
+                    <code>Exception          # 所有异常基类
+ValueError         # 值错误
+TypeError          # 类型错误
+KeyError           # 字典键不存在
+IndexError         # 索引越界
+AttributeError     # 属性不存在
+NameError          # 名称未定义
+FileNotFoundError  # 文件不存在
+ZeroDivisionError  # 除零错误
+ImportError        # 导入错误
+StopIteration      # 迭代结束
+RuntimeError       # 运行时错误
+PermissionError    # 权限错误
+TimeoutError       # 超时错误</code>
+                </div>
+                <div class="card">
+                    <h3>抛出异常</h3>
+                    <p>raise 语句</p>
+                    <code># 抛出异常
+raise ValueError("无效的值")
+raise TypeError("类型错误")
+
+# 重新抛出
+try:
+    risky()
+except Exception:
+    print("记录日志")
+    raise  # 重新抛出当前异常
+
+# 异常链
+try:
+    process()
+except ValueError as e:
+    raise RuntimeError("处理失败") from e
+
+# 条件抛出
+def divide(a, b):
+    if b == 0:
+        raise ValueError("除数不能为零")
+    return a / b</code>
+                </div>
+                <div class="card">
+                    <h3>自定义异常</h3>
+                    <p>创建异常类</p>
+                    <code>class MyError(Exception):
+    """自定义异常"""
+    pass
+
+class ValidationError(Exception):
+    def __init__(self, field, message):
+        self.field = field
+        self.message = message
+        super().__init__(f"{field}: {message}")
+
+# 使用
+try:
+    raise ValidationError("age", "必须为正数")
+except ValidationError as e:
+    print(e.field)    # age
+    print(e.message)  # 必须为正数
+
+# 断言
+assert x > 0, "x 必须为正数"</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模块包 -->
+        <section id="module">
+            <h2>📦 模块与包</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>导入模块</h3>
+                    <p>import 语句</p>
+                    <code># 导入整个模块
+import math
+math.sqrt(16)
+
+# 导入并重命名
+import numpy as np
+
+# 导入特定内容
+from math import sqrt, pi
+from os.path import join, exists
+
+# 导入所有 (不推荐)
+from math import *
+
+# 相对导入 (包内)
+from . import module
+from .. import parent_module
+from .sibling import func</code>
+                </div>
+                <div class="card">
+                    <h3>创建模块</h3>
+                    <p>模块结构</p>
+                    <code># mymodule.py
+"""模块文档字符串"""
+
+__version__ = "1.0.0"
+__all__ = ["func1", "Class1"]  # 控制 * 导入
+
+# 模块级变量
+_private = "私有"
+public = "公开"
+
+def func1():
+    pass
+
+class Class1:
+    pass
+
+# 模块执行入口
+if __name__ == "__main__":
+    # 直接运行时执行
+    print("作为脚本运行")</code>
+                </div>
+                <div class="card">
+                    <h3>包结构</h3>
+                    <p>创建 Python 包</p>
+                    <code># 包目录结构
+mypackage/
+├── __init__.py
+├── module1.py
+├── module2.py
+└── subpackage/
+    ├── __init__.py
+    └── module3.py
+
+# __init__.py
+"""包初始化文件"""
+from .module1 import func1
+from .module2 import Class1
+
+__all__ = ["func1", "Class1"]
+
+# 使用
+from mypackage import func1
+from mypackage.subpackage import module3</code>
+                </div>
+                <div class="card">
+                    <h3>常用标准库</h3>
+                    <p>内置模块</p>
+                    <code>import os          # 操作系统接口
+import sys         # 系统相关
+import datetime    # 日期时间
+import time        # 时间函数
+import re          # 正则表达式
+import json        # JSON 处理
+import random      # 随机数
+import math        # 数学函数
+import collections # 容器数据类型
+import itertools   # 迭代器工具
+import functools   # 函数工具
+import pathlib     # 路径操作
+import logging     # 日志
+import unittest    # 单元测试
+import typing      # 类型提示</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 推导式 -->
+        <section id="comprehension">
+            <h2>🔄 推导式</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>列表推导式</h3>
+                    <p>快速创建列表</p>
+                    <code># 基本语法
+[表达式 for 变量 in 可迭代对象]
+[表达式 for 变量 in 可迭代对象 if 条件]
+
+# 示例
+squares = [x**2 for x in range(10)]
+evens = [x for x in range(20) if x % 2 == 0]
+
+# 嵌套循环
+matrix = [[i*j for j in range(3)] for i in range(3)]
+flatten = [x for row in matrix for x in row]
+
+# 条件表达式
+result = [x if x > 0 else 0 for x in data]</code>
+                </div>
+                <div class="card">
+                    <h3>字典推导式</h3>
+                    <p>快速创建字典</p>
+                    <code># 基本语法
+{键: 值 for 变量 in 可迭代对象}
+
+# 示例
+squares = {x: x**2 for x in range(5)}
+# {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}
+
+# 键值互换
+d = {"a": 1, "b": 2}
+reversed_d = {v: k for k, v in d.items()}
+
+# 过滤
+d = {k: v for k, v in d.items() if v > 1}
+
+# 从两个列表创建
+keys = ["a", "b", "c"]
+values = [1, 2, 3]
+d = {k: v for k, v in zip(keys, values)}</code>
+                </div>
+                <div class="card">
+                    <h3>集合推导式</h3>
+                    <p>快速创建集合</p>
+                    <code># 基本语法
+{表达式 for 变量 in 可迭代对象}
+
+# 示例
+squares = {x**2 for x in range(-5, 6)}
+# {0, 1, 4, 9, 16, 25}
+
+# 去重
+words = ["hello", "world", "hello"]
+unique = {w.lower() for w in words}
+
+# 过滤
+evens = {x for x in range(20) if x % 2 == 0}</code>
+                </div>
+                <div class="card">
+                    <h3>生成器表达式</h3>
+                    <p>惰性求值</p>
+                    <code># 基本语法 (用圆括号)
+(表达式 for 变量 in 可迭代对象)
+
+# 示例
+gen = (x**2 for x in range(1000000))
+# 不会立即计算，节省内存
+
+# 遍历
+for value in gen:
+    print(value)
+
+# 转换为列表
+list(gen)
+
+# 作为函数参数
+sum(x**2 for x in range(10))
+max(len(s) for s in strings)
+any(x > 0 for x in numbers)</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- 内置函数 -->
+        <section id="builtin">
+            <h2>🛠️ 内置函数</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>函数</th>
+                        <th>说明</th>
+                        <th>示例</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>len()</td><td>返回长度</td><td>len([1,2,3]) → 3</td></tr>
+                    <tr><td>range()</td><td>生成整数序列</td><td>range(5) → 0,1,2,3,4</td></tr>
+                    <tr><td>enumerate()</td><td>返回索引和值</td><td>enumerate(['a','b'])</td></tr>
+                    <tr><td>zip()</td><td>并行迭代</td><td>zip([1,2], ['a','b'])</td></tr>
+                    <tr><td>map()</td><td>映射函数</td><td>map(str, [1,2,3])</td></tr>
+                    <tr><td>filter()</td><td>过滤元素</td><td>filter(lambda x: x>0, lst)</td></tr>
+                    <tr><td>sorted()</td><td>排序</td><td>sorted([3,1,2]) → [1,2,3]</td></tr>
+                    <tr><td>reversed()</td><td>反转</td><td>reversed([1,2,3])</td></tr>
+                    <tr><td>sum()</td><td>求和</td><td>sum([1,2,3]) → 6</td></tr>
+                    <tr><td>max() / min()</td><td>最大/最小值</td><td>max(1,2,3) → 3</td></tr>
+                    <tr><td>abs()</td><td>绝对值</td><td>abs(-5) → 5</td></tr>
+                    <tr><td>round()</td><td>四舍五入</td><td>round(3.567, 2) → 3.57</td></tr>
+                    <tr><td>all()</td><td>全部为真</td><td>all([True, True]) → True</td></tr>
+                    <tr><td>any()</td><td>任一为真</td><td>any([False, True]) → True</td></tr>
+                    <tr><td>isinstance()</td><td>类型检查</td><td>isinstance(1, int) → True</td></tr>
+                    <tr><td>hasattr()</td><td>检查属性</td><td>hasattr(obj, 'name')</td></tr>
+                    <tr><td>getattr()</td><td>获取属性</td><td>getattr(obj, 'name', None)</td></tr>
+                    <tr><td>setattr()</td><td>设置属性</td><td>setattr(obj, 'name', '张三')</td></tr>
+                    <tr><td>callable()</td><td>是否可调用</td><td>callable(func) → True</td></tr>
+                    <tr><td>dir()</td><td>列出属性</td><td>dir(obj)</td></tr>
+                    <tr><td>help()</td><td>查看帮助</td><td>help(print)</td></tr>
+                    <tr><td>id()</td><td>对象标识</td><td>id(obj)</td></tr>
+                    <tr><td>input()</td><td>用户输入</td><td>input("请输入: ")</td></tr>
+                    <tr><td>print()</td><td>输出</td><td>print("Hello")</td></tr>
+                    <tr><td>open()</td><td>打开文件</td><td>open('file.txt', 'r')</td></tr>
+                    <tr><td>eval()</td><td>执行表达式</td><td>eval("1+2") → 3</td></tr>
+                    <tr><td>exec()</td><td>执行代码</td><td>exec("x=1")</td></tr>
+                </tbody>
+            </table>
+            <div class="tip" style="margin-top: 1.5rem;">
+                💡 Python 有 70+ 个内置函数，以上是最常用的。使用 dir(__builtins__) 查看全部。
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>📚 Python 知识点速查手册 | 持续学习，不断进步</p>
+    </footer>
+</body>
+</html>
